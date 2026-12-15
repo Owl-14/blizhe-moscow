@@ -1,0 +1,36 @@
+const fs=require('fs'),feed=require('./feed.cjs'),merge=require('./history.cjs')
+async function update(full=false){
+ let prev=JSON.parse(fs.readFileSync(__dirname+'/data.json','utf8')),extra={rows:[],errors:[]}
+ let [d]=await Promise.all([
+ feed(!full),
+ require('./resale.cjs')(extra,feed.enrich,prev.rows,full?55:16),
+ require('./browser.cjs')(extra).catch(()=>extra.errors.push('browser unavailable')),
+ full?require('./extra.cjs')(extra,feed.enrich):null])
+ if(full)await feed.more(d)
+ else {
+ let a=prev.rows.filter(x=>x.src==='Мир квартир'&&!x.n).sort((a,b)=>(a.verified||0)-(b.verified||0))
+ d.removed=[]
+ for(let y of a.slice(0,30)){
+ let x={...y};delete x.checked;delete x.also;delete x.hist
+ try{
+ if(!await feed.check(x))d.removed.push(x.url)
+ else if(x.checked){x.verified=Date.now();d.rows.push(x)}
+ }catch{}
+ await new Promise(r=>setTimeout(r,700))
+ }
+ }
+ d.rows.push(...extra.rows)
+ d.removed=[...(d.removed||[]),...(extra.removed||[])]
+ d.errors.push(...extra.errors)
+ console.log('Fetched',d.rows.length,'errors',d.errors.slice(-5))
+ if(d.rows.length<8)throw Error('Insufficient data, keeping previous snapshot')
+ let next=merge(prev,d)
+ if(next.rows.length<prev.rows.length*.65)throw Error('Coverage drop, keeping previous snapshot')
+ let dest=__dirname+'/data.json'
+ fs.writeFileSync(dest+'.tmp',JSON.stringify(next).replaceAll('},{"url":','},\n{"url":').replace(/},\{(?="(?:images|plan|src|dc|lat|n|rooms)")/g,'},\n{'))
+ fs.renameSync(dest+'.tmp',dest)
+ console.log('Total',next.rows.length,next.sources)
+ return next
+}
+module.exports=update
+if(require.main===module)update(process.argv.includes('--full')||new Date().getUTCHours()%6===0&&new Date().getUTCMinutes()<30).catch(e=>{console.error(e.message);process.exitCode=1})

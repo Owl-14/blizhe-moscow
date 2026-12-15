@@ -1,7 +1,7 @@
 const fs=require('fs'),http=require('http'),feed=require('./feed.cjs')
 process.chdir(__dirname)
 function save(){
-const html=fs.readFileSync('template.html','utf8').replace('/*STYLE*/',()=>fs.readFileSync('leaflet.css','utf8')).replace('/*LEAF*/',()=>fs.readFileSync('leaflet.js','utf8')).replace('/*DATA*/',()=>fs.readFileSync('data.json','utf8').replaceAll('<','\\u003c'))
+const html=fs.readFileSync('template.html','utf8').replace('/*CARDS*/',()=>fs.readFileSync('cards.js','utf8')).replace('/*STYLE*/',()=>fs.readFileSync('leaflet.css','utf8')).replace('/*LEAF*/',()=>fs.readFileSync('leaflet.js','utf8')).replace('/*DATA*/',()=>fs.readFileSync('data.json','utf8').replaceAll('<','\\u003c'))
 fs.writeFileSync('Moscow.html',html)
 fs.mkdirSync('docs',{recursive:true})
 fs.writeFileSync('docs/index.html',html)
@@ -16,9 +16,7 @@ if(req.url.split('?')[0]==='/'&&req.method==='GET'){res.setHeader('Content-Type'
 if(req.url==='/refresh'&&req.method==='POST'&&req.headers.origin==='http://127.0.0.1:48229'&&req.headers['x-local']==='yes'){
 if(active||Date.now()-last<120000){res.writeHead(429);return res.end()}
 active=true
-try{let d=await feed.more(await feed())
-if(d.ok<d.total*.65||!d.rows.some(x=>x.n)||!d.rows.some(x=>!x.n)||d.rows.length<40)throw Error('Insufficient data')
-fs.writeFileSync('data.json',JSON.stringify(d));save();last=Date.now();res.end('ok')
+try{await require("./update.cjs")(true);save();last=Date.now();res.end('ok')
 }catch(e){console.error(e);res.writeHead(502);res.end()}finally{active=false}
 return}
 res.writeHead(404);res.end()

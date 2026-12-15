@@ -10,10 +10,10 @@ function enrich(x){
 const base='https://www.mirkvartir.ru/Москва/'
 const jobs=[]
 for(let t of ['Вторичное+жилье','Новостройки']){
- for(let i=1;i<=(t[0]=="В"?35:5);i++)jobs.push([base+t+'/'+(i===1?'':'?p='+i),t[0]=='Н'])
- for(let s of (t[0]=='В'?'Пролетарская Красносельская Рижская Белорусская Шаболовская Павелецкая Дубровка Автозаводская Сокольники Алексеевская Динамо Тульская Марьина+Роща Краснопресненская Площадь+Ильича Серпуховская Спортивная Фрунзенская Аэропорт Электрозаводская': 'Дубровка Автозаводская Тульская Алексеевская Римская').split(' '))for(let page=1;page<=(t[0]=="В"?3:1);page++)jobs.push([base+"метро+"+s+"/"+t+"/"+(page>1?"?p="+page:""),t[0]=="Н"])
+ for(let i=1;i<=(t[0]=="В"?125:5);i++)jobs.push([base+t+'/'+(i===1?'':'?p='+i),t[0]=='Н'])
+ for(let s of (t[0]=='В'?'Пролетарская Красносельская Рижская Белорусская Шаболовская Павелецкая Дубровка Автозаводская Сокольники Алексеевская Динамо Тульская Марьина+Роща Краснопресненская Площадь+Ильича Серпуховская Спортивная Фрунзенская Аэропорт Электрозаводская': 'Дубровка Автозаводская Тульская Алексеевская Римская').split(' '))for(let page=1;page<=(t[0]=="В"?(s==="Дубровка"?3:5):1);page++)jobs.push([base+"метро+"+s+"/"+t+"/"+(page>1?"?p="+page:""),t[0]=="Н"])
 }
-for(let id of [161,411,481,477,1165,1421,1874,1124,1688])jobs.push(['https://api.pik.ru/v2/flat?block_id='+id,true,id])
+for(let id of [161,411,481,477,1165,1421,1874,1124,1688,1129,1131,530,518,1108,1580,118,1200])jobs.push(['https://api.pik.ru/v2/flat?block_id='+id,true,id])
 async function get([url,n,id]){
  let r=await fetch(url,{signal:AbortSignal.timeout(16000)})
  if(!r.ok)throw Error(r.status)
@@ -38,11 +38,13 @@ async function get([url,n,id]){
  }}
  return list.filter(x=>x.price>=4500000&&x.area>=24&&x.lat>55.35&&x.lat<56&&x.lon>37&&x.lon<38&&/^https:\/\/www\.(pik|mirkvartir)\.ru\//.test(x.url)&&(!x.date||Date.now()-Date.parse(x.date)<31*86400000)).map(enrich)
 }
-async function refresh(){
+async function refresh(quick=false){
+const slot=Math.floor(Date.now()/1800000)
+const batch=quick?jobs.filter(([url,n],j)=>!n&&(j<6||j%12===slot%12)):jobs
 let rows=new Map(),i=0,ok=0,errors=[]
-async function worker(){while(i<jobs.length){let job=jobs[i++];try{let a=await get(job);ok++;for(let x of a)rows.set(x.url,x)}catch(e){errors.push(job[0]+' '+e.message)}await new Promise(r=>setTimeout(r,450))}}
+async function worker(){while(i<batch.length){let job=batch[i++];try{let a=await get(job);ok++;for(let x of a)rows.set(x.url,x)}catch(e){errors.push(job[0]+' '+e.message)}await new Promise(r=>setTimeout(r,450))}}
 await Promise.all([worker(),worker()])
-let data={rows:[...rows.values()],time:new Date(),ok,total:jobs.length,errors}
+let data={rows:[...rows.values()],time:new Date(),ok,total:batch.length,errors}
 console.log(ok,rows.size,errors.length)
 return data
 }
@@ -51,6 +53,7 @@ module.exports=refresh
 async function check(x){
  let r=await fetch(x.url,{signal:AbortSignal.timeout(11000)})
  if([404,410].includes(r.status))return false
+ if(!r.ok)throw Error('HTTP '+r.status)
  let h=await r.text(),t=h.match(/<title>(.*?)<\/title>/i)?.[1]||'',price=t.match(/за (\d+) руб/)?.[1]
  let s=h.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,3200)
  if(/Департамент города Москвы по к|объявление (?:в архиве|снято)|аукцион|на торгах|торги по|объект реализуется|снят[оа] с продажи/i.test(s)||/студи|апартам|доля/i.test(t))return false
@@ -67,11 +70,19 @@ function targets(data){let a=data.rows.filter(x=>!x.n&&!x.checked).sort((x,y)=>x
 module.exports.targets=targets
 module.exports.check=check
 async function more(data,skipChecks=false){
- let a=skipChecks?[]:targets(data),removed=new Set(),i=0
+ let a=skipChecks?[]:targets(data).filter(x=>x.src==="Мир квартир").slice(0,40),removed=new Set(),i=0
  async function worker(){while(i<a.length){let x=a[i++];try{if(!await check(x))removed.add(x.url)}catch{}await new Promise(r=>setTimeout(r,500))}}
  async function addA101(data){
  let json=async url=>(await fetch('https://a101.ru/api/'+url,{signal:AbortSignal.timeout(14000)})).json()
- let flats=(await json('flats/?limit=100&ordering=price')).results.filter(x=>!x.studio&&x.room>=1&&x.status==1&&x.actual_price>=4500000&&x.area>=24)
+ let pool=[]
+ for(let offset=0;offset<5000;offset+=100){
+ let d=await json('flats/?limit=100&ordering=price&offset='+offset).catch(()=>null)
+ if(!d){data.errors.push('А101 '+offset);break}
+ pool.push(...d.results)
+ if(offset+100>=d.count||!d.results.length)break
+ await new Promise(r=>setTimeout(r,450))
+ }
+ let flats=pool.filter(x=>!x.studio&&x.room>=1&&x.status==1&&x.actual_price>=4500000&&x.area>=24)
  for(let slug of new Set(flats.map(x=>x.project_slug))){
  if(!['holm','desnarechie','prokshino','dzen-kvartaly','skandinaviya','yujnie-sadi','dom-na-dzhalilya'].includes(slug))continue
  try{let p=await json('projects/'+slug+'/'),[lat,lon]=p.coords.split(',').map(Number)
@@ -82,7 +93,7 @@ async function more(data,skipChecks=false){
  await Promise.all([worker(),worker(),require("./developers.cjs")(data,enrich),addA101(data).catch(()=>data.errors.push('А101'))])
  let seen=new Set()
  data.rows=data.rows.filter(x=>{let k=x.src=='Мир квартир'?[x.addr.toLowerCase().replaceAll('ё','е'),x.floor,x.area,x.rooms,x.price].join('|'):x.url;if(/Красноказарменная.*16б|Ленинградский пр-кт, 33а|Южнопортовый.*26стрА/i.test(x.addr)||removed.has(x.url)||seen.has(k))return false;seen.add(k);return true})
- data.time=new Date()
+ data.removed=[...removed,...(data.removed||[])];data.time=new Date()
  return data
 }
 module.exports.more=more

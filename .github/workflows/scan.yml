@@ -1,0 +1,47 @@
+name: Monitor Moscow listings
+on:
+  schedule:
+    - cron: '12,42 * * * *'
+  workflow_dispatch:
+    inputs:
+      full:
+        type: boolean
+        default: false
+        description: Include all developers
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: moscow-refresh
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 27
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.66.0
+      - name: Fetch and build
+        run: |
+          cp data.json "$RUNNER_TEMP/before.json"
+          node update.cjs ${{ inputs.full && '--full' || '' }}
+          node server.cjs --build
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json docs/index.html
+          git commit -m "Update Moscow listings"
+          git push
+          gh api --method POST repos/$GITHUB_REPOSITORY/pages/builds
+      - name: Notify subscribed chat
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SEARCH_URL: ${{ secrets.SEARCH_URL }}
+        run: node notify.cjs "$RUNNER_TEMP/before.json"

@@ -62,10 +62,14 @@ dialog{padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:
 @media(max-width:374px){.place{display:none}.mobPrice h2{font-size:20px}.mobPrice small{font-size:11px}.actions button,.actions a{font-size:12px}.mobBody{padding:10px}.cmpItem h3{font-size:16px}#mobileTop{padding:6px 10px 0}.tabbar button{font-size:10px}.mapitem .thumb{width:24%}}
 @media(max-height:520px){#quick{display:none}#mobileTop{padding:3px 10px}.tabbar button{flex-direction:row}.tabbar{padding:1px}body[data-mode="map"] main{flex-direction:row}body[data-mode="map"] #mapcard{width:45%;max-height:100%}.mapitem .thumb{display:none}}
 }
+
+#events{display:flex;gap:4px;padding:3px 10px 6px;overflow:auto;flex:none;scrollbar-width:none}#events button{font-size:12px;padding:7px 9px;white-space:nowrap;min-height:32px}#events button:not(.on){color:#19534b;background:#e8f3ef}#events button.on{background:#006854;color:white}
+.news{display:inline-block;background:#fff0d6;color:#884d14;border-radius:6px;padding:4px 7px;font-size:12px;font-weight:600;margin:4px 4px 4px 0}.hist{font-size:13px;margin:6px 0;color:#046b58}.hist summary{cursor:pointer}.hist div{display:flex;justify-content:space-between}
+#manager{width:min(440px,94vw);max-height:86dvh;overflow:auto;padding:20px;border-radius:18px;color:#183632}#manager input{width:100%;margin-bottom:10px}#manager p,#manager small{font-size:13px;line-height:1.55}#manager h2{margin:6px 0 16px}.entry{display:flex;gap:6px;margin:7px 0}.entry button:first-child{flex:1;text-align:left;overflow-wrap:anywhere;white-space:normal}#manager details{border-top:1px solid #ddd;padding:13px 0;margin-top:12px}#manager summary{cursor:pointer}
 </style>
 <body>
 <header><i>⌂</i><b>Ближе</b> Москва <small id="stamp" class="grow"></small><button id="sources">Источники и расчёт</button><button id="share">Поделиться</button><button id="refresh" class="on">↻ Обновить</button></header>
-<nav id="filters"><input id="query" placeholder="Улица, метро, ЖК…" type="search"><select id="type"><option value="">Оба рынка</option><option value="1">Новостройки</option><option value="0">Вторичка</option></select><label class="priceRange">Цена <input type="number" id="minPrice" min="0" step="any" placeholder="от" aria-label="Цена от, млн рублей"> до <input type="number" aria-label="Цена до, млн рублей" id="limit" value="22" min="1" step="any"> млн ₽</label><select id="rooms"><option value="1">1+ комн.</option><option value="2">2+ комн.</option><option value="3">3+ комн.</option></select><label>от <input type="number" id="area" value="24" min="24"> м²</label><select id="walk"><option value="99999">До метро</option><option value="300">до 300 м</option><option value="500">до 500 м</option><option value="800">до 800 м</option><option value="1200">до 1,2 км</option></select><select id="center"><option value="100">До центра</option><option value="4">до 4 км</option><option value="5">до 5 км</option><option value="8">до 8 км</option><option value="12">до 12 км</option></select><select id="src" aria-label="Источник"><option value="">Все источники</option><option value="Авито">Авито · через агрегатор</option><option value="Циан">Циан · через агрегатор</option><option value="Мир квартир">Мир квартир</option><option value="ПИК">ПИК</option><option value="А101">А101</option><option value="Гранель">Гранель</option><option value="ФСК">ФСК</option><option value="Брусника">Брусника</option></select><button id="liked">♡ Избранное</button><button id="toggle" style="display:none" onclick="$('money').classList.toggle('open')">Ипотека</button><button id="reset">Сбросить</button></nav>
+<nav id="filters"><input id="query" placeholder="Улица, метро, ЖК…" type="search"><select id="type"><option value="">Оба рынка</option><option value="1">Новостройки</option><option value="0">Вторичка</option></select><label class="priceRange">Цена <input type="number" id="minPrice" min="0" step="any" placeholder="от" aria-label="Цена от, млн рублей"> до <input type="number" aria-label="Цена до, млн рублей" id="limit" value="22" min="1" step="any"> млн ₽</label><select id="rooms"><option value="1">1+ комн.</option><option value="2">2+ комн.</option><option value="3">3+ комн.</option></select><label>от <input type="number" id="area" value="24" min="24"> м²</label><select id="walk"><option value="99999">До метро</option><option value="300">до 300 м</option><option value="500">до 500 м</option><option value="800">до 800 м</option><option value="1200">до 1,2 км</option></select><select id="center"><option value="100">До центра</option><option value="4">до 4 км</option><option value="5">до 5 км</option><option value="8">до 8 км</option><option value="12">до 12 км</option></select><select id="src" aria-label="Источник"><option value="">Все источники</option><option>Авито</option><option>Циан</option><option>Яндекс Недвижимость</option><option>Restate</option><option>Move.ru</option><option>Мир квартир</option><option>ПИК</option><option>А101</option><option>Гранель</option><option>ФСК</option><option>Брусника</option><option>Донстрой</option><option>Абсолют</option><option value="similar">Похожие на Авито / Циане</option></select><select id="event" aria-label="Подборка"><option value="">Все предложения</option><option value="hot">Горячие</option><option value="fresh">Новые за 24 ч</option><option value="cut">Снижение цены</option></select><button onclick="manage()">Мои поиски</button><button id="liked">♡ Избранное</button><button id="toggle" style="display:none" onclick="$('money').classList.toggle('open')">Ипотека</button><button id="reset">Сбросить</button></nav>
 <section class="tools" id="money"><b>Ипотека · по желанию</b><label>Взнос <input type="number" id="down" placeholder="—" step="any" min="0" max="100">%</label><label>Ставка <input id="rate" type="number" placeholder="—" min="0" max="50" step="any">%</label><label>Срок <input type="number" id="years" placeholder="—" min="1" max="35"> лет</label><label>До <input type="number" id="cap" placeholder="∞" min="0" step="any"> тыс. ₽/мес.</label><label><input id="promo" type="checkbox"> ПИК от 12,39% до 15 лет</label><button id="clearLoan" type="button">Очистить ипотеку</button></section>
 <section class="phone" id="mobileTop">
 <div class="phoneRow"><strong class="grow">Ближе<span class="place">Москва</span></strong><button class="round" id="mobileShare" aria-label="Поделиться" onclick="$('share').click()"></button><button class="primary" id="openFilters" onclick="panel()">Фильтры</button></div>
@@ -74,13 +78,15 @@ dialog{padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:
 <dialog id="viewer"></dialog><dialog id="picker"><div class="filterTop"><h2>Выберите квартиру</h2><button onclick="$('picker').close()">Закрыть</button></div><input id="pickSearch" placeholder="Улица, станция или ЖК" type="search"><div id="pickResults"></div></dialog>
 <footer class="phone tabbar" id="tabs"></footer>
 <div id="note"></div>
-<main><aside><div class="row bar"><b class="grow" id="count"></b><select id="sort"><option value="score">Выгоднее</option><option value="km">Ближе к центру</option><option value="m">Ближе к метро</option><option value="pay">Меньше платёж</option><option value="price">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="ppm">Дешевле за м²</option><option value="area">Больше площадь</option></select></div><div id="rangeText"></div><div id="cards"></div><div id="pages"><button id="prev">←</button><span id="pg"></span><button id="next">→</button></div></aside><div id="map"></div><section id="mapcard" class="phone"></section><section id="compare" class="phone"></section></main>
-<dialog id="about"><button style="float:right" onclick="this.parentNode.close()">Закрыть</button><h2>Как читать подборку</h2><p id="stats"></p>
+<main><aside><div class="row bar"><b class="grow" id="count"></b><select id="sort"><option value="score">Выгоднее</option><option value="km">Ближе к центру</option><option value="m">Ближе к метро</option><option value="pay">Меньше платёж</option><option value="price">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="ppm">Дешевле за м²</option><option value="area">Больше площадь</option></select></div><div id="events"></div><div id="rangeText"></div><div id="cards"></div><div id="pages"><button id="prev">←</button><span id="pg"></span><button id="next">→</button></div></aside><div id="map"></div><section id="mapcard" class="phone"></section><section id="compare" class="phone"></section></main>
+<dialog id="manager"><button style="float:right" onclick="$('manager').close()">Закрыть</button><h2>Мои поиски</h2><p>Фильтры останутся в этом браузере. Для родных можно скопировать ссылку кнопкой «Поделиться».</p><input id="titleQuery" maxlength="60" placeholder="Например, для родителей"><button class="primary" id="saveQuery">Сохранить текущий поиск</button><div id="entries"></div>
+<details><summary>Импорт с Циана, Авито и Яндекса</summary><p>На компьютере откройте выдачу вторички Москвы на <a href="https://www.cian.ru/kupit-kvartiru-vtorichka/" target="_blank">Циане</a>, <a href="https://www.avito.ru/moskva/kvartiry/prodam/vtorichka-ASgBAgICAkSSA8YQ5geMUg" target="_blank">Авито</a> или <a href="https://realty.yandex.ru/moskva/kupit/kvartira/vtorichniy-rynok/" target="_blank">Яндексе</a>. Сохраните страницу через Ctrl+S в формате HTML и выберите файл. Нужна страница с карточками. Данные останутся на устройстве, без точек на карте и общего доступа.</p><input id="loadFile" type="file" accept=".htm,.html" multiple><p id="localInfo"></p><button id="clearLocal">Очистить импорт</button></details>
+<small>«Новые» — замечены впервые за 24 часа. «Снижение» — последняя цена ниже предыдущей. «Горячие» — цена за м² ниже медианы минимум на 10% и до метро не больше 1,2 км по прямой. Сравнение по 5 и более предложениям в радиусе 2 км с тем же типом рынка, метро, числом комнат и площадью в пределах ±20%. Ремонт и условия сделки нужно проверять отдельно.</small></dialog><dialog id="about"><button style="float:right" onclick="this.parentNode.close()">Закрыть</button><h2>Как читать подборку</h2><p id="stats"></p>
 <p>Выборка Москвы от 4,5 млн ₽, от 24 м². У «Мира квартир» смотрим первые страницы города и отдельные станции, у ПИК — первые страницы выбранных ЖК, у А101, ФСК, Гранель и Брусники — выбранные проекты. Объявления агрегатора старше 30 дней при загрузке исключены. Возможны дубли, торги, апартаменты и неточные адреса. Проверяйте статус жилья, наличие и цену у продавца.</p>
 <p><b>Рейтинг из 100.</b> До 35 баллов за близость к Красной площади, 25 за метро, 20 за низкую цену м² и 20 за низкий платёж. Баллы линейно снижаются до нуля на 15 км, 1,5 км, 800 тыс. ₽/м² и 400 тыс. ₽/мес. соответственно. Без расчёта ипотеки учитываются первые три критерия, их сумма пересчитывается на шкалу от 0 до 100. Максимум по цене метра при 200 тыс. ₽ и ниже. Это сравнительный ориентир, без оценки ремонта и юридических рисков.</p>
 <p>Расстояния по прямой от точки дома или ЖК до центра станции по <a href="https://api.hh.ru/metro/1" target="_blank">справочнику hh.ru</a>, без МЦК и МЦД. Проверьте открытие станции и пеший путь. На карте цена в млн ₽, рядом число вариантов в группе. Приблизьте карту для разделения групп. У групп показан диапазон цен, у выбранной квартиры — её цена.</p>
 <p>Аннуитет, ставка задаётся вручную. Для расчёта укажите взнос, ставку и срок. Лимит платежа необязателен. Страховка, комиссии и возможная наценка за снижение ставки не учтены. Акция ПИК применяется только к отмеченным лотам при взносе от 20,01% и сроке до 15 лет. Если фактическая цена меняется, запросите новый расчёт. <a target="_blank" href="https://frankrg.com/data-hub/category/mortgage/chart/29612">Сравнение банков</a>.</p>
-<p>Если внешняя страница не открывается, используйте «В этой вкладке» или скопируйте ссылку в браузер. Сайты могут запросить проверку. Поиск по адресу может показать другие квартиры. В фильтре «до» учитывается основная цена карточки. Сравнительные цены других площадок могут выходить за выбранный бюджет.</p><p>Без прямой выгрузки из <a href="https://www.avito.ru/moskva/kvartiry/prodam" target="_blank">Авито</a> и <a href="https://www.cian.ru/kupit-kvartiru-moskva/" target="_blank">Циана</a>. В части карточек приведены цены Циана и Авито из раздела похожих предложений «Мира квартир». Ссылки ведут к агрегатору. Объекты и условия могут различаться.</p><details><summary>Пропуски при загрузке каталогов</summary><div id="errors" style="overflow-wrap:anywhere"></div></details></dialog>
+<p>Если внешняя страница не открывается, используйте «В этой вкладке» или скопируйте ссылку в браузер. Сайты могут запросить проверку. Поиск по адресу может показать другие квартиры. В фильтре «до» учитывается основная цена карточки. Сравнительные цены других площадок могут выходить за выбранный бюджет.</p><p>Прямые карточки Авито, Циана и Яндекса зависят от доступа к публичной выдаче. При проверке браузера сбор останавливается. У предложений без координат нет метки на карте. Ссылки на похожие предложения «Мира квартир» ведут к агрегатору и могут относиться к другому объекту. Метка «Совпадение» означает совпадение адреса, цены, комнат, площади и этажа. Отсутствие в выдаче не доказывает продажу. После 72 часов без подтверждения объект скрывается при успешном обновлении.</p><details><summary>Пропуски при загрузке каталогов</summary><div id="errors" style="overflow-wrap:anywhere"></div></details></dialog>
 <script>/*LEAF*/
 </script><script>
 const data=/*DATA*/, $=id=>document.getElementById(id), num=id=>+$(id).value,fmt=n=>Math.round(n).toLocaleString('ru-RU'),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),date=s=>new Date(s).toLocaleDateString('ru-RU')
@@ -92,7 +98,7 @@ let loaded=false;tiles.on('tileload',()=>loaded=true);tiles.on('tileerror',()=>{
 let legend=L.control({position:'topleft'});legend.onAdd=()=>{let e=L.DomUtil.create('div','legend');e.innerHTML='<b style="color:#08775e">● Новостройки</b>　● Вторичка<br>Цены в млн ₽ · расстояния по прямой';return e};legend.addTo(map)
 L.circleMarker([55.75393,37.620795],{radius:6,color:'#ba5332',fillOpacity:1}).addTo(map).bindTooltip('Красная площадь')
 $('stamp').textContent='Загрузка '+new Date(data.time).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})+' · выборка'
-$('stats').textContent=['Мир квартир','ПИК','А101','Гранель','Брусника','ФСК'].map(s=>s+' — '+data.rows.filter(x=>x.src===s).length).join(' · ')+' · Сверены цены в '+data.rows.filter(x=>x.checked).length+' карточках вторички.'
+$('stats').textContent=[...new Set(data.rows.map(x=>x.src))].map(s=>s+' — '+data.rows.filter(x=>x.src===s).length).join(' · ')+' · Сверены цены в '+data.rows.filter(x=>x.checked).length+' карточках вторички.'
 $('errors').innerText=data.errors.join('\n')||'Ошибок каталогов не зафиксировано'
 $('sources').onclick=()=>$('about').showModal()
 $('refresh').onclick=async()=>{
@@ -103,9 +109,76 @@ $('refresh').onclick=async()=>{
 if(location.protocol==='file:')$('refresh').textContent='Локальный сервис ↗'
 const publicUrl='https://owl-14.github.io/blizhe-moscow/'
 if(location.protocol==='https:'){$('refresh').hidden=true;$('stamp').textContent=$('stamp').textContent.replace('Загрузка','Снимок на').replace(' · выборка',' · обновляется при публикации')}
-const shareFields=['minPrice','limit','query','type','rooms','area','center','walk','src','sort']
+/*CARDS*/
+const DAY=86400000
+function readLocal(k){try{return JSON.parse(localStorage.getItem('blizhe.'+k)||'[]')}catch{return []}}
+function putLocal(k,a){try{localStorage.setItem('blizhe.'+k,JSON.stringify(a));return true}catch{alert('Нет места в памяти браузера');return false}}
+let searches=readLocal('searches')
+let privateRows=readLocal('private').filter(x=>/^https:\/\/(www\.cian\.ru\/sale\/flat\/|www\.avito\.ru\/moskva\/kvartiry\/|realty\.yandex\.ru\/offer\/)/.test(x.url))
+function usePrivate(){
+ data.rows=data.rows.filter(x=>!x.local)
+ const links=new Set(data.rows.flatMap(x=>[x,...x.also||[]].map(y=>y.url)))
+ for(let x of privateRows)if(!links.has(x.url))data.rows.push({...x,local:true,m:99999,km:100,station:'Адрес без координат'})
+}
+usePrivate()
+function fresh(x){return !x.initial&&Date.now()-x.first<DAY}
+function diff(x){let h=x.hist;return h?.length>1?h.at(-2)[1]-x.price:0}
+function hot(x){return x.saving>=10&&x.m<=1200&&Date.now()-x.seen<=DAY}
+function changes(x){
+ let delta=diff(x),a=x.hist||[],label=[]
+ if(fresh(x))label.push('Новое · 24 ч')
+ if(delta>0)label.push('−'+fmt(delta)+' ₽')
+ if(hot(x))label.push('На '+x.saving+'% ниже медианы · '+x.sample+' аналогов')
+ if(x.local)label.push('Личный импорт')
+ if(Date.now()-x.seen>DAY)label.push('Последняя проверка '+date(x.seen))
+ let html=label.map(t=>'<span class="news">'+t+'</span>').join('')
+ if(a.length>=2){
+ let prices=a.map(t=>t[1]),min=Math.min(...prices),max=Math.max(...prices)
+ let pts=a.map((t,i)=>[5+i*290/(a.length-1),53-46*(t[1]-min)/(max-min||1)].join(',')).join(' ')
+ html+='<details class="hist"><summary>История цены · '+a.length+' отметок</summary><svg viewBox="0 0 300 60" width="100%" height="64"><polyline points="'+pts+'" fill="none" stroke="#07816b" stroke-width="2.5"/></svg>'+a.slice().reverse().map(([t,p])=>'<div>'+date(t)+'　<b>'+fmt(p)+' ₽</b></div>').join('')+'</details>'
+ }
+ return html+(x.also||[]).map(t=>'<a class="source" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">Совпадение · '+esc(t.src)+' ↗</a>').join('')
+}
+function matchEvent(x){switch($('event').value){case 'hot':return hot(x);case 'cut':return diff(x)>0;case 'fresh':return fresh(x);default:return true}}
+function showSearches(){
+ $('entries').innerHTML=searches.map((t,i)=>'<div class="entry"><button onclick="restore('+i+')">'+esc(t.title)+'</button><button onclick="forget('+i+')" aria-label="Удалить поиск">×</button></div>').join('')||'<p>Здесь появятся ваши подборки.</p>'
+ $('localInfo').textContent='Личных карточек на устройстве · '+privateRows.length
+}
+function manage(){showSearches();$('manager').showModal()}
+function forget(i){searches.splice(i,1);putLocal('searches',searches);showSearches()}
+function restore(i){
+ for(let [k,v] of Object.entries(searches[i].fields))if(shareFields.includes(k))$(k).value=v
+ only=false;$('liked').classList.remove('on');$('manager').close();$('panel').close()
+ if(phone.matches)go('feed')
+ draw()
+}
+$('saveQuery').onclick=()=>{
+ let fields=Object.fromEntries(shareFields.map(k=>[k,$(k).value]))
+ let title=$('titleQuery').value.trim()||[$('type').selectedOptions[0].textContent,'до '+fields.limit+' млн ₽',fields.query,fields.src].filter(Boolean).join(' · ')
+ searches.unshift({title,fields});putLocal('searches',searches);$('titleQuery').value='';showSearches()
+}
+$('loadFile').onchange=async e=>{
+ const before=privateRows.length
+ for(let file of e.target.files){
+ let doc=document.createElement('template');doc.innerHTML=await file.text()
+ for(let x of extractCards(doc.content)){
+ let y=privateRows.find(t=>t.url===x.url)
+ if(y){if(y.price!==x.price)y.hist.push([Date.now(),x.price]);Object.assign(y,x,{seen:Date.now()})}
+ else privateRows.push({...x,first:Date.now(),seen:Date.now(),hist:[[Date.now(),x.price]]})
+ }
+ }
+ putLocal('private',privateRows);usePrivate();showSearches();draw();e.target.value=''
+ $('localInfo').textContent='Добавлено '+(privateRows.length-before)+' · на устройстве '+privateRows.length+'. Проверьте фильтры цены и расстояния.'
+}
+$('clearLocal').onclick=()=>{privateRows=[];putLocal('private',[]);usePrivate();showSearches();draw()}
+function eventBar(){
+ $('events').innerHTML=[['','Все'],['hot','Горячие'],['fresh','Новые'],['cut','Снижение']].map(([v,t])=>'<button data-kind="'+v+'" class="'+($('event').value===v?'on':'')+'">'+t+'</button>').join('')+'<button onclick="manage()">Мои поиски</button>'
+}
+$('events').onclick=e=>{if(e.target.dataset.kind!=null){$('event').value=e.target.dataset.kind;draw()}}
+
+const shareFields=['minPrice','limit','query','type','rooms','area','center','walk','src','sort','event']
 const params=new URLSearchParams(location.search)
-function publicId(x){return x.src+'-'+x.url.match(/(\d+)\/?$/)?.[1]}
+function publicId(x){return x.src+'-'+(x.url.match(/(\d+)\/?$/)?.[1]||x.url.split('/').at(-1))}
 function sharedURL(){
  const u=new URL(publicUrl)
  for(let id of shareFields)if($(id).value)u.searchParams.set(id,$(id).value)
@@ -145,7 +218,7 @@ function draw(){map.closePopup();
  const invalid=[...loanFields,'cap'].some(id=>!$(id).validity.valid)
  $('note').textContent=invalid?'Проверьте выделенные поля ипотеки. Поиск продолжается без некорректных условий.':!loanReady&&partial?'Поиск работает без ипотеки. Для расчёта платежа укажите взнос, ставку и срок.':$('promo').checked&&(num('down')<20.01||num('years')>15)?'Для расчёта по акции задайте срок до 15 лет и взнос от 20,01%. Пока действует обычная ставка.':''
  let q=$('query').value.toLowerCase().replaceAll('ё','е').trim(),k=$('sort').value
- list=data.rows.filter(x=>(!$("src").value||$("src").value===x.src||x.platforms?.some(p=>p.name===$("src").value))&&(!only||fav.has(x.url))&&($('type').value===''||+x.n===num('type'))&&x.price>=Math.round(num('minPrice')*1e6)&&x.price<=Math.round(num('limit')*1e6)&&x.rooms>=num('rooms')&&x.area>=num('area')&&x.m<=num('walk')&&x.km<=num('center')&&[x.addr,x.info,x.src,x.station].join(' ').toLowerCase().replaceAll('ё','е').includes(q)).map(calc).filter(x=>!loanReady||!hasCap||x.pay<=num('cap')*1000).sort((a,b)=>k==='expensive'?b.price-a.price:(['score','area'].includes(k)?-1:1)*(a[k]-b[k]))
+ eventBar();list=data.rows.filter(x=>matchEvent(x)&&(!$("src").value||$("src").value===x.src||x.also?.some(p=>p.src===$("src").value)||($("src").value==="similar"&&x.platforms?.length))&&(!only||fav.has(x.url))&&($('type').value===''||+x.n===num('type'))&&x.price>=Math.round(num('minPrice')*1e6)&&x.price<=Math.round(num('limit')*1e6)&&x.rooms>=num('rooms')&&x.area>=num('area')&&x.m<=num('walk')&&x.km<=num('center')&&[x.addr,x.info,x.src,x.station].join(' ').toLowerCase().replaceAll('ё','е').includes(q)).map(calc).filter(x=>!loanReady||!hasCap||x.pay<=num('cap')*1000).sort((a,b)=>k==='expensive'?b.price-a.price:(['score','area'].includes(k)?-1:1)*(a[k]-b[k]))
  if(!phone.matches&&incoming.length)list.sort((a,b)=>Number(incoming.includes(b.url))-Number(incoming.includes(a.url)))
  $('count').textContent='Найдено '+list.length
  const prices=list.map(x=>x.price)
@@ -163,7 +236,7 @@ function draw(){map.closePopup();
   return
  }
  map.invalidateSize()
- if(list.length)map.fitBounds(L.latLngBounds(list.map(x=>[x.lat,x.lon])),{padding:[45,45],maxZoom:14,animate:false})
+ if(list.some(x=>!x.unlocated))map.fitBounds(L.latLngBounds(list.filter(x=>!x.unlocated).map(x=>[x.lat,x.lon])),{padding:[45,45],maxZoom:14,animate:false})
  paint()
 }
 function moreLinks(x,i){
@@ -183,9 +256,9 @@ function renderPage(){
  $('pages').style.display=''
  $('cards').innerHTML=list.slice(page*size,(page+1)*size).map((x,j)=>{let i=j+page*size;return `<article id="c${i}" class="${selected==x.url?'active':''}"><div class="row"><h2 class="grow">${fmt(x.price)} ₽</h2><span class="score" title="Баллы по формуле сервиса">${x.score.toFixed(1)} / 100</span><button class="fav" aria-label="Сохранить">${fav.has(x.url)?'♥':'♡'}</button></div>
  <div>${x.rooms}-комн. · ${x.area} м² ${x.floor?'· '+esc(x.floor)+' эт.':''} · ${fmt(x.ppm)} ₽/м²</div>
- <h3>${esc(x.addr)}</h3><span class="dot">М</span> ${esc(x.station)} · ${fmt(x.m)} м　·　центр ${x.km.toFixed(1)} км
- <p class="muted">${x.n?'Новостройка':'Вторичка'} · ${esc(x.src)} · ${x.date?'обновлено '+date(x.date):'загрузка '+date(data.time)}${x.checked?' · цена при загрузке сверена':''}<br>${esc(x.info)}</p>
- ${(x.platforms||[]).map(p=>'<a class="source" href="'+esc(p.link)+'" rel="noopener" target="_blank">'+esc(p.name)+' · '+esc(p.range)+' ↗</a>').join('')}
+ <h3>${esc(x.addr)}</h3>${x.unlocated?"Без координат":metro(x)+"Центр "+x.km.toFixed(1)+" км"}<div>${changes(x)}</div>
+ <p class="muted">${x.n?'Новостройка':'Вторичка'} · ${esc(x.src)} · ${x.date?'обновлено '+date(x.date):'загрузка '+date(x.seen||data.time)}${x.checked?' · цена при загрузке сверена':''}<br>${esc(x.info)}</p>
+ ${(x.platforms||[]).map(p=>'<a class="source" href="'+esc(p.link)+'" rel="noopener" target="_blank">'+'Похожие · '+esc(p.name)+' · '+esc(p.range)+' ↗</a>').join('')}
  <div class="row pay"><strong class="grow">${loanReady?fmt(x.pay)+' ₽/мес.'+(x.special?' ∙ 12,39%':''):''}</strong><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Объявление ↗</a></div>
  ${loanReady?'<small>Взнос '+fmt(x.price*num('down')/100)+' ₽ · кредит '+fmt(x.price*(1-num('down')/100))+' ₽</small>':''}
  ${moreLinks(x,i)}
@@ -197,7 +270,7 @@ $('next').onclick=()=>{page++;renderPage()}
 function paint(){if(phone.matches&&mode!=='map')return;
  markers.forEach(m=>m.remove());markers=[]
  let groups=new Map()
- list.forEach((x,i)=>{let v=map.project([x.lat,x.lon]),k=Math.floor(v.x/134)+','+Math.floor(v.y/44);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i)})
+ list.forEach((x,i)=>{if(x.unlocated)return;let v=map.project([x.lat,x.lon]),k=Math.floor(v.x/134)+','+Math.floor(v.y/44);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i)})
  for(let ids of groups.values()){
  let pick=ids.find(i=>list[i].url===selected),x=list[pick??ids[0]],active=pick!=null
  const values=ids.map(i=>list[i].price/1e6),lo=Math.min(...values),hi=Math.max(...values)
@@ -208,10 +281,10 @@ function paint(){if(phone.matches&&mode!=='map')return;
  markers.push(mk)
  }}
 map.on('zoomend',paint)
-function focusCard(i,zoom){let x=list[i];selected=x.url;if(page!==Math.floor(i/size)){page=Math.floor(i/size);renderPage()}document.querySelector('article.active')?.classList.remove('active');$('c'+i).classList.add('active');paint();if(zoom){map.closePopup();map.setView([x.lat,x.lon],15)}else $('cards').scrollTop=$('c'+i).offsetTop-$('c'+(page*size)).offsetTop}
+function focusCard(i,zoom){let x=list[i];selected=x.url;if(page!==Math.floor(i/size)){page=Math.floor(i/size);renderPage()}document.querySelector('article.active')?.classList.remove('active');$('c'+i).classList.add('active');paint();if(x.unlocated)return;if(zoom){map.closePopup();map.setView([x.lat,x.lon],15)}else $('cards').scrollTop=$('c'+i).offsetTop-$('c'+(page*size)).offsetTop}
 $('cards').onclick=e=>{if(phone.matches)return;let a=e.target.closest('article');if(!a?.id||e.target.closest('a,details,.other'))return;let i=+a.id.slice(1),x=list[i];if(e.target.closest('.fav')){fav.has(x.url)?fav.delete(x.url):fav.add(x.url);try{localStorage.setItem('blizhe.saved',JSON.stringify([...fav]))}catch{};e.target.textContent=fav.has(x.url)?'♥':'♡';if(only)draw()}else focusCard(i,true)}
 $('liked').onclick=()=>{only=!only;$('liked').classList.toggle('on',only);draw()}
-$('reset').onclick=()=>{if(mode==='saved'){mode='feed';document.body.dataset.mode=mode}document.querySelectorAll('input,select').forEach(e=>{if(e.tagName==='SELECT')e.selectedIndex=0;else if(e.type==='checkbox')e.checked=false;else e.value=e.defaultValue});only=false;selected='';$('liked').classList.remove('on');draw()}
+$('reset').onclick=()=>{if(mode==='saved'){mode='feed';document.body.dataset.mode=mode}document.querySelectorAll('#filters input,#filters select,#money input,#sort').forEach(e=>{if(e.tagName==='SELECT')e.selectedIndex=0;else if(e.type==='checkbox')e.checked=false;else e.value=e.defaultValue});only=false;selected='';$('liked').classList.remove('on');draw()}
 $('clearLoan').onclick=()=>{clearTimeout(timer);for(const id of [...loanFields,'cap'])$(id).value='';$('promo').checked=false;draw()}
 let timer
 function filterError(){if(phone.matches){$('feedback').textContent=$('note').textContent;$('applyFilters').disabled=true}}
@@ -284,20 +357,20 @@ function photos(x){return (x.images||[]).filter(s=>/^https:\/\//.test(s))}
 function picture(x,src){return src?'<img class="'+(x.plan?'plan':'')+'" src="'+esc(src)+'" alt="'+esc((x.plan?'Планировка · ':'Фото · ')+x.addr)+'" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.remove()">':''}
 function thumb(x){return '<div class="thumb">Нет фото'+picture(x,photos(x)[0])+'</div>'}
 function features(x){return x.rooms+'-комн. · '+x.area.toLocaleString('ru-RU')+' м²'+(x.floor?' · '+esc(x.floor)+' эт.':'')}
-function metro(x){return '<div class="station"><b>М</b> '+esc(x.station)+' · '+fmt(x.m)+' м</div>'}
+function metro(x){if(x.unlocated)return '<small>Без координат</small>';return '<div class="station"><b>М</b> '+esc(x.station)+' · '+fmt(x.m)+' м</div>'}
 function external(x,label){return '<a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">'+label+' ↗</a>'}
 function mobileCard(x,i){
  const imgs=photos(x)
  return '<article id="c'+i+'"><div class="media"><div class="track" onscroll="photoPosition(this)">'+(imgs.length?imgs:[null]).map(s=>'<div class="slide" onclick="viewImage('+i+',this)">Изображение недоступно'+picture(x,s)+'</div>').join('')+'</div>'+heart(i)+'<div class="badge">'+features(x)+'</div>'+(imgs.length>1?'<span class="photoCount">1 / '+imgs.length+'</span>':x.plan?'<span class="photoCount">План</span>':'')+'</div>'+
  '<div class="mobBody"><div class="mobPrice"><h2 class="grow">'+fmt(x.price)+' ₽</h2><small>'+fmt(x.ppm)+' ₽/м²</small></div><h3>'+esc(x.addr)+'</h3>'+metro(x)+
- '<div class="muted">Центр '+x.km.toFixed(1)+' км · '+esc(x.src)+' · '+(x.n?'Новостройка':'Вторичка')+'</div>'+
+ changes(x)+'<div class="muted">'+(x.unlocated?'':'Центр '+x.km.toFixed(1)+' км · ')+esc(x.src)+' · '+(x.n?'Новостройка':'Вторичка')+'</div>'+
  (loanReady?'<div class="loan">'+fmt(x.pay)+' ₽/мес.'+(x.special?' · 12,39%':'')+'</div>':'')+
- '<div class="actions"><button onclick="go(\'map\','+i+')">На карте</button><button onclick="compareWith('+i+')">Сравнить</button>'+external(x,'Открыть')+'</div>'+
+ '<div class="actions">'+(x.unlocated?'':'<button onclick="go(\'map\','+i+')">На карте</button>')+'<button onclick="compareWith('+i+')">Сравнить</button>'+external(x,'Открыть')+'</div>'+
  '<details class="extra"><summary>Подробнее · '+x.score.toFixed(1)+' из 100</summary><p>'+esc(x.info||'')+'</p>'+
- '<small>Расстояния по прямой · '+(x.date?'Обновлено '+date(x.date):'Загрузка '+date(data.time))+'</small>'+
+ '<small>Расстояния по прямой · '+(x.date?'Обновлено '+date(x.date):'Загрузка '+date(x.seen||data.time))+'</small>'+
  (loanReady?'<p>Взнос '+fmt(x.price*num('down')/100)+' ₽ · кредит '+fmt(x.price*(1-num('down')/100))+' ₽</p>':'')+
  (x.deal?'<p class="promo">'+esc(x.deal)+'</p>':'')+
- (x.platforms||[]).map(p=>'<a class="source" href="'+esc(p.link)+'" rel="noopener" target="_blank">'+esc(p.name)+' · '+esc(p.range)+' ↗</a>').join('')+moreLinks(x,i)+'</details></div></article>'
+ (x.platforms||[]).map(p=>'<a class="source" href="'+esc(p.link)+'" rel="noopener" target="_blank">'+'Похожие · '+esc(p.name)+' · '+esc(p.range)+' ↗</a>').join('')+moreLinks(x,i)+'</details></div></article>'
 }
 function viewImage(i,element){
  const imgs=photos(list[i]);if(!imgs.length)return
@@ -329,9 +402,12 @@ document.addEventListener('click',e=>{
 function openMap(focus){
  deck=[];mapIndex=Math.max(0,list.findIndex(x=>x.url===selected))
  if(!list.length){map.invalidateSize();$('mapcard').innerHTML=empty('С такими фильтрами квартир нет.');paint();return}
+ if(list[mapIndex].unlocated){mapIndex=Math.max(0,list.findIndex(x=>!x.unlocated))}
+ if(list[mapIndex].unlocated){$('mapcard').innerHTML=empty('Для этой выборки нет координат.');paint();return}
  showMapCard(mapIndex,false)
  map.invalidateSize({pan:false})
  const x=list[mapIndex]
+ if(x.unlocated){paint();return}
  if(focus)map.setView([x.lat,x.lon],15,{animate:false})
  else if(list.length===1)map.setView([x.lat,x.lon],14,{animate:false})
  else map.setView([x.lat,x.lon],list.length<10?13:12,{animate:false})
@@ -343,9 +419,9 @@ function showMapCard(i,pan=true){
  $('mapcard').innerHTML='<div class="mapline"><b class="grow">'+(position+1)+' из '+(deck.length||list.length)+(deck.length?' в группе':'')+'</b>'+(deck.length?'<button onclick="deck=[];showMapCard(mapIndex)">Все</button>':'')+'<button aria-label="Назад" onclick="stepMap(-1)">←</button><button aria-label="Вперёд" onclick="stepMap(1)">→</button>'+heart(i)+'</div>'+
  '<div class="mapitem" onclick="go(\'feed\','+i+')">'+thumb(x)+'<div><h2>'+fmt(x.price)+' ₽</h2><p>'+features(x)+'</p><b>'+esc(x.addr)+'</b>'+metro(x)+'</div></div><div class="actions"><button onclick="go(\'feed\','+i+')">В ленте</button><button onclick="compareWith('+i+')">Сравнить</button>'+external(x,'Открыть')+'</div>'
  $('mapcard').scrollTop=0
- if(pan){map.invalidateSize({pan:false});map.panTo([x.lat,x.lon],{animate:false});paint()}
+ if(pan&&!x.unlocated){map.invalidateSize({pan:false});map.panTo([x.lat,x.lon],{animate:false});paint()}
 }
-function stepMap(n){let a=deck.length?deck:null,len=a?a.length:list.length;if(!len)return;let j=((a?a.indexOf(mapIndex):mapIndex)+n+len)%len;showMapCard(a?a[j]:j)}
+function stepMap(n){let a=deck.length?deck:list.map((x,i)=>x.unlocated?-1:i).filter(i=>i>=0),len=a?a.length:list.length;if(!len)return;let j=((a?a.indexOf(mapIndex):mapIndex)+n+len)%len;showMapCard(a?a[j]:j)}
 let touch
 $('mapcard').ontouchstart=e=>{touch=e.touches[0]}
 $('mapcard').ontouchend=e=>{if(!touch)return;let t=e.changedTouches[0],dx=t.clientX-touch.clientX;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(t.clientY-touch.clientY))stepMap(dx<0?1:-1)}
@@ -361,12 +437,12 @@ function compare(){
  let both=[first,second];pair=both.map(x=>x.url)
  function row(label,get,unit='',pref=0){
   let a=both.map(get)
-  return '<div class="cmpRow"><small>'+label+'</small>'+a.map((n,i)=>'<b class="'+(pref*(n-a[1-i])>0?'best':'')+'">'+esc(n.toLocaleString('ru-RU'))+unit+'</b>').join('')+'</div>'
+  return '<div class="cmpRow"><small>'+label+'</small>'+a.map((n,i)=>'<b class="'+(pref*(n-a[1-i])>0?'best':'')+'">'+esc(n.toLocaleString('ru-RU'))+(n==='—'?'':unit)+'</b>').join('')+'</div>'
  }
  root.innerHTML='<div class="cmpGrid">'+both.map((x,j)=>'<div class="cmpItem"><div class="media">'+thumb(x)+heart(list.indexOf(x))+'</div><h3>'+fmt(x.price)+' ₽</h3><p>'+esc(x.addr)+'</p>'+external(x,'Объявление')+'<button class="swap" onclick="pick('+j+')" '+(list.length<3?'disabled':'')+'>Заменить ⌄</button></div>').join('')+'</div>'+
  '<div class="summary">Разница в цене · <b>'+fmt(Math.abs(first.price-second.price))+' ₽</b></div>'+
- row('Метро',x=>x.station)+row('До метро по прямой',x=>x.m,' м',-1)+row('Площадь',x=>x.area,' м²',1)+row('Цена за м²',x=>Math.round(x.ppm),' ₽',-1)+
- (loanReady?row('Платёж в месяц',x=>Math.round(x.pay),' ₽',-1):'')+row('До центра',x=>x.km,' км',-1)+row('Комнаты и этаж',x=>x.rooms+' комн. · '+(x.floor||'—'))+row('Рейтинг',x=>+x.score.toFixed(1),' / 100',1)+row('Источник',x=>x.src)
+ row('Метро',x=>x.station)+row('До метро по прямой',x=>x.unlocated?'—':x.m,' м',-1)+row('Площадь',x=>x.area,' м²',1)+row('Цена за м²',x=>Math.round(x.ppm),' ₽',-1)+
+ (loanReady?row('Платёж в месяц',x=>Math.round(x.pay),' ₽',-1):'')+row('До центра',x=>x.unlocated?'—':x.km,' км',-1)+row('Комнаты и этаж',x=>x.rooms+' комн. · '+(x.floor||'—'))+row('Рейтинг',x=>+x.score.toFixed(1),' / 100',1)+row('Источник',x=>x.src)
  root.scrollTop=0
 }
 function pick(side){
