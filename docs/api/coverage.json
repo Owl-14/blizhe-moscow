@@ -1,31 +1,31 @@
 {
-  "snapshot": "2026-12-15T23:41:22.970Z",
+  "snapshot": "2026-12-15T23:57:44.663Z",
   "coverage": "partial",
-  "resale": 7798,
+  "resale": 7821,
   "quality": {
-    "observations": 8256,
-    "grouped": 458,
-    "expired": 12,
+    "observations": 8356,
+    "grouped": 535,
+    "expired": 0,
     "withdrawn": 0
   },
-  "queue": 72,
+  "queue": 30,
   "sources": [
     {
       "source": "Мир квартир",
-      "homes": 7205,
-      "links": 7254,
+      "homes": 7217,
+      "links": 7266,
       "mirrored": 0,
-      "observed24h": 7254,
-      "lastSeen": "2026-12-15T23:41:22.970Z",
-      "direct": 7254
+      "observed24h": 7266,
+      "lastSeen": "2026-12-15T23:57:44.663Z",
+      "direct": 7266
     },
     {
       "source": "Авито",
-      "homes": 281,
-      "links": 296,
-      "mirrored": 219,
-      "observed24h": 296,
-      "lastSeen": "2026-12-15T23:41:22.970Z",
+      "homes": 320,
+      "links": 335,
+      "mirrored": 258,
+      "observed24h": 335,
+      "lastSeen": "2026-12-15T23:57:44.663Z",
       "direct": 77
     },
     {
@@ -39,11 +39,11 @@
     },
     {
       "source": "Циан",
-      "homes": 172,
-      "links": 211,
-      "mirrored": 211,
-      "observed24h": 211,
-      "lastSeen": "2026-12-15T23:41:22.970Z",
+      "homes": 215,
+      "links": 260,
+      "mirrored": 260,
+      "observed24h": 260,
+      "lastSeen": "2026-12-15T23:57:44.663Z",
       "direct": 0
     },
     {
@@ -61,7 +61,7 @@
       "links": 100,
       "mirrored": 0,
       "observed24h": 100,
-      "lastSeen": "2026-12-15T23:18:58.187Z",
+      "lastSeen": "2026-12-15T23:57:44.663Z",
       "direct": 100
     }
   ]
