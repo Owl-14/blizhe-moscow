@@ -12,7 +12,7 @@ function parse(key,h,now=Date.now()){
  let desc,price,step,deposit,opens,ends,auction,area,rooms,lat,lon
  if(mets){
  let id=key.slice(5).replace('-','-МЭТС-')
- if(!s.startsWith('Купить Квартира в Москве,')||!s.slice(0,155).includes('Лот: '+id)||!s.includes('Идентификационный номер: '+id+' '))return
+ if(!s.includes('Реализуемое имущество продается целиком Да')||!s.startsWith('Купить Квартира в Москве,')||!s.slice(0,155).includes('Лот: '+id)||!s.includes('Идентификационный номер: '+id+' '))return
  desc=s.split(/Проверено модератором/i)[1]?.split(/[CС]ведения о наличии/)[0]||''
  area=number(s.match(/в Москве, ([\d.,]+) кв/)?.[1])
  rooms=+s.slice(0,125).match(/(\d+) комн/)?.[1]||undefined
@@ -42,7 +42,8 @@ function parse(key,h,now=Date.now()){
  if(!(area>=24&&price>0&&step>0&&ends>now&&opens>0&&auction>=ends))return
  let addr=desc.split('Москва').at(-1).replace(/^.{0,12}?(?:муниципальный округ|муниципальный район) [^,]+,/i,'').replace(/^[ .,]+/,'').split(/,?\s+(?:кв\.?\s*\d|квартира\s*\d|кадастр|площад|этаж|общей|назначен|кад\.|помещен)/i)[0].replace(/[,. ]+$/,'').replace(/^.*?муниципальный округ [^,]+,\s*/i,'')
  if(!/\d/.test(addr)||addr.length>145||/телефон|паспорт|собственник|инн |@/i.test(addr))return
- return {key,url,...(lat?require('./feed.cjs').enrich({lat,lon}):{}),src:mets?'МЭТС':'ЦДТ',addr,price,area,rooms,step,deposit,opens,ends,auction,lat,lon,checked:now,cad:cad[0],noVisit:/показа квартиры отсутствует|осмотр невозможен/i.test(desc),registered:/зарегистрирован в квартир|прописан в квартир/i.test(desc),pledge:/залог|ипотек/i.test(desc)}
+ const details=mets?(s.split(/Проверено модератором/i)[1]||'').split('Реализуемое имущество продается целиком')[0]:desc
+ return {key,url,whole:mets,restrictions:/обременения имеются|сведения об обременениях снимаемых|арест №|запрет на регистрац/i.test(details),...(lat?require('./feed.cjs').enrich({lat,lon}):{}),src:mets?'МЭТС':'ЦДТ',addr,price,area,rooms,step,deposit,opens,ends,auction,lat,lon,checked:now,cad:cad[0],noVisit:/показа квартиры отсутствует|осмотр невозможен/i.test(desc),registered:/зарегистрирован в квартир|прописан в квартир/i.test(desc),pledge:/залог|ипотек/i.test(details.replace(/Конкурсный кредитор по обязательствам, обеспеченным залогом данного имущества должника (?:Нет|—|-)/gi,""))}
 }
 async function scan(previous=[],read=download,now=Date.now()){
  let keys=new Set(previous.map(t=>t.key)),errors=[],lots=[],pages=1

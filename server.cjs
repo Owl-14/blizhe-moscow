@@ -20,6 +20,6 @@ try{await require("./update.cjs")(true);save();last=Date.now();res.end('ok')
 }catch(e){console.error(e);res.writeHead(502);res.end()}finally{active=false}
 return}
 res.writeHead(404);res.end()
-}).listen(48229,'127.0.0.1',()=>console.log('http://127.0.0.1:48229'))
+}).listen(48229,'127.0.0.1',()=>{console.log('http://127.0.0.1:48229');if(process.argv.includes('--watch-pages'))require('./backup.cjs').start()})
 
 

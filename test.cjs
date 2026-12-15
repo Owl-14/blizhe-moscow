@@ -54,3 +54,18 @@ test('auction verifies item, time, cadastral region and excludes shares',()=>{
  assert(!lots.parse('cdt-123',card,Date.parse('2027-02-02')))
  assert(!lots.parse('mets-222-2','Купить Kia Spectra. Лот: 222-МЭТС-2 Квартира в Москве 45 кв.м.'))
 })
+
+
+test('fallback dispatches once only for a late and idle workflow',async()=>{
+ const backup=require('./backup.cjs')
+ const runs=[{created_at:new Date(Date.now()-3600000),status:'completed'}]
+ let calls=0
+ const exec=async(_,args)=>{if(args[0]==='workflow')calls++;return {stdout:JSON.stringify({workflow_runs:runs})}}
+ await backup.check(exec)
+ assert.equal(calls,1)
+ runs[0].status='in_progress'
+ await backup.check(exec)
+ runs[0]={created_at:new Date(),status:'completed'}
+ await backup.check(exec)
+ assert.equal(calls,1)
+})
