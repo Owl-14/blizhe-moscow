@@ -64,6 +64,7 @@ async function check(x){
  let h=await r.text(),t=h.match(/<title>(.*?)<\/title>/i)?.[1]||'',price=t.match(/за (\d+) руб/)?.[1]
  let s=h.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,3200)
  if(/Департамент города Москвы по к|объявление (?:в архиве|снято)|аукцион|на торгах|торги по|объект реализуется|снят[оа] с продажи/i.test(s)||/студи|апартам|доля/i.test(t))return false
+ x.refs=require("./boards.cjs").related(h)
  x.platforms=[]
  for(let a of h.matchAll(/sites\/(avito|cian)\.svg"([\s\S]{1,14000}?)<\/details>/gi)){
  let range=a[2].match(/<strong>(.*?)<\/strong>/)?.[1]?.replace(/<[^>]+>/g,'').trim()

@@ -42,8 +42,11 @@ function parse(key,h,now=Date.now()){
  if(!(area>=24&&price>0&&step>0&&ends>now&&opens>0&&auction>=ends))return
  let addr=desc.split('Москва').at(-1).replace(/^.{0,12}?(?:муниципальный округ|муниципальный район) [^,]+,/i,'').replace(/^[ .,]+/,'').split(/,?\s+(?:кв\.?\s*\d|квартира\s*\d|кадастр|площад|этаж|общей|назначен|кад\.|помещен)/i)[0].replace(/[,. ]+$/,'').replace(/^.*?муниципальный округ [^,]+,\s*/i,'')
  if(!/\d/.test(addr)||addr.length>145||/телефон|паспорт|собственник|инн |@/i.test(addr))return
+ let osm
+ if(!lat){const g=require('./auction-geo.json')[cad[0]]
+ if(g){lat=g.lat;lon=g.lon;osm=g.osm}}
  const details=mets?(s.split(/Проверено модератором/i)[1]||'').split('Реализуемое имущество продается целиком')[0]:desc
- return {key,url,whole:mets,restrictions:/обременения имеются|сведения об обременениях снимаемых|арест №|запрет на регистрац/i.test(details),...(lat?require('./feed.cjs').enrich({lat,lon}):{}),src:mets?'МЭТС':'ЦДТ',addr,price,area,rooms,step,deposit,opens,ends,auction,lat,lon,checked:now,cad:cad[0],noVisit:/показа квартиры отсутствует|осмотр невозможен/i.test(desc),registered:/зарегистрирован в квартир|прописан в квартир/i.test(desc),pledge:/залог|ипотек/i.test(details.replace(/Конкурсный кредитор по обязательствам, обеспеченным залогом данного имущества должника (?:Нет|—|-)/gi,""))}
+ return {key,url,osm,whole:mets,restrictions:/обременения имеются|сведения об обременениях снимаемых|арест №|запрет на регистрац/i.test(details),...(lat?require('./feed.cjs').enrich({lat,lon}):{}),src:mets?'МЭТС':'ЦДТ',addr,price,area,rooms,step,deposit,opens,ends,auction,lat,lon,checked:now,cad:cad[0],noVisit:/показа квартиры отсутствует|осмотр невозможен/i.test(desc),registered:/зарегистрирован в квартир|прописан в квартир/i.test(desc),pledge:/залог|ипотек/i.test(details.replace(/Конкурсный кредитор по обязательствам, обеспеченным залогом данного имущества должника (?:Нет|—|-)/gi,""))}
 }
 async function scan(previous=[],read=download,now=Date.now()){
  let keys=new Set(previous.map(t=>t.key)),errors=[],lots=[],pages=1

@@ -69,3 +69,29 @@ test('fallback dispatches once only for a late and idle workflow',async()=>{
  await backup.check(exec)
  assert.equal(calls,1)
 })
+
+
+const boards=require('./boards.cjs')
+test('source links must belong to the exact active Moscow listing',()=>{
+ const url='https://www.mirkvartir.ru/123/',item={'@type':'Product',url,sku:'123',name:'Продажа квартиры',description:'обновлено 01.01.2027',offers:{url,availability:'https://schema.org/InStock',priceCurrency:'RUB',price:17000000,availableAtOrFrom:{address:{addressLocality:'Москва',streetAddress:'Тестовая ул., 1'},geo:{latitude:55.74,longitude:37.62}}},additionalProperty:[{name:'area',value:'40 м²'},{name:'floor',value:'4/7'},{name:'rooms',value:'1'}]}
+ const html='<script type="application/ld+json">'+JSON.stringify(item)+'</script>https://www.mirkvartir.ru/Goto/R/?url='+encodeURIComponent('https://www.cian.ru/sale/flat/765/?ad=1')+'&h=0'
+ const run=h=>boards.parse(h,'123',Date.parse('2027-01-03'))
+ const x=run(html)
+ assert.equal(x.url,'https://www.cian.ru/sale/flat/765/')
+ assert.equal(x.via,url)
+ assert.equal(x.price,item.offers.price)
+ for(let bad of ['cian.ru.evil.com','cian.ru@other.ru','example.com'])assert(!run(html.replace('www.cian.ru',bad)))
+ assert(!run(html.replace('InStock','SoldOut')))
+ assert(!run(html.replace('01.01.2027','01.01.2026')))
+ assert(!run(html.replace('Москва','Химки')))
+ assert.equal(boards.target(encodeURIComponent('https://www.avito.ru/moskva/kvartiry/2-k._kvartira_12345?context=a')).url,'https://www.avito.ru/moskva/kvartiry/2-k._kvartira_12345')
+})
+test('links and backup URLs survive deduplication and another scan',()=>{
+ const c={...flat(),src:'Циан',url:'https://www.cian.ru/sale/flat/123/',via:'https://www.mirkvartir.ru/123/'}
+ const d=scan(initial,[flat(),c])
+ let after=scan(d,[flat()],now+1000)
+ const r=require('./public-api.cjs').project(after)
+ assert.equal(r.cian[0].mirror,c.via)
+ assert.equal(r.cian[0].priceSource,'Мир квартир')
+ assert.equal(after.rows.length,1)
+})

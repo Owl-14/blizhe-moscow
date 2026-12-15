@@ -2,7 +2,7 @@ const {enrich}=require('./feed.cjs'),day=86400000
 function address(s){return s.toLowerCase().replaceAll('ё','е').replace(/(^|[\s,])(москва|улица|ул|д|дом|проспект|пр-т|пр-кт|пер|переулок|бульвар|б-р|шоссе|ш)(?=[.,\s])/g,'').replace(/корпус|корп\./g,'к').replace(/[.,\s-]/g,'')}
 function key(x){return !x.n&&/\d/.test(x.addr)&&x.floor.includes('/')?[address(x.addr),x.rooms,x.area,x.floor,x.price].join('|'):x.url}
 function merge(prev,d,now=Date.now(),seed=false){
- let before=new Map(prev.rows.flatMap(x=>[x,...(x.also||[]).map(t=>({...x,...t,also:[]}))]).map(x=>[x.url,x]))
+ let before=new Map(prev.rows.flatMap(x=>[x,...(x.also||[]).map(t=>({...x,via:undefined,refs:undefined,platforms:undefined,info:"",date:undefined,dc:undefined,checked:undefined,...t,also:[]}))]).map(x=>[x.url,x]))
  let removed=new Set(d.removed),oldTime=Date.parse(prev.time),archive={...prev.archive}
  let found=new Map(),houses=new Map(),seenSources=new Set()
  for(let x of prev.rows)if(!x.unlocated&&!x.n&&x.lat)houses.set(address(x.addr),x)
@@ -14,6 +14,7 @@ function merge(prev,d,now=Date.now(),seed=false){
  for(let x of found.values()){
  let y=before.get(x.url)
  delete x.also
+ if(y?.refs&&!x.refs)x.refs=y.refs
  if(y?.verified&&!x.verified)x.verified=y.verified
  if(x.unlocated){
  let h=houses.get(address(x.addr))
@@ -44,7 +45,7 @@ function merge(prev,d,now=Date.now(),seed=false){
  let unique=new Map()
  for(let x of out.sort((a,b)=>a.seen===b.seen?Number(!!a.unlocated)-Number(!!b.unlocated):b.seen-a.seen)){
  let k=key(x),y=unique.get(k)
- if(y){if(x.url!==y.url)(y.also??=[]).push({url:x.url,src:x.src,first:x.first,seen:x.seen,initial:x.initial,hist:x.hist});continue}
+ if(y){if(x.url!==y.url)(y.also??=[]).push({url:x.url,src:x.src,first:x.first,seen:x.seen,initial:x.initial,hist:x.hist,via:x.via,info:x.info,date:x.date,refs:x.refs,platforms:x.platforms,dc:x.dc,verified:x.verified});continue}
  unique.set(k,x)
  }
  let rows=[...unique.values()]

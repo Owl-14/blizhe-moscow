@@ -2,12 +2,12 @@ const fs=require('fs'),feed=require('./feed.cjs'),merge=require('./history.cjs')
 async function update(full=false){
  let prev=JSON.parse(fs.readFileSync(__dirname+'/data.json','utf8')),extra={rows:[],errors:[]}
  full=full||Date.now()-Date.parse(prev.lastFull||prev.time)>6*3600000
- const enabled=!!(process.env.ADS_API_USER&&process.env.ADS_API_TOKEN)
+
  const checkLots=full||!prev.auctionTime||Date.now()-Date.parse(prev.auctionTime)>3*3600000
- let [d,auctions,ads]=await Promise.all([
+ let [d,auctions,boards]=await Promise.all([
  feed(!full),
  checkLots?require('./auctions.cjs').scan(prev.lots):null,
- enabled?require('./ads.cjs').scan(prev.ads).catch(e=>{extra.errors.push(e.message==='NO_PRICES'?'ADS-API не вернул цены':'ADS-API не обновился');return null}):null,
+ require('./boards.cjs').scan(prev,extra),
  require('./resale.cjs')(extra,feed.enrich,prev.rows,full?55:16),
  require('./browser.cjs')(extra).catch(()=>extra.errors.push('browser unavailable')),
  full?require('./extra.cjs')(extra,feed.enrich):null])
@@ -26,18 +26,18 @@ async function update(full=false){
  await new Promise(r=>setTimeout(r,700))
  }
  }
- if(ads)extra.rows.unshift(...ads.rows)
+ extra.rows.unshift(...boards.source)
  d.rows.push(...extra.rows)
- d.removed=[...(d.removed||[]),...(extra.removed||[])]
+ d.removed=[...(d.removed||[]),...(extra.removed||[]),...boards.removed]
  d.errors.push(...extra.errors)
  console.log('Fetched',d.rows.length,'errors',d.errors.slice(-5))
  if(d.rows.length<8)throw Error('Insufficient data, keeping previous snapshot')
  let next=merge(prev,d)
- next.ads=ads?.state||prev.ads
+ next.boardIndex=boards.state
  next.lots=(auctions?.lots||prev.lots||[]).filter(t=>t.ends>Date.now()&&Date.now()-t.checked<86400000)
  next.auctionTime=auctions?next.time:prev.auctionTime
  if(auctions?.errors?.length)next.errors.push(...auctions.errors)
- console.log('Lots:',next.lots.length,'ADS-API:',ads?.rows.length??'off')
+ console.log('Lots:',next.lots.length,'Public links:',boards.source.length)
  next.lastFull=full&&d.rows.some(x=>x.n)?next.time:prev.lastFull||prev.time
  if(next.rows.length<prev.rows.length*.65)throw Error('Coverage drop, keeping previous snapshot')
  let dest=__dirname+'/data.json'
