@@ -1,19 +1,47 @@
 const {enrich}=require('./feed.cjs'),day=86400000
 function address(s){return s.toLowerCase().replaceAll('ё','е').replace(/(^|[\s,])(москва|улица|ул|д|дом|проспект|пр-т|пр-кт|пер|переулок|бульвар|б-р|шоссе|ш)(?=[.,\s])/g,'').replace(/корпус|корп\./g,'к').replace(/[.,\s-]/g,'')}
-function key(x){return !x.n&&/\d/.test(x.addr)&&x.floor.includes('/')?[address(x.addr),x.rooms,x.area,x.floor,x.price].join('|'):x.url}
+function identity(u){
+ const m=u.match(/^https:\/\/(?:www\.)?avito\.ru\/moskva\/kvartiry\/[\w.-]+_(\d+)\/?(?:\?.*)?$/)
+ if(m)return 'avito:'+m[1]
+ const c=u.match(/^https:\/\/(?:www\.)?cian\.ru\/sale\/flat\/(\d+)\/?(?:\?.*)?$/)
+ return c?'cian:'+c[1]:u
+}
+function key(x){return !x.n&&/\d/.test(x.addr)&&/^\d+\/\d+$/.test(x.floor)?[address(x.addr),x.rooms,x.area,x.floor].join('|'):x.url}
+function sameFlat(a,b){
+ if(!a.unlocated&&!b.unlocated&&Math.hypot((a.lat-b.lat)*111,(a.lon-b.lon)*62)>.15)return false
+ if(a.price===b.price)return true
+ if(Math.max(a.price,b.price)>1.15*Math.min(a.price,b.price))return false
+ const id=x=>(x.via||x.url).match(/^https:\/\/www\.mirkvartir\.ru\/(\d+)\/$/)?.[1]
+ const links=(x,y)=>id(y)&&(id(x)===id(y)||x.same?.includes(id(y))||x.refs?.includes(id(y)))
+ return links(a,b)||links(b,a)
+}
+function separate(x){
+ const {also,...main}=x
+ return [main,...(also||[]).map(t=>({...main,via:undefined,refs:undefined,same:undefined,platforms:undefined,info:"",date:undefined,dc:undefined,checked:undefined,verified:undefined,...t}))]
+}
+function alternative(x){
+ const {url,src,price,first,seen,initial,hist,via,info,date,refs,same,platforms,dc,verified,checked,images}=x
+ return {url,src,price,first,seen,initial,hist,via,info,date,refs,same,platforms,dc,verified,checked,images}
+}
 function merge(prev,d,now=Date.now(),seed=false){
- let before=new Map(prev.rows.flatMap(x=>[x,...(x.also||[]).map(t=>({...x,via:undefined,refs:undefined,platforms:undefined,info:"",date:undefined,dc:undefined,checked:undefined,...t,also:[]}))]).map(x=>[x.url,x]))
- let removed=new Set(d.removed),oldTime=Date.parse(prev.time),archive={...prev.archive}
+ let before=new Map()
+ for(const x of prev.rows.flatMap(separate)){
+  let id=identity(x.url)
+  if(!before.has(id)||before.get(id).seen<x.seen)before.set(id,x)
+ }
+ let removed=new Set((d.removed||[]).map(identity)),oldTime=Date.parse(prev.time),archive={...prev.archive}
  let found=new Map(),houses=new Map(),seenSources=new Set()
  for(let x of prev.rows)if(!x.unlocated&&!x.n&&x.lat)houses.set(address(x.addr),x)
  for(let x of d.rows){
  if(!x.unlocated&&!x.n&&x.lat)houses.set(address(x.addr),x)
- if(!removed.has(x.url)&&x.price>=4500000&&x.rooms>=1&&x.area>=24)found.set(x.url,x)
+ let id=identity(x.url)
+ if(!removed.has(id)&&x.price>=4500000&&x.rooms>=1&&x.area>=24&&(!x.via||!found.has(id)))found.set(id,x)
  }
  const out=[]
  for(let x of found.values()){
- let y=before.get(x.url)
+ let y=before.get(identity(x.url))
  delete x.also
+ if(y?.same&&!x.same&&x.via===y.via)x.same=y.same
  if(y?.refs&&!x.refs)x.refs=y.refs
  if(y?.verified&&!x.verified)x.verified=y.verified
  if(x.unlocated){
@@ -32,9 +60,9 @@ function merge(prev,d,now=Date.now(),seed=false){
  out.push(x);seenSources.add(x.src)
  }
  for(let y of before.values()){
- if(found.has(y.url))continue
+ if(found.has(identity(y.url)))continue
  let last=y.seen||oldTime
- if(!removed.has(y.url)&&now-last<3*day){
+ if(!removed.has(identity(y.url))&&now-last<(y.via?2:3)*day&&(!y.date||y.n||!Number.isFinite(Date.parse(y.date))||now-Date.parse(y.date)<=31*day)){
  let z={...y,seen:last,first:y.first||oldTime,hist:y.hist||[[oldTime,y.price]]}
  if(!y.first)z.initial=true
  delete z.also
@@ -42,13 +70,13 @@ function merge(prev,d,now=Date.now(),seed=false){
  }else archive[y.url]=now
  }
  for(let u in archive)if(now-archive[u]>30*day)delete archive[u]
- let unique=new Map()
- for(let x of out.sort((a,b)=>a.seen===b.seen?Number(!!a.unlocated)-Number(!!b.unlocated):b.seen-a.seen)){
- let k=key(x),y=unique.get(k)
- if(y){if(x.url!==y.url)(y.also??=[]).push({url:x.url,src:x.src,first:x.first,seen:x.seen,initial:x.initial,hist:x.hist,via:x.via,info:x.info,date:x.date,refs:x.refs,platforms:x.platforms,dc:x.dc,verified:x.verified});continue}
- unique.set(k,x)
+ let rows=[],unique=new Map()
+ for(const x of out.sort((a,b)=>Number(now-a.seen>day)-Number(now-b.seen>day)||a.price-b.price||Number(!!a.unlocated)-Number(!!b.unlocated)||b.seen-a.seen)){
+  const k=key(x),bucket=unique.get(k)||[]
+  const y=bucket.find(t=>sameFlat(t,x))
+  if(y){(y.also??=[]).push(alternative(x));continue}
+  bucket.push(x);unique.set(k,bucket);rows.push(x)
  }
- let rows=[...unique.values()]
  const groups=new Map()
  for(let x of rows){
  delete x.saving;delete x.sample
@@ -64,6 +92,7 @@ function merge(prev,d,now=Date.now(),seed=false){
  x.saving=Math.round(100*(1-x.price/x.area/med));x.sample=ps.length
  }
  }
- return {time:new Date(now),rows:rows.sort((a,b)=>a.url.localeCompare(b.url,'en')),archive,ok:d.ok,total:d.total,errors:d.errors.map(s=>s.slice(0,120)),sources:[...seenSources]}
+ const outIds=new Set(out.map(x=>identity(x.url)))
+ return {quality:{observations:out.filter(x=>!x.n).length,grouped:out.length-rows.length,expired:[...before.keys()].filter(k=>!found.has(k)&&!removed.has(k)&&!outIds.has(k)).length,withdrawn:[...removed].filter(k=>before.has(k)).length},time:new Date(now),rows:rows.sort((a,b)=>a.url.localeCompare(b.url,'en')),archive,ok:d.ok,total:d.total,errors:d.errors.map(s=>s.slice(0,120)),sources:[...seenSources]}
 }
 module.exports=merge

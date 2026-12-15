@@ -125,3 +125,62 @@ test('only an unambiguous exact house may fill auction coordinates',()=>{
  assert(!lots.locate([{...lot}],[flat(1),{...flat(1),lat:55.5}])[0].lat)
  assert(lots.locate([{...lot}],[flat(1)])[0].station)
 })
+
+const offerFor=require('./offers.cjs')
+const boardOffer=(price=18000000)=>({...flat(1,price),url:'https://www.cian.ru/sale/flat/765/',src:'Циан',via:'https://www.mirkvartir.ru/765/',same:['123']})
+const parentOffer=()=>({...flat(),url:'https://www.mirkvartir.ru/123/',src:'Мир квартир'})
+test('linked prices remain independent in filters, history, alerts and API',()=>{
+ const d=scan({rows:[]},[parentOffer(),boardOffer()])
+ assert.equal(d.rows.length,1)
+ assert.equal(d.rows[0].price,17000000)
+ assert.equal(offerFor(d.rows[0],'Циан',now).price,18000000)
+ assert.equal(require('./public-api.cjs').project(d).cian[0].price,18000000)
+ const after=scan(d,[boardOffer(17600000)],now+1000)
+ assert.equal(after.rows[0].also[0].hist.length,2)
+ assert.match(notify(d,after,'https://example.org/?src=Циан'),/Снижение/)
+ assert.equal(notify(d,after,'https://example.org/?src=Циан&limit=17'),'')
+ const survivor=scan(after,[],now+2000,[parentOffer().url])
+ assert.equal(survivor.rows[0].price,17600000)
+ assert.equal(survivor.quality.withdrawn,1)
+ assert.equal(notify(after,survivor),'')
+})
+test('same dimensions without evidence, excessive spread or remote house stay separate',()=>{
+ for(const b of [{...boardOffer(),same:[]},boardOffer(22000000),{...boardOffer(17000000),lat:55.5}]){
+  assert.equal(scan({rows:[]},[parentOffer(),b]).rows.length,2)
+ }
+})
+test('changed Avito slug keeps a single price history, including removal by ID',()=>{
+ const ad=(slug,price)=>({...flat(1,price),src:'Авито',url:'https://www.avito.ru/moskva/kvartiry/'+slug+'_234'})
+ const d=scan({rows:[]},[ad('one',18000000)])
+ const e=scan(d,[ad('two',17000000)],now+100)
+ assert.equal(e.rows.length,1)
+ assert.equal(e.rows[0].hist.length,2)
+ assert.equal(scan(e,[],now+200,[ad('one').url]).rows.length,0)
+})
+test('mirror expiry leaves an active direct listing and preserves its price',()=>{
+ let d=scan({rows:[]},[boardOffer(16500000),parentOffer()])
+ assert.equal(offerFor(d.rows[0],'',now+2*day).price,17000000)
+ const e=scan(d,[],now+2*day)
+ assert.equal(e.quality.expired,1)
+ assert.equal(e.rows[0].src,'Мир квартир')
+})
+test('an archive signal must match the listing, not a neighbouring ad or a challenge',()=>{
+ const url=boardOffer().via
+ const h='<script type="application/ld+json">'+JSON.stringify({'@type':'Product',url,sku:'765',offers:{url,availability:'https://schema.org/SoldOut'}})+'</script>'
+ assert(boards.withdrawn(h,'765'))
+ assert(!boards.withdrawn(h,'123'))
+ assert(!boards.withdrawn('captcha','765'))
+ const archived='<meta property="og:url" content="'+url+'"/>{"events":[{"pageType":"card"},{"isArchived":1}]}'
+ assert(boards.withdrawn(archived,'765'))
+ assert(!boards.withdrawn(archived,'123'))
+ assert(!boards.withdrawn(h.replace('SoldOut','InStock')+'Снято','765'))
+})
+test('coverage distinguishes grouped homes, original listings and mirrors',()=>{
+ const d=scan({rows:[]},[parentOffer(),boardOffer()])
+ const report=require('./public-api.cjs').coverage(d)
+ assert.equal(report.resale,1)
+ assert.equal(report.sources.length,2)
+ assert.equal(report.sources.find(t=>t.source==='Циан').direct,0)
+ assert.equal(report.sources.find(t=>t.source==='Циан').mirrored,1)
+ assert.equal(report.quality.grouped,1)
+})

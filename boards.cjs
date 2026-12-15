@@ -10,9 +10,10 @@ function target(raw){
  if(/^(www\.)?avito\.ru$/.test(u.hostname)&&/^\/moskva\/kvartiry\/[\w.-]+_\d+\/?$/.test(u.pathname))return {src:'Авито',url:'https://www.avito.ru'+u.pathname.replace(/\/$/,'')}
  }catch{}
 }
-function related(h){
+function related(h,all=false){
  let keys=new Set()
- for(let [,s] of h.matchAll(/sites\/(?:avito|cian)\.svg"([\s\S]{1,40000}?)<\/details>/gi)){
+ for(let [,site,s] of h.matchAll(/sites\/(avito|cian|domclick)\.svg"([\s\S]{1,40000}?)<\/details>/gi)){
+ if(!all&&site==="domclick")continue
  for(let [,id,html] of s.matchAll(/href="https:\/\/www\.mirkvartir\.ru\/(\d+)\/">([\s\S]*?)<\/a>/g)){
  if(html.includes('Обновлено')&&!html.includes('Снято'))keys.add(id)
  }}
@@ -38,7 +39,23 @@ function parse(h,id,now=Date.now()){
  const main=h.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,3900)
  if(!/квартир/i.test(row.name)||/студи|доля|апартам|комната в /i.test(row.name)||/объявление (?:в архиве|снято)|аукцион|на торгах|прода[её]тся доля|долю в квартир|продаю долю|объект реализуется|снят[оа] с продажи/i.test(main))return
  const address=row.description.match(/по адресу: Москва, (.+?)\. Объявление о продаже/i)?.[1]||addr
- return require('./feed.cjs').enrich({...links[0],via:row.url,n:false,addr:address,lat,lon,rooms,area,price,floor,date:dt,info:'Карточка и цена из «Мира квартир». Доступность оригинала уточните на площадке.',images:(Array.isArray(row.image)?row.image:[]).filter(s=>/^https:\/\/media\.mirkvartir\.me\//.test(s)).slice(0,4)})
+ return require('./feed.cjs').enrich({...links[0],via:row.url,same:related(h,true).filter(k=>k!==id),n:false,addr:address,lat,lon,rooms,area,price,floor,date:dt,info:'Карточка и цена из «Мира квартир». Доступность оригинала уточните на площадке.',images:(Array.isArray(row.image)?row.image:[]).filter(s=>/^https:\/\/media\.mirkvartir\.me\//.test(s)).slice(0,4)})
+}
+function withdrawn(h,id){
+ if(h==='')return true
+ const page=h.match(/<meta property="og:url" content="([^"]+)"/)?.[1]
+ if(page===mirror(id)&&!h.includes('schema.org/InStock')){
+  const card=h.replaceAll('\\"','"').match(/"events":\[\{"pageType":"card"\}[^\]]{0,5000}\]/g)
+  if(card?.length===1&&card[0].includes('{"isArchived":1}'))return true
+ }
+ for(const [,raw] of h.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g)){
+  try{
+   const p=JSON.parse(raw)
+   if(p['@type']==='Product'&&p.url===mirror(id)&&p.offers?.url===p.url&&String(p.sku)===id)
+    return /^https:\/\/schema.org\/(OutOfStock|Discontinued|SoldOut)$/.test(p.offers.availability)
+  }catch{}
+ }
+ return false
 }
 async function scan(prev,data,read=download,now=Date.now()){
  const old=prev.boardIndex||{},checked={...old.checked},parents={...old.parents},queue=new Set(old.queue||[])
@@ -46,15 +63,17 @@ async function scan(prev,data,read=download,now=Date.now()){
  for(let x of [...prev.rows,...data.rows]){
  if(x.n)continue
  for(let t of [x,...x.also||[]]){
- if(t.via)known.set(idOf(t.via),t)
+ if(t.via&&idOf(t.via))known.set(idOf(t.via),t)
  for(let id of t.refs||[])if(/^\d+$/.test(id))queue.add(id)
  for(let p of t.platforms||[]){const id=idOf(p.link);if(id)queue.add(id)}
  }}
  for(let k of Object.keys(checked))if(now-checked[k]>7*day)delete checked[k]
  for(let k of Object.keys(parents))if(now-parents[k]>7*day)delete parents[k]
+ const visited=new Set()
  let failures=0,stop=false,source=[],removed=[],deadline=Date.now()+420000
  async function run(id,parent=false){
- if(!/^\d+$/.test(id)||stop||Date.now()>deadline)return
+ if(!/^\d+$/.test(id)||visited.has(id)||stop||Date.now()>deadline)return
+ visited.add(id)
  let h
  try{h=await read(id)}
  catch(e){if(++failures>=3||[429,403].includes(e.status))stop=true;return}
@@ -63,18 +82,22 @@ async function scan(prev,data,read=download,now=Date.now()){
  if(parent)parents[id]=now
  else{checked[id]=now;queue.delete(id)}
  for(let k of related(h))if(!checked[k]||now-checked[k]>day)queue.add(k)
+ if(withdrawn(h,id)){
+  if(known.has(id))removed.push(known.get(id).url)
+  removed.push(mirror(id));return
+ }
  if(parent)return
  let x=parse(h,id,now)
  if(x)source.push(x)
- else if(known.has(id)&&(h===''||/объявление (?:в архиве|снято)|schema.org\/(?:OutOfStock|Discontinued)/i.test(h)))removed.push(known.get(id).url)
+
  }
- let base=prev.rows.filter(x=>!x.n&&idOf(x.url)&&x.src==='Мир квартир').sort((a,b)=>(parents[idOf(a.url)]||0)-(parents[idOf(b.url)]||0)||+!!b.initial-+!!a.initial||a.km-b.km)
+ let base=prev.rows.flatMap(x=>[x,...(x.also||[])]).filter(x=>!x.n&&idOf(x.url)&&x.src==='Мир квартир').sort((a,b)=>(parents[idOf(a.url)]||0)-(parents[idOf(b.url)]||0)||+!!b.initial-+!!a.initial||(a.km??100)-(b.km??100))
  let fresh=[...queue].filter(k=>!checked[k]||now-checked[k]>day)
  let stale=[...known.keys()].filter(k=>!checked[k]||now-checked[k]>day).sort((a,b)=>(checked[a]||0)-(checked[b]||0))
- for(let k of stale.slice(0,52))await run(k)
- for(let k of fresh.slice(0,50))if(!checked[k]||now-checked[k]>day)await run(k)
- for(let x of base.slice(0,36))await run(idOf(x.url),true)
- for(let k of [...queue].slice(0,36))if(!checked[k]||now-checked[k]>day)await run(k)
+ for(let k of stale.slice(0,72))await run(k)
+ for(let k of fresh.slice(0,62))if(!checked[k]||now-checked[k]>day)await run(k)
+ for(let x of base.slice(0,55))await run(idOf(x.url),true)
+ for(let k of [...queue].filter(k=>!visited.has(k)&&(!checked[k]||now-checked[k]>day)).slice(0,48))if(!checked[k]||now-checked[k]>day)await run(k)
  if(stop)data.errors.push('Поиск ссылок через «Мир квартир» приостановлен площадкой')
  console.log('Board links',source.length)
  return {source,removed,state:{queue:[...queue].filter(k=>!checked[k]||now-checked[k]>day),checked,parents}}
@@ -84,7 +107,9 @@ async function download(id){
  let r=await fetch(mirror(id),{signal:AbortSignal.timeout(13000),redirect:'manual'})
  if([404,410].includes(r.status))return ''
  if(!r.ok)throw Object.assign(Error('http'),{status:r.status})
- return r.text()
+ const html=await r.text()
+ if(!html.trim())throw Error('empty')
+ return html
 }
-module.exports={target,related,parse,scan}
+module.exports={target,related,parse,scan,withdrawn}
 

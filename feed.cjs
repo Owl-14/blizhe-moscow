@@ -10,7 +10,7 @@ function enrich(x){
 const base='https://www.mirkvartir.ru/Москва/'
 const jobs=[]
 for(let t of ['Вторичное+жилье','Новостройки']){
- for(let i=1;i<=(t[0]=="В"?125:5);i++)jobs.push([base+t+'/'+(i===1?'':'?p='+i),t[0]=='Н'])
+ for(let i=1;i<=(t[0]=="В"?400:5);i++)jobs.push([base+t+'/'+(i===1?'':'?p='+i),t[0]=='Н'])
  for(let s of (t[0]=='В'?'Пролетарская Красносельская Рижская Белорусская Шаболовская Павелецкая Дубровка Автозаводская Сокольники Алексеевская Динамо Тульская Марьина+Роща Краснопресненская Площадь+Ильича Серпуховская Спортивная Фрунзенская Аэропорт Электрозаводская': 'Дубровка Автозаводская Тульская Алексеевская Римская').split(' '))for(let page=1;page<=(t[0]=="В"?(s==="Дубровка"?3:5):1);page++)jobs.push([base+"метро+"+s+"/"+t+"/"+(page>1?"?p="+page:""),t[0]=="Н"])
 }
 const byMetro=[],skips=new Set(require('./metro-skips.json'))
@@ -45,12 +45,12 @@ async function get([url,n,id]){
  }}
  return list.filter(x=>x.price>=4500000&&x.area>=24&&x.lat>55.35&&x.lat<56&&x.lon>37&&x.lon<38&&/^https:\/\/www\.(pik|mirkvartir)\.ru\//.test(x.url)&&(!x.date||Date.now()-Date.parse(x.date)<31*86400000)).map(enrich)
 }
-async function refresh(quick=false,stationsOnly=false){
+async function refresh(quick=false,stationsOnly=false,backfill=false){
 const slot=Math.floor(Date.now()/1800000)
-const batch=stationsOnly?byMetro:quick?jobs.filter(([url,n],j)=>!n&&(j<6||j%12===slot%12)):jobs
-let rows=new Map(),i=0,ok=0,errors=[],failed=0
-async function worker(){while(i<batch.length){let job=batch[i++];try{let a=await get(job);failed=0;ok++;for(let x of a)rows.set(x.url,x)}catch(e){errors.push(job[0]+' '+e.message);if(e.message!=='404'&&++failed>=5){i=batch.length;break}}await new Promise(r=>setTimeout(r,450))}}
-await Promise.all([worker(),worker()])
+const batch=backfill?jobs.slice(125,400):stationsOnly?byMetro:quick?jobs.filter(([url,n],j)=>!n&&(j<6||j%12===slot%12)):jobs
+let rows=new Map(),i=0,ok=0,errors=[],failed=0,stopped=false
+async function worker(){while(!stopped&&i<batch.length){let job=batch[i++];try{let a=await get(job);failed=0;ok++;for(let x of a)rows.set(x.url,x)}catch(e){errors.push(job[0]+' '+e.message);if(['429','403'].includes(e.message))stopped=true;if(e.message!=='404'&&++failed>=5){i=batch.length;break}}await new Promise(r=>setTimeout(r,backfill?1050:650))}}
+if(backfill)await worker();else await Promise.all([worker(),worker()])
 let data={rows:[...rows.values()],time:new Date(),ok,total:batch.length,errors}
 console.log(ok,rows.size,errors.length)
 return data
@@ -64,6 +64,7 @@ async function check(x){
  let h=await r.text(),t=h.match(/<title>(.*?)<\/title>/i)?.[1]||'',price=t.match(/за (\d+) руб/)?.[1]
  let s=h.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,3200)
  if(/Департамент города Москвы по к|объявление (?:в архиве|снято)|аукцион|на торгах|торги по|объект реализуется|снят[оа] с продажи/i.test(s)||/студи|апартам|доля/i.test(t))return false
+ if(require("./boards.cjs").withdrawn(h,x.url.split('/')[3]))return false
  x.refs=require("./boards.cjs").related(h)
  x.platforms=[]
  for(let a of h.matchAll(/sites\/(avito|cian)\.svg"([\s\S]{1,14000}?)<\/details>/gi)){

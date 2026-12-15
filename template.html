@@ -105,6 +105,7 @@ let legend=L.control({position:'topleft'});legend.onAdd=()=>{let e=L.DomUtil.cre
 L.circleMarker([55.75393,37.620795],{radius:6,color:'#ba5332',fillOpacity:1}).addTo(map).bindTooltip('Красная площадь')
 $('stamp').textContent='Загрузка '+new Date(data.time).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})+' · выборка'
 $('stats').textContent=[...new Set(data.rows.flatMap(x=>[x,...x.also||[]].map(t=>t.src)))].map(s=>s+' — '+data.rows.filter(x=>x.src===s||x.also?.some(t=>t.src===s)).length).join(' · ')+' · С учётом совпадений. Сверены цены в '+data.rows.filter(x=>x.checked).length+' карточках вторички.'
+if(data.quality)$('stats').textContent+=' Вторичка за последнюю сборку · объединено повторов '+data.quality.grouped+' · снято '+data.quality.withdrawn+' · истёк срок проверки '+data.quality.expired+'.'
 $('errors').innerText=data.errors.join('\n')||'Ошибок каталогов не зафиксировано'
 $('sources').onclick=()=>$('about').showModal()
 $('refresh').onclick=async()=>{
@@ -130,7 +131,8 @@ usePrivate()
 function fresh(x){return !x.initial&&Date.now()-x.first<DAY}
 function diff(x){let h=x.hist;return h?.length>1?h.at(-2)[1]-x.price:0}
 function hot(x){return x.saving>=10&&x.m<=1200&&Date.now()-x.seen<=DAY}
-function chosen(x){return (x.also||[]).find(t=>t.src===$('src').value)||x}
+/*OFFERS*/
+function chosen(x){return x.src===$('src').value?x:(x.also||[]).find(t=>t.src===$('src').value)||x}
 function changes(x){
  let delta=diff(x),a=x.hist||[],label=[]
  if(fresh(x))label.push('Новое · 24 ч')
@@ -146,8 +148,8 @@ function changes(x){
  }
  const preferred=chosen(x)
  const articles=[x,...x.also||[]]
- const other=articles.filter(t=>t.url!==preferred.url).map(t=>'<a href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">'+esc(t.src)+' ↗</a>')
- const via=preferred.via||articles.find(t=>t.via)?.via
+ const other=articles.filter(t=>t.url!==preferred.url).map(t=>'<a href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">'+esc(t.src)+(t.price?' · '+fmt(t.price)+' ₽':'')+' ↗</a>')
+ const via=preferred.via||articles.find(t=>t.via&&t.price===x.price)?.via
  if(via)other.push('<a href="'+esc(via)+'" target="_blank" rel="noopener noreferrer">Цена и фото · Мир квартир ↗</a>')
  return html+(other.length?'<div class="boardlinks">'+other.join('')+'</div>':'')
 }
@@ -252,7 +254,8 @@ function draw(){map.closePopup();
  const invalid=[...loanFields,'cap'].some(id=>!$(id).validity.valid)
  $('note').textContent=invalid?'Проверьте выделенные поля ипотеки. Поиск продолжается без некорректных условий.':!loanReady&&partial?'Поиск работает без ипотеки. Для расчёта платежа укажите взнос, ставку и срок.':$('promo').checked&&(num('down')<20.01||num('years')>15)?'Для расчёта по акции задайте срок до 15 лет и взнос от 20,01%. Пока действует обычная ставка.':''
  let q=$('query').value.toLowerCase().replaceAll('ё','е').trim(),k=$('sort').value
- eventBar();list=data.rows.filter(x=>matchEvent(x)&&(!$("src").value||$("src").value===x.src||x.also?.some(p=>p.src===$("src").value)||($("src").value==="similar"&&x.platforms?.length))&&(!only||fav.has(x.url))&&($('type').value===''||+x.n===num('type'))&&x.price>=Math.round(num('minPrice')*1e6)&&x.price<=Math.round(num('limit')*1e6)&&x.rooms>=num('rooms')&&x.area>=num('area')&&x.m<=num('walk')&&x.km<=num('center')&&[x.addr,x.info,x.src,x.station].join(' ').toLowerCase().replaceAll('ё','е').includes(q)).map(calc).filter(x=>!loanReady||!hasCap||x.pay<=num('cap')*1000).sort((a,b)=>k==='expensive'?b.price-a.price:(['score','area'].includes(k)?-1:1)*(a[k]-b[k]))
+ const srcFilter=$("src").value,asOf=Date.now()
+ eventBar();list=data.rows.map(x=>offerFor(x,srcFilter,asOf)).filter(x=>x&&matchEvent(x)&&(!$("src").value||$("src").value===x.src||x.also?.some(p=>p.src===$("src").value)||($("src").value==="similar"&&x.platforms?.length))&&(!only||fav.has(x.url))&&($('type').value===''||+x.n===num('type'))&&x.price>=Math.round(num('minPrice')*1e6)&&x.price<=Math.round(num('limit')*1e6)&&x.rooms>=num('rooms')&&x.area>=num('area')&&x.m<=num('walk')&&x.km<=num('center')&&[x.addr,x.info,x.src,x.station].join(' ').toLowerCase().replaceAll('ё','е').includes(q)).map(calc).filter(x=>!loanReady||!hasCap||x.pay<=num('cap')*1000).sort((a,b)=>k==='expensive'?b.price-a.price:(['score','area'].includes(k)?-1:1)*(a[k]-b[k]))
  if(!phone.matches&&incoming.length)list.sort((a,b)=>Number(incoming.includes(b.url))-Number(incoming.includes(a.url)))
  $('count').textContent='Найдено '+list.length
  const prices=list.map(x=>x.price)
