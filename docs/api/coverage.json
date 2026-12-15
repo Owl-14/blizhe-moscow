@@ -1,10 +1,11 @@
 {
-  "snapshot": "2026-12-15T23:57:44.663Z",
+  "snapshot": "2026-12-15T23:58:05.655Z",
   "coverage": "partial",
-  "resale": 7821,
+  "resale": 8454,
+  "domclickHomes": 7020,
   "quality": {
-    "observations": 8356,
-    "grouped": 535,
+    "observations": 9159,
+    "grouped": 705,
     "expired": 0,
     "withdrawn": 0
   },
@@ -13,6 +14,7 @@
     {
       "source": "Мир квартир",
       "homes": 7217,
+      "located": 7217,
       "links": 7266,
       "mirrored": 0,
       "observed24h": 7266,
@@ -20,8 +22,19 @@
       "direct": 7266
     },
     {
+      "source": "ИНКОМ",
+      "homes": 803,
+      "located": 522,
+      "links": 803,
+      "mirrored": 0,
+      "observed24h": 803,
+      "lastSeen": "2026-12-15T23:58:05.655Z",
+      "direct": 803
+    },
+    {
       "source": "Авито",
       "homes": 320,
+      "located": 258,
       "links": 335,
       "mirrored": 258,
       "observed24h": 335,
@@ -31,6 +44,7 @@
     {
       "source": "Яндекс Недвижимость",
       "homes": 268,
+      "located": 91,
       "links": 269,
       "mirrored": 0,
       "observed24h": 269,
@@ -40,6 +54,7 @@
     {
       "source": "Циан",
       "homes": 215,
+      "located": 215,
       "links": 260,
       "mirrored": 260,
       "observed24h": 260,
@@ -49,6 +64,7 @@
     {
       "source": "Restate",
       "homes": 125,
+      "located": 125,
       "links": 126,
       "mirrored": 0,
       "observed24h": 126,
@@ -58,6 +74,7 @@
     {
       "source": "Move.ru",
       "homes": 100,
+      "located": 100,
       "links": 100,
       "mirrored": 0,
       "observed24h": 100,

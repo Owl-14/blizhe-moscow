@@ -184,3 +184,55 @@ test('coverage distinguishes grouped homes, original listings and mirrors',()=>{
  assert.equal(report.sources.find(t=>t.source==='Циан').mirrored,1)
  assert.equal(report.quality.grouped,1)
 })
+
+const agency=require('./incom.cjs')
+const snippet='<a href="/kupit-kvartiru/444/" target="_blank" class="about__title">2-комнатная квартира, <span>54.1 м²,</span> этаж 3/7</a><div class="about__address">Москва, улица Тестовая,&nbsp;5</div><span class="about__price-current-value">17 100 000</span><div class="about__text">Продажа</div>'
+const catalogue='<div class="catalog-f__item c-i" data-object_id="444">'+snippet+'<a href="/kupit-kvartiru/vtorichnaya/page-12/">12</a>'
+test('agency accepts only the Moscow apartment, correct ID, price and map',()=>{
+ const [x]=agency.page(catalogue)
+ assert.equal(x.price,17100000)
+ assert.equal(x.addr,'улица Тестовая, 5')
+ for(const bad of [catalogue.replace('Москва','Московская область'),catalogue.replace('Продажа','продаётся доля'),catalogue.replace('/444/','/123/'),catalogue.replace('54.1','18.3')])assert.deepEqual(agency.page(bad),[])
+ const detail='<link rel="canonical" href="'+x.url+'"/><h2 class="title title_b price__title">17 100 000 <span>₽</span></h2>new ymaps.Map("Ymap", { center: [55.712, 37.6001],'
+ assert(!agency.locate(x,detail.replace('17 100','17 200')))
+ assert(!agency.locate(x,detail.replace('/444/','/555/')))
+ assert(agency.locate(x,detail))
+ assert(x.station&&!x.unlocated)
+})
+test('catalogue follows its cursor, keeps pending listings and stops on a rate limit',async()=>{
+ let data={rows:[],errors:[]},calls=[]
+ const state=await agency.scan({rows:[]},data,async u=>{
+  calls.push(u)
+  if(calls.length===1)return catalogue
+  throw Object.assign(Error('limited'),{status:429})
+ })
+ assert.deepEqual(calls,[agency.urlFor(1),agency.urlFor(2)])
+ assert.deepEqual(state,{page:2,pages:12})
+ assert.equal(data.rows.length,1)
+ assert(data.rows[0].unlocated)
+})
+test('Domclick filter uses the mirror price and does not add a flat or notify twice',()=>{
+ const d=scan({rows:[]},[{...parentOffer(),dc:'1234'},boardOffer(16500000)])
+ assert.equal(d.rows.length,1)
+ const x=offerFor(d.rows[0],'Домклик',now)
+ assert.equal(x.url,'https://domclick.ru/card/sale__flat__1234')
+ assert.equal(x.price,17000000)
+ assert.equal(x.via,parentOffer().url)
+ const api=require('./public-api.cjs').project(d)
+ assert.equal(api.domclick[0].priceSource,'Мир квартир')
+ assert.equal(api.domclick[0].price,x.price)
+ assert.equal(notify(d,d,'https://example.org/?src=Домклик'),'')
+ assert(!offerFor({...parentOffer(),dc:'1234?a'},'Домклик',now))
+})
+test('street type and ambiguous map points prevent accidental matches',()=>{
+ const pending={...flat(),src:'ИНКОМ',url:'https://www.incom.ru/kupit-kvartiru/444/',unlocated:true,lat:undefined,lon:undefined}
+ const lane={...pending,addr:'Тестовая переулок, 1'}
+ const result=scan(initial,[lane])
+ assert.equal(result.rows.length,2)
+ assert(result.rows.find(x=>x.src==='ИНКОМ').unlocated)
+ const known=scan(initial,[{...pending,addr:'улица Тестовая, дом 1',price:18100000}])
+ const located=known.rows.find(x=>x.src==='ИНКОМ')
+ assert(located.byAddress&&!located.unlocated)
+ const conflict=scan(initial,[{...pending},{...flat(2),addr:flat().addr,lat:55.5}])
+ assert(!conflict.rows.some(x=>x.byAddress))
+})

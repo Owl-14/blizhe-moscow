@@ -1,6 +1,6 @@
 {
  "version": 1,
- "snapshot": "2026-12-15T23:57:44.663Z",
+ "snapshot": "2026-12-15T23:58:05.655Z",
  "coverage": "partial",
  "count": 335,
  "items": [
@@ -844,6 +844,24 @@
    "floor": "6/14"
   },
   {
+   "url": "https://www.avito.ru/moskva/kvartiry/2-k._kvartira_474_m_25_et._8156287061",
+   "source": "Авито",
+   "priceSource": "Мир квартир",
+   "mirror": "https://www.mirkvartir.ru/364135120/",
+   "observed": "2026-12-15T22:03:42.631Z",
+   "updated": "2026-12-15",
+   "price": 30490000,
+   "address": "Конюшковская ул., 30",
+   "area": 47.4,
+   "rooms": 2,
+   "floor": "2/5",
+   "lat": 55.759705,
+   "lon": 37.578896,
+   "metro": "Краснопресненская",
+   "metroMeters": 134,
+   "centerKm": 2.7
+  },
+  {
    "url": "https://www.avito.ru/moskva/kvartiry/2-k._kvartira_492_m_88_et._8456686904",
    "source": "Авито",
    "priceSource": "Авито",
@@ -1523,6 +1541,24 @@
    "centerKm": 10.56
   },
   {
+   "url": "https://www.avito.ru/moskva/kvartiry/3-k._kvartira_572_m_49_et._8028517928",
+   "source": "Авито",
+   "priceSource": "Мир квартир",
+   "mirror": "https://www.mirkvartir.ru/359375638/",
+   "observed": "2026-12-15T23:18:58.187Z",
+   "updated": "2026-12-15",
+   "price": 28000000,
+   "address": "Трифоновская ул., 4",
+   "area": 57.2,
+   "rooms": 3,
+   "floor": "4/9",
+   "lat": 55.788145,
+   "lon": 37.612674,
+   "metro": "Марьина Роща",
+   "metroMeters": 658,
+   "centerKm": 3.84
+  },
+  {
    "url": "https://www.avito.ru/moskva/kvartiry/3-k._kvartira_594_m_29_et._8684844322",
    "source": "Авито",
    "priceSource": "Авито",
@@ -1640,24 +1676,6 @@
    "area": 70.4,
    "rooms": 3,
    "floor": "5/5"
-  },
-  {
-   "url": "https://www.avito.ru/moskva/kvartiry/3-k._kvartira_705_m_15_et._8252461529",
-   "source": "Авито",
-   "priceSource": "Мир квартир",
-   "mirror": "https://www.mirkvartir.ru/370520149/",
-   "observed": "2026-12-15T23:57:44.663Z",
-   "updated": "2026-12-15",
-   "price": 56000000,
-   "address": "ул. Пречистенка, 26",
-   "area": 70.5,
-   "rooms": 3,
-   "floor": "1/5",
-   "lat": 55.741647,
-   "lon": 37.593327,
-   "metro": "Парк культуры",
-   "metroMeters": 619,
-   "centerKm": 2.2
   },
   {
    "url": "https://www.avito.ru/moskva/kvartiry/3-k._kvartira_71_m_18_et._8240748722",
@@ -2773,6 +2791,42 @@
    "centerKm": 3.6
   },
   {
+   "url": "https://www.avito.ru/moskva/kvartiry/2-k._kvartira_375_m_114_et._8491047958",
+   "source": "Авито",
+   "priceSource": "Мир квартир",
+   "mirror": "https://www.mirkvartir.ru/373645375/",
+   "observed": "2026-12-15T22:03:42.631Z",
+   "updated": "2026-12-15",
+   "price": 22000000,
+   "address": "ул. Черняховского, 9к2",
+   "area": 37.5,
+   "rooms": 2,
+   "floor": "1/14",
+   "lat": 55.805169,
+   "lon": 37.534325,
+   "metro": "Аэропорт",
+   "metroMeters": 578,
+   "centerKm": 7.86
+  },
+  {
+   "url": "https://www.avito.ru/moskva/kvartiry/1-k._kvartira_351_m_1112_et._8517545330",
+   "source": "Авито",
+   "priceSource": "Мир квартир",
+   "mirror": "https://www.mirkvartir.ru/373576040/",
+   "observed": "2026-12-15T21:55:16.998Z",
+   "updated": "2026-12-15",
+   "price": 15300000,
+   "address": "Боровая ул., 8",
+   "area": 35.1,
+   "rooms": 1,
+   "floor": "11/12",
+   "lat": 55.772036,
+   "lon": 37.713191,
+   "metro": "Лефортово",
+   "metroMeters": 1067,
+   "centerKm": 6.12
+  },
+  {
    "url": "https://www.avito.ru/moskva/kvartiry/3-k._kvartira_1978_m_49_et._8442299306",
    "source": "Авито",
    "priceSource": "Мир квартир",
@@ -3187,6 +3241,25 @@
    "centerKm": 2.21
   },
   {
+   "url": "https://www.avito.ru/moskva/kvartiry/3-k._kvartira_705_m_15_et._8252461529",
+   "source": "Авито",
+   "priceSource": "Мир квартир",
+   "mirror": "https://www.mirkvartir.ru/370520149/",
+   "observed": "2026-12-15T23:57:44.663Z",
+   "updated": "2026-12-15",
+   "price": 56000000,
+   "address": "улица Пречистенка, 26",
+   "area": 70.5,
+   "rooms": 3,
+   "floor": "1/5",
+   "lat": 55.741647,
+   "lon": 37.593327,
+   "metro": "Парк культуры",
+   "metroMeters": 619,
+   "centerKm": 2.2,
+   "coordinatesByAddress": true
+  },
+  {
    "url": "https://www.avito.ru/moskva/kvartiry/6-k._kvartira_320_m_512_et._8334786891",
    "source": "Авито",
    "priceSource": "Мир квартир",
@@ -3347,24 +3420,6 @@
    "metro": "Сокольники",
    "metroMeters": 871,
    "centerKm": 6.36
-  },
-  {
-   "url": "https://www.avito.ru/moskva/kvartiry/3-k._kvartira_572_m_49_et._8028517928",
-   "source": "Авито",
-   "priceSource": "Мир квартир",
-   "mirror": "https://www.mirkvartir.ru/359375638/",
-   "observed": "2026-12-15T23:18:58.187Z",
-   "updated": "2026-12-15",
-   "price": 28000000,
-   "address": "Трифоновская ул., 4",
-   "area": 57.2,
-   "rooms": 3,
-   "floor": "4/9",
-   "lat": 55.788145,
-   "lon": 37.612674,
-   "metro": "Марьина Роща",
-   "metroMeters": 658,
-   "centerKm": 3.84
   },
   {
    "url": "https://www.avito.ru/moskva/kvartiry/6-k._kvartira_955_m_24_et._8043742015",
@@ -4159,24 +4214,6 @@
    "centerKm": 4.86
   },
   {
-   "url": "https://www.avito.ru/moskva/kvartiry/2-k._kvartira_474_m_25_et._8156287061",
-   "source": "Авито",
-   "priceSource": "Мир квартир",
-   "mirror": "https://www.mirkvartir.ru/364135120/",
-   "observed": "2026-12-15T22:03:42.631Z",
-   "updated": "2026-12-15",
-   "price": 30490000,
-   "address": "Конюшковская ул., 30",
-   "area": 47.4,
-   "rooms": 2,
-   "floor": "2/5",
-   "lat": 55.759705,
-   "lon": 37.578896,
-   "metro": "Краснопресненская",
-   "metroMeters": 134,
-   "centerKm": 2.7
-  },
-  {
    "url": "https://www.avito.ru/moskva/kvartiry/5-k._kvartira_180_m_55_et._8272498332",
    "source": "Авито",
    "priceSource": "Мир квартир",
@@ -4355,24 +4392,6 @@
    "metro": "Марьина Роща",
    "metroMeters": 246,
    "centerKm": 4.96
-  },
-  {
-   "url": "https://www.avito.ru/moskva/kvartiry/1-k._kvartira_351_m_1112_et._8517545330",
-   "source": "Авито",
-   "priceSource": "Мир квартир",
-   "mirror": "https://www.mirkvartir.ru/373576040/",
-   "observed": "2026-12-15T21:55:16.998Z",
-   "updated": "2026-12-15",
-   "price": 15300000,
-   "address": "Боровая ул., 8",
-   "area": 35.1,
-   "rooms": 1,
-   "floor": "11/12",
-   "lat": 55.772036,
-   "lon": 37.713191,
-   "metro": "Лефортово",
-   "metroMeters": 1067,
-   "centerKm": 6.12
   },
   {
    "url": "https://www.avito.ru/moskva/kvartiry/1-k._kvartira_392_m_1627_et._8609605353",
@@ -5687,24 +5706,6 @@
    "metro": "ВДНХ",
    "metroMeters": 640,
    "centerKm": 6.95
-  },
-  {
-   "url": "https://www.avito.ru/moskva/kvartiry/2-k._kvartira_375_m_114_et._8491047958",
-   "source": "Авито",
-   "priceSource": "Мир квартир",
-   "mirror": "https://www.mirkvartir.ru/373645375/",
-   "observed": "2026-12-15T22:03:42.631Z",
-   "updated": "2026-12-15",
-   "price": 22000000,
-   "address": "ул. Черняховского, 9к2",
-   "area": 37.5,
-   "rooms": 2,
-   "floor": "1/14",
-   "lat": 55.805216,
-   "lon": 37.534361,
-   "metro": "Аэропорт",
-   "metroMeters": 584,
-   "centerKm": 7.86
   },
   {
    "url": "https://www.avito.ru/moskva/kvartiry/2-k._kvartira_659_m_1016_et._8627062814",

@@ -1,5 +1,5 @@
 const {enrich}=require('./feed.cjs'),day=86400000
-function address(s){return s.toLowerCase().replaceAll('ё','е').replace(/(^|[\s,])(москва|улица|ул|д|дом|проспект|пр-т|пр-кт|пер|переулок|бульвар|б-р|шоссе|ш)(?=[.,\s])/g,'').replace(/корпус|корп\./g,'к').replace(/[.,\s-]/g,'')}
+const address=require('./auctions.cjs').canon
 function identity(u){
  const m=u.match(/^https:\/\/(?:www\.)?avito\.ru\/moskva\/kvartiry\/[\w.-]+_(\d+)\/?(?:\?.*)?$/)
  if(m)return 'avito:'+m[1]
@@ -30,10 +30,10 @@ function merge(prev,d,now=Date.now(),seed=false){
   if(!before.has(id)||before.get(id).seen<x.seen)before.set(id,x)
  }
  let removed=new Set((d.removed||[]).map(identity)),oldTime=Date.parse(prev.time),archive={...prev.archive}
- let found=new Map(),houses=new Map(),seenSources=new Set()
- for(let x of prev.rows)if(!x.unlocated&&!x.n&&x.lat)houses.set(address(x.addr),x)
+ let found=new Map(),seenSources=new Set()
+ const unplaced=d.rows.filter(x=>x.unlocated&&!x.n)
+ if(unplaced.length)require('./auctions.cjs').locate(unplaced,[...prev.rows,...d.rows].filter(x=>!x.byAddress&&!x.unlocated))
  for(let x of d.rows){
- if(!x.unlocated&&!x.n&&x.lat)houses.set(address(x.addr),x)
  let id=identity(x.url)
  if(!removed.has(id)&&x.price>=4500000&&x.rooms>=1&&x.area>=24&&(!x.via||!found.has(id)))found.set(id,x)
  }
@@ -45,8 +45,7 @@ function merge(prev,d,now=Date.now(),seed=false){
  if(y?.refs&&!x.refs)x.refs=y.refs
  if(y?.verified&&!x.verified)x.verified=y.verified
  if(x.unlocated){
- let h=houses.get(address(x.addr))
- if(h&&/\d/.test(x.addr)){x.lat=h.lat;x.lon=h.lon;delete x.unlocated;enrich(x)}
+ if(x.byAddress&&x.lat&&x.lon){delete x.unlocated;enrich(x)}
  else Object.assign(x,{km:100,m:99999,station:'Адрес без координат'})
  }
  if(y?.images?.length&&!x.images?.length&&x.area===y.area)x.images=y.images
@@ -96,3 +95,4 @@ function merge(prev,d,now=Date.now(),seed=false){
  return {quality:{observations:out.filter(x=>!x.n).length,grouped:out.length-rows.length,expired:[...before.keys()].filter(k=>!found.has(k)&&!removed.has(k)&&!outIds.has(k)).length,withdrawn:[...removed].filter(k=>before.has(k)).length},time:new Date(now),rows:rows.sort((a,b)=>a.url.localeCompare(b.url,'en')),archive,ok:d.ok,total:d.total,errors:d.errors.map(s=>s.slice(0,120)),sources:[...seenSources]}
 }
 module.exports=merge
+module.exports.separate=separate

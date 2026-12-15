@@ -1,28 +1,32 @@
 const fs=require('node:fs')
 function project(data){
- const boards={avito:new Map(),cian:new Map()}
+ const boards={avito:new Map(),cian:new Map(),domclick:new Map(),incom:new Map()}
+ const offerFor=require('./offers.cjs'),time=Date.parse(data.time)
  for(const home of data.rows){
- for(const ad of [home,...home.also||[]]){
- const out=ad.src==='Авито'?boards.avito:ad.src==='Циан'?boards.cian:null
+ const dc=home.n?null:offerFor(home,'Домклик',time)
+ for(const ad of [home,...(home.also||[]),...(dc?[dc]:[])]){
+ const out=ad.src==='Авито'?boards.avito:ad.src==='Циан'?boards.cian:ad.src==='Домклик'?boards.domclick:ad.src==='ИНКОМ'?boards.incom:null
  if(!out)continue
  let x={url:ad.url,source:ad.src,priceSource:ad.via?'Мир квартир':ad.src,mirror:ad.via||null,observed:new Date(ad.seen||data.time).toISOString(),updated:ad.date||null,price:ad.price??home.price,address:home.addr,area:home.area,rooms:home.rooms,floor:home.floor}
  if(!home.unlocated)Object.assign(x,{lat:home.lat,lon:home.lon,metro:home.station,metroMeters:home.m,centerKm:home.km})
+ if(home.byAddress)x.coordinatesByAddress=true
  out.set(x.url,x)
  }}
- return {avito:[...boards.avito.values()],cian:[...boards.cian.values()],auctions:data.lots||[]}
+ return {...Object.fromEntries(Object.entries(boards).map(([k,v])=>[k,[...v.values()]])),auctions:data.lots||[]}
 }
 function coverage(data){
  const sources=new Map(),time=Date.parse(data.time)
- let resale=0
+ let resale=0,domclickHomes=0
  for(const x of data.rows){
   if(x.n)continue
   resale++
+  if([x,...x.also||[]].some(t=>t.src==='Мир квартир'&&/^\d+$/.test(t.dc)))domclickHomes++
   const counted=new Set()
   for(const ad of [x,...x.also||[]]){
    const key=ad.src
-   if(!sources.has(key))sources.set(key,{source:key,homes:0,links:0,mirrored:0,observed24h:0,lastSeen:null})
+   if(!sources.has(key))sources.set(key,{source:key,homes:0,located:0,links:0,mirrored:0,observed24h:0,lastSeen:null})
    const r=sources.get(key)
-   if(!counted.has(key))r.homes++
+   if(!counted.has(key)){r.homes++;if(!x.unlocated)r.located++}
    counted.add(key)
    r.links++
    if(ad.via)r.mirrored++
@@ -30,7 +34,7 @@ function coverage(data){
    if(ad.seen&&(!r.lastSeen||ad.seen>Date.parse(r.lastSeen)))r.lastSeen=new Date(ad.seen).toISOString()
   }
  }
- return {snapshot:data.time,coverage:'partial',resale,quality:data.quality,queue:data.boardIndex?.queue?.length,
+ return {snapshot:data.time,coverage:'partial',resale,domclickHomes,quality:data.quality,queue:data.boardIndex?.queue?.length,
  sources:[...sources.values()].map(s=>({...s,direct:s.links-s.mirrored})).sort((a,b)=>b.homes-a.homes)}
 }
 function save(data){

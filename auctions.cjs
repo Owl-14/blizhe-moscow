@@ -83,9 +83,10 @@ async function download(url){
  return r.text()
 }
 // Use a known house only if the street type and number also match and coordinates agree.
+const canon=s=>s.toLowerCase().replaceAll('ё','е').replace(/[,.\s]+/g,' ').replace(/(^| )(?:дом|д) *(?=\d)/g,' ').replace(/(?:корпус|корп| к)\s*(?=\d)/g,' к').replace(/\s*(к\d+)\s*$/,'$1').replace(/(^| )улица /,' ул ').replace(/(^| )проспект /,' пр-кт ').replace(/(^| )бульвар /,' б-р ').replace(/(^| )шоссе /,' ш ').trim().replace(/^(ул|пр-кт|б-р|ш|проезд|переулок) (.+) (\d\S*)$/,'$2 $1 $3')
 function locate(lots,rows){
  if(lots.every(x=>x.lat&&x.lon))return lots
- const canon=s=>s.toLowerCase().replaceAll('ё','е').replace(/[,.\s]+/g,' ').replace(/(^| )(?:дом|д) *(?=\d)/g,' ').replace(/(?:корпус|корп| к)\s*(?=\d)/g,' к').replace(/\s*(к\d+)\s*$/,'$1').replace(/(^| )улица /,' ул ').replace(/(^| )проспект /,' пр-кт ').replace(/(^| )бульвар /,' б-р ').replace(/(^| )шоссе /,' ш ').trim().replace(/^(ул|пр-кт|б-р|ш|проезд|переулок) (.+) (\d\S*)$/,'$2 $1 $3')
+
  let houses=new Map()
  for(let x of rows){
  if(x.n||!x.lat||!x.lon||!/\d/.test(x.addr))continue
@@ -100,5 +101,5 @@ function locate(lots,rows){
  }
  return lots
 }
-module.exports={parse,scan,locate}
+module.exports={parse,scan,locate,canon}
 
