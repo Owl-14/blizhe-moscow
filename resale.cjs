@@ -24,7 +24,7 @@ function detail(x,h,m){
  if(m){
  let d=JSON.parse(h.split('card:objects":{"object":')[1].split(',"meta":{"relations"')[0])
  let addr=h.match(/"streetAddress":"([^"]+)"/)?.[1]
- if(invalid(d.description)||!addr||![1,2].includes(d.status)||!/<title>[^<]+квартир/i.test(h)||/объявление (?:снято|в архиве)/i.test(h)||d.region_code!==77||!x.url.endsWith(d.id+'/')||/апартамент|доля в|аукцион|торгах|прода[её]тся доля/i.test(d.description))return
+ if(invalid(d.description)||!addr||![1,2].includes(d.status)||!/<title>[^<]+квартир/i.test(h)||d.region_code!==77||!x.url.endsWith(d.id+'/')||/апартамент|доля в|аукцион|торгах|прода[её]тся доля/i.test(d.description))return
  Object.assign(x,{src:'Move.ru',price:+d.price.total,lat:d.point.lat,lon:d.point.lng,addr,area:d.area.total,rooms:d.place.rooms,floor:d.place.floor+'/'+d.place.floors,date:d.updated_at?.slice(0,10),images:d.media.filter(t=>t.type==='image').slice(0,5).map(t=>t.url)})
  if(x.hist?.at(-1)?.[1]!==x.price||x.hist.length<2)delete x.hist
  }else{
@@ -43,7 +43,7 @@ module.exports=async(d,enrich,old=[],cap=40)=>{
  for(let p=1;p<=12;p++){
  let url=(m?'https://move.ru/kvartiry/vtorichnaya/?page=':'https://msk.restate.ru/choice/moscow/'+(p%2?'owners_flats_sale':'kupit-kvartiru-na-vtorichke-ryadom-s-metro')+'?o=3&page=')+(m?p:Math.ceil(p/2))
  let a=entries(await load(url),m)
- if(!a.length)throw Error('empty')
+ if(!a.length){if(found.size)break;throw Error('empty')}
  for(let x of a)found.set(x.url,x)
  }
  }catch(e){d.errors.push((m?'Move':'Restate')+' '+e.message)}
