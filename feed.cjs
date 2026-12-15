@@ -24,7 +24,7 @@ async function get([url,n,id]){
  let b=p.bulks.find(y=>y.id==x.bulk_id)||p.block
  if(x.type_id!=1||x.is_studio||x.status!='free'||x.isAuction||!(x.rooms>=1))continue
  let deal=x.benefits?.mortgage?.find(y=>/на весь срок/i.test(y.name)&&!/семейн/i.test(y.name))
- list.push({url:'https://www.pik.ru/flat/'+x.id,n,src:'ПИК',lat:+b.latitude,lon:+b.longitude,addr:p.block.name+' · '+b.name+' · кв. '+x.number,rooms:+x.rooms,area:+x.area,price:+x.price,floor:x.floor+'',info:(b.settlement_date?'Заселение '+b.settlement_date:'')+(x.finish?.isFinish?' · с отделкой':''),deal:deal?.description?.replace(/<br.*?>/g,' ').replaceAll('&nbsp;',' ').replaceAll('&mdash;','—').replace(/<[^>]*>/g,'').slice(0,350)})
+ list.push({plan:true,images:[x.layout?.flat_plan_svg||x.layout?.flat_plan_png].filter(Boolean),url:'https://www.pik.ru/flat/'+x.id,n,src:'ПИК',lat:+b.latitude,lon:+b.longitude,addr:p.block.name+' · '+b.name+' · кв. '+x.number,rooms:+x.rooms,area:+x.area,price:+x.price,floor:x.floor+'',info:(b.settlement_date?'Заселение '+b.settlement_date:'')+(x.finish?.isFinish?' · с отделкой':''),deal:deal?.description?.replace(/<br.*?>/g,' ').replaceAll('&nbsp;',' ').replaceAll('&mdash;','—').replace(/<[^>]*>/g,'').slice(0,350)})
  }
  }else{
  let o=parse(await r.text()),a=Object.values(o).filter(x=>x?.parametersShort)
@@ -34,7 +34,7 @@ async function get([url,n,id]){
  if(!g||l.regionId!=77||x.isArchived||x.isAdMixin||!/^[1-9]\d* комнат/.test(s)||/студи|апартам|доля|доли |торги|аукцион|ренты|комната в /i.test(x.title+' '+x.description))continue
  let addr=o[l.addresses].map(k=>o[k]?.name).filter(y=>y&&y!='Москва').join(', ')
  let dc=o[x.listingOfferContact]?.linkAsPhone?.match(/domclick\.ru%2fcard%2fsale__flat__(\d+)/i)?.[1]
- list.push({dc,n,src:'Мир квартир',url:x.url,lat:g.lat,lon:g.lon,addr:addr||h?.name||x.title,rooms:parseInt(s),area:+(x.price/x.pricePerArea).toFixed(1),price:x.price,floor:s.match(/(\d+\/\d+) этаж/)?.[1]||'',info:[h?.name,h?.deliveryDate,x.developerName].filter(Boolean).join(' · '),date:x.updateTime?.slice(0,10)})
+ list.push({images:(o[x.photos]||[]).filter(s=>/^https:\/\/media\.mirkvartir\.me\//.test(s)).slice(0,5),dc,n,src:'Мир квартир',url:x.url,lat:g.lat,lon:g.lon,addr:addr||h?.name||x.title,rooms:parseInt(s),area:+(x.price/x.pricePerArea).toFixed(1),price:x.price,floor:s.match(/(\d+\/\d+) этаж/)?.[1]||'',info:[h?.name,h?.deliveryDate,x.developerName].filter(Boolean).join(' · '),date:x.updateTime?.slice(0,10)})
  }}
  return list.filter(x=>x.price>=4500000&&x.area>=24&&x.lat>55.35&&x.lat<56&&x.lon>37&&x.lon<38&&/^https:\/\/www\.(pik|mirkvartir)\.ru\//.test(x.url)&&(!x.date||Date.now()-Date.parse(x.date)<31*86400000)).map(enrich)
 }
@@ -66,20 +66,20 @@ async function check(x){
 function targets(data){let a=data.rows.filter(x=>!x.n&&!x.checked).sort((x,y)=>x.km-y.km);return [...a.filter(x=>x.price<=22e6).slice(0,200),...a.filter(x=>x.price>22e6).slice(0,100)]}
 module.exports.targets=targets
 module.exports.check=check
-async function more(data){
- let a=targets(data),removed=new Set(),i=0
+async function more(data,skipChecks=false){
+ let a=skipChecks?[]:targets(data),removed=new Set(),i=0
  async function worker(){while(i<a.length){let x=a[i++];try{if(!await check(x))removed.add(x.url)}catch{}await new Promise(r=>setTimeout(r,500))}}
- async function add(){
+ async function addA101(data){
  let json=async url=>(await fetch('https://a101.ru/api/'+url,{signal:AbortSignal.timeout(14000)})).json()
  let flats=(await json('flats/?limit=100&ordering=price')).results.filter(x=>!x.studio&&x.room>=1&&x.status==1&&x.actual_price>=4500000&&x.area>=24)
  for(let slug of new Set(flats.map(x=>x.project_slug))){
  if(!['holm','desnarechie','prokshino','dzen-kvartaly','skandinaviya','yujnie-sadi','dom-na-dzhalilya'].includes(slug))continue
  try{let p=await json('projects/'+slug+'/'),[lat,lon]=p.coords.split(',').map(Number)
  if(!(lat>55.35&&lat<56&&lon>37&&lon<38))continue
- for(let x of flats.filter(y=>y.project_slug==slug))data.rows.push(enrich({n:true,src:'А101',lat,lon,addr:x.project+' · '+x.building+' · № '+x.id,rooms:x.room,area:+x.area,price:+x.actual_price,floor:x.floor+'/'+x.max_floor,info:'Ключи по плану · '+(x.stage_key_transfer_date||x.stage),url:'https://a101.ru/kvartiry/'+x.id+'/'}))
+ for(let x of flats.filter(y=>y.project_slug==slug))data.rows.push(enrich({plan:true,images:[x.big_layout_png||x.big_layout].filter(Boolean),n:true,src:'А101',lat,lon,addr:x.project+' · '+x.building+' · № '+x.id,rooms:x.room,area:+x.area,price:+x.actual_price,floor:x.floor+'/'+x.max_floor,info:'Ключи по плану · '+(x.stage_key_transfer_date||x.stage),url:'https://a101.ru/kvartiry/'+x.id+'/'}))
  }catch{data.errors.push('А101 '+slug)}}
  }
- await Promise.all([worker(),worker(),require("./developers.cjs")(data,enrich),add().catch(()=>data.errors.push('А101'))])
+ await Promise.all([worker(),worker(),require("./developers.cjs")(data,enrich),addA101(data).catch(()=>data.errors.push('А101'))])
  let seen=new Set()
  data.rows=data.rows.filter(x=>{let k=x.src=='Мир квартир'?[x.addr.toLowerCase().replaceAll('ё','е'),x.floor,x.area,x.rooms,x.price].join('|'):x.url;if(/Красноказарменная.*16б|Ленинградский пр-кт, 33а|Южнопортовый.*26стрА/i.test(x.addr)||removed.has(x.url)||seen.has(k))return false;seen.add(k);return true})
  data.time=new Date()
