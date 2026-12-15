@@ -26,6 +26,9 @@ jobs:
       - run: npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.66.0
       - run: node --test test.cjs
       - name: Fetch and build
+        env:
+          ADS_API_USER: ${{ secrets.ADS_API_USER }}
+          ADS_API_TOKEN: ${{ secrets.ADS_API_TOKEN }}
         run: |
           cp data.json "$RUNNER_TEMP/before.json"
           node update.cjs ${{ inputs.full && '--full' || '' }}

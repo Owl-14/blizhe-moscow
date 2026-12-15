@@ -66,6 +66,11 @@ dialog{padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:
 #events{display:flex;gap:4px;padding:3px 10px 6px;overflow:auto;flex:none;scrollbar-width:none}#events button{font-size:12px;padding:7px 9px;white-space:nowrap;min-height:32px}#events button:not(.on){color:#19534b;background:#e8f3ef}#events button.on{background:#006854;color:white}
 .news{display:inline-block;background:#fff0d6;color:#884d14;border-radius:6px;padding:4px 7px;font-size:12px;font-weight:600;margin:4px 4px 4px 0}.hist{font-size:13px;margin:6px 0;color:#046b58}.hist summary{cursor:pointer}.hist div{display:flex;justify-content:space-between}
 #manager{width:min(440px,94vw);max-height:86dvh;overflow:auto;padding:20px;border-radius:18px;color:#183632}#manager input{width:100%;margin-bottom:10px}#manager p,#manager small{font-size:13px;line-height:1.55}#manager h2{margin:6px 0 16px}.entry{display:flex;gap:6px;margin:7px 0}.entry button:first-child{flex:1;text-align:left;overflow-wrap:anywhere;white-space:normal}#manager details{border-top:1px solid #ddd;padding:13px 0;margin-top:12px}#manager summary{cursor:pointer}
+#lots{width:min(730px,97vw);height:min(92dvh,950px);max-width:97vw;max-height:94dvh;padding:0;border:none;border-radius:20px;background:#f1f5f3;color:#19352e;overflow:auto;overscroll-behavior:contain}
+#lots::backdrop{background:#0b241fc2}.lotHead{position:sticky;top:0;background:white;z-index:2;padding:14px 16px 10px;border-bottom:1px solid #dae7e2}.lotTop,.lotTools,.lotPrice{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#lots h2{font-size:20px;margin:0}#lots h3{margin:8px 0;font-size:17px}#lots button,#lots select,#lots input{font-size:14px;min-height:38px;max-width:100%}#lots input[type=number]{width:75px}#lots input[type=checkbox]{min-height:0;vertical-align:middle}
+.lotTools{margin:10px 0 5px;font-size:13px}.lotNote{font-size:13px;line-height:1.55;margin:10px 15px}.lotRow{padding:16px;border:1px solid #dfebe5;background:white;border-radius:15px;margin:10px 12px;font-size:14px;line-height:1.5}.lotRow small,#lots small{color:#48635e}.lotPrice b{font-size:21px}.lotGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f4f8f6;padding:10px;border-radius:10px;margin:10px 0}.lotGrid small{display:block}.lotWarn{color:#8f4212;background:#fff2df;padding:8px;border-radius:8px;margin:8px 0}.lotPrice a{padding:9px 11px;text-decoration:none;background:#006854;color:white;border-radius:10px;font-weight:600}.lotRow a:focus-visible{outline:2px solid orange}#events .bidBtn:not(.on){color:#934315;background:#ffeddb}
+@media(max-width:410px){#lots h2{font-size:17px}.lotHead{padding:10px}.lotRow{margin:9px 7px;padding:12px}.lotGrid{font-size:13px}.lotTools select{width:128px}}
 </style>
 <body>
 <header><i>⌂</i><b>Ближе</b> Москва <small id="stamp" class="grow"></small><button id="sources">Источники и расчёт</button><button id="share">Поделиться</button><button id="refresh" class="on">↻ Обновить</button></header>
@@ -79,7 +84,7 @@ dialog{padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:
 <footer class="phone tabbar" id="tabs"></footer>
 <div id="note"></div>
 <main><aside><div class="row bar"><b class="grow" id="count"></b><select id="sort"><option value="score">Выгоднее</option><option value="km">Ближе к центру</option><option value="m">Ближе к метро</option><option value="pay">Меньше платёж</option><option value="price">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="ppm">Дешевле за м²</option><option value="area">Больше площадь</option></select></div><div id="events"></div><div id="rangeText"></div><div id="cards"></div><div id="pages"><button id="prev">←</button><span id="pg"></span><button id="next">→</button></div></aside><div id="map"></div><section id="mapcard" class="phone"></section><section id="compare" class="phone"></section></main>
-<dialog id="manager"><button style="float:right" onclick="$('manager').close()">Закрыть</button><h2>Мои поиски</h2><p>Фильтры останутся в этом браузере. Для родных можно скопировать ссылку кнопкой «Поделиться».</p><input id="titleQuery" maxlength="60" placeholder="Например, для родителей"><button class="primary" id="saveQuery">Сохранить текущий поиск</button><div id="entries"></div>
+<dialog id="lots"><div class="lotHead"><div class="lotTop"><h2>Торги по банкротству</h2><button onclick="$('lots').close()">Закрыть</button></div><div class="lotTools"><label>До <input type="number" step="any" min="0.1" inputmode="decimal" id="bidBudget"> млн ₽</label><select aria-label="Порядок лотов" id="bidSort"><option value="price">Дешевле</option><option value="ends">Срок заявки</option><option value="ppm">Цена за м²</option></select></div><div class="lotTop"><label><input id="bidNow" type="checkbox"> Приём открыт</label><small id="bidCount"></small></div></div><p class="lotNote">Верхняя граница относится к стартовой цене. В ходе аукциона цена может вырасти. Проверьте состав лота, обременения, осмотр, задаток и срок оплаты. Возможность ипотеки уточните до заявки. Время указано по Москве.</p><div id="bidList"></div><p class="lotNote">Каталог «ТоргГид», проверка по карточкам МЭТС и ЦДТ. Отобраны аукционы квартир от 24 м² с кадастровым номером Москвы. Явные доли и комнаты исключены. Объявление может измениться после проверки.</p></dialog><dialog id="manager"><button style="float:right" onclick="$('manager').close()">Закрыть</button><h2>Мои поиски</h2><p>Фильтры останутся в этом браузере. Для родных можно скопировать ссылку кнопкой «Поделиться».</p><input id="titleQuery" maxlength="60" placeholder="Например, для родителей"><button class="primary" id="saveQuery">Сохранить текущий поиск</button><div id="entries"></div>
 <details><summary>Импорт с Циана, Авито и Яндекса</summary><p>На компьютере откройте выдачу вторички Москвы на <a href="https://www.cian.ru/kupit-kvartiru-vtorichka/" target="_blank">Циане</a>, <a href="https://www.avito.ru/moskva/kvartiry/prodam/vtorichka-ASgBAgICAkSSA8YQ5geMUg" target="_blank">Авито</a> или <a href="https://realty.yandex.ru/moskva/kupit/kvartira/vtorichniy-rynok/" target="_blank">Яндексе</a>. Сохраните страницу через Ctrl+S в формате HTML и выберите файл. Нужна страница с карточками. Данные останутся на устройстве, без точек на карте и общего доступа.</p><input id="loadFile" type="file" accept=".htm,.html" multiple><p id="localInfo"></p><button id="clearLocal">Очистить импорт</button></details>
 <small>«Новые» — замечены впервые за 24 часа. «Снижение» — последняя цена ниже предыдущей. «Горячие» — цена за м² ниже медианы минимум на 10% и до метро не больше 1,2 км по прямой. Сравнение по 5 и более предложениям в радиусе 2 км с тем же типом рынка, метро, числом комнат и площадью в пределах ±20%. Ремонт и условия сделки нужно проверять отдельно.</small></dialog><dialog id="about"><button style="float:right" onclick="this.parentNode.close()">Закрыть</button><h2>Как читать подборку</h2><p id="stats"></p>
 <p>Выборка Москвы от 4,5 млн ₽, от 24 м². У «Мира квартир» смотрим первые страницы города и отдельные станции, у ПИК — первые страницы выбранных ЖК, у А101, ФСК, Гранель, Абсолюта, Донстроя и Брусники — выбранные проекты. Объявления агрегатора старше 30 дней при загрузке исключены. Возможны дубли, торги, апартаменты и неточные адреса. Проверяйте статус жилья, наличие и цену у продавца.</p>
@@ -108,7 +113,7 @@ $('refresh').onclick=async()=>{
 }
 if(location.protocol==='file:')$('refresh').textContent='Локальный сервис ↗'
 const publicUrl='https://owl-14.github.io/blizhe-moscow/'
-if(location.protocol==='https:'){$('refresh').hidden=true;$('stamp').textContent=$('stamp').textContent.replace('Загрузка','Снимок на').replace(' · выборка',' · поиск каждые 30 мин')}
+if(location.protocol==='https:'){$('refresh').hidden=true;$('stamp').textContent=$('stamp').textContent.replace('Загрузка','Снимок на').replace(' · выборка',' · расписание каждые 30 мин')}
 /*CARDS*/
 const DAY=86400000
 function readLocal(k){try{return JSON.parse(localStorage.getItem('blizhe.'+k)||'[]')}catch{return []}}
@@ -171,8 +176,26 @@ $('loadFile').onchange=async e=>{
  $('localInfo').textContent='Добавлено '+(privateRows.length-before)+' · на устройстве '+privateRows.length+'. Проверьте фильтры цены и расстояния.'
 }
 $('clearLocal').onclick=()=>{privateRows=[];putLocal('private',[]);usePrivate();showSearches();draw()}
+function bidTime(t){return new Date(t).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function openBids(){
+ $('bidBudget').value=$('limit').value||22
+ $('lots').showModal();drawBids()
+}
+function drawBids(){
+ let budget=num('bidBudget')*1e6,now=Date.now(),k=$('bidSort').value
+ let a=(data.lots||[]).filter(x=>x.ends>now&&now-x.checked<86400000&&x.price<=budget&&(!$('bidNow').checked||x.opens<=now)).sort((a,b)=>k==='ppm'?a.price/a.area-b.price/b.area:a[k]-b[k])
+ $('bidCount').textContent='Лотов · '+a.length
+ $('bidList').innerHTML=a.map(x=>{
+ let warnings=[x.noVisit?'Осмотр недоступен':'',x.registered?'Есть зарегистрированный жилец':'',x.pledge?'Упоминается залог':'',x.price+x.step>budget?'Первый шаг уже выше бюджета':''].filter(Boolean)
+ let pos=x.lat?'<div>'+esc(x.station)+' · '+fmt(x.m)+' м по прямой</div>':''
+ return '<section class="lotRow"><div class="lotTop"><small>'+esc(x.src)+' · '+esc(x.key.split('-').slice(1).join('-'))+'</small><small>'+(x.opens>now?'Старт заявок '+bidTime(x.opens):'Приём заявок открыт')+'</small></div><h3>'+esc(x.addr)+'</h3><div>'+(x.rooms?x.rooms+'-комн. · ':'')+x.area.toLocaleString('ru-RU')+' м² · '+fmt(x.price/x.area)+' ₽/м²</div>'+pos+'<div class="lotGrid"><div><small>Задаток</small>'+(x.deposit?x.deposit.toLocaleString('ru-RU')+' ₽':'См. извещение')+'</div><div><small>Шаг аукциона</small>'+x.step.toLocaleString('ru-RU')+' ₽</div><div><small>Заявки до</small>'+bidTime(x.ends)+'</div><div><small>Торги</small>'+bidTime(x.auction)+'</div></div>'+(warnings.length?'<div class="lotWarn">'+warnings.join(' · ')+'</div>':'')+'<div class="lotPrice"><div><small>Начальная цена</small><br><b>'+x.price.toLocaleString('ru-RU')+' ₽</b></div><a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">Лот на '+esc(x.src)+' ↗</a></div><small>'+esc(x.cad)+' · Проверено '+bidTime(x.checked)+'</small></section>'
+ }).join('')||'<p class="lotNote">Лотов с такими условиями сейчас нет. Проверьте бюджет и срок приёма заявок.</p>'
+ $('lots').scrollTop=0
+}
+$('bidBudget').oninput=$('bidNow').onchange=$('bidSort').onchange=drawBids
+$('lots').onclose=()=>{let u=new URL(location.href);u.searchParams.delete('auction');if(location.protocol!=='file:')history.replaceState(null,'',u)}
 function eventBar(){
- $('events').innerHTML=[['','Все'],['hot','Горячие'],['fresh','Новые'],['cut','Снижение']].map(([v,t])=>'<button data-kind="'+v+'" class="'+($('event').value===v?'on':'')+'">'+t+'</button>').join('')+'<button onclick="manage()">Мои поиски</button>'
+ $('events').innerHTML='<button class="bidBtn" onclick="openBids()">Торги</button>'+[['','Все'],['hot','Горячие'],['fresh','Новые'],['cut','Снижение']].map(([v,t])=>'<button data-kind="'+v+'" class="'+($('event').value===v?'on':'')+'">'+t+'</button>').join('')+'<button onclick="manage()">Мои поиски</button>'
 }
 $('events').onclick=e=>{if(e.target.dataset.kind!=null){$('event').value=e.target.dataset.kind;draw()}}
 
@@ -466,5 +489,5 @@ arrange()
 $('tabs').before($('note'))
 document.body.append($('tabs'))
 function update(e){clearTimeout(timer);if(e.target.tagName==='SELECT'||e.target.type==='checkbox')draw();else timer=setTimeout(draw,105)}
-$('filters').oninput=$('money').oninput=$('sort').onchange=update;draw()
+$('filters').oninput=$('money').oninput=$('sort').onchange=update;draw();if(params.get('auction')==='1')openBids()
 </script></html>

@@ -27,3 +27,30 @@ test('match address aliases and compute comparable median',()=>{
  assert.equal(x.sample,5);assert.equal(x.saving,15)
  assert(invalid('Продаю 1/3 долю в трехкомнатной квартире'))
 })
+
+
+const ads=require('./ads.cjs'),lots=require('./auctions.cjs')
+const ad={cat2_id:2,nedvigimost_type_id:1,city1:'Москва',source_id:4,url:'https://www.cian.ru/sale/flat/1234/?utm=ignored',price:14500000,param_1945:1,param_2313:'38,5',param_2113:3,param_2213:10,address:'Тестовая ул., 1',coords:{lat:55.7,lng:37.5},is_actual:1,phone:'private'}
+test('only residential sale data and original clean URLs',()=>{
+ let x=ads.normal(ad)
+ assert.equal(x.floor,'3/10');assert.equal(x.area,38.5);assert(!('phone' in x));assert(!x.url.includes('?'))
+ assert.equal(ads.normal({...ad,source_id:1,url:'https://www.avito.ru/moskva/kvartiry/1-k._kvartira_12345'}).src,'Авито')
+ for(let f of [{is_actual:0},{city1:'Химки'},{url:'https://example.com'},{price:0},{title:'Доля'}])assert(!ads.normal({...ad,...f}))
+})
+test('overlapping windows keep each URL once',async()=>{
+ let pages=0
+ let t=await ads.scan({},async opts=>{
+ assert.equal(opts.withphone,0)
+ return pages++===0?Array(1000).fill({...ad,time:ads.stamp(now-3600000)}):[ad]
+ },now,async()=>{})
+ assert.equal(pages,2);assert.equal(t.rows.length,1);assert.equal(t.state.until,0)
+ await assert.rejects(ads.scan({},async()=>[{price:0}]),/NO_PRICES/)
+})
+test('auction verifies item, time, cadastral region and excludes shares',()=>{
+ let card='ЦДТ Код торгов: 123 Банкротные торги 11 просмотров (+2 сегодня) Квартира 41 кв.м., г. Москва, ул. Тестовая, д. 5, кв. 6, 77:11:1234567:98 Категория имущества Прием заявок Участники могут Начальная цена 10 000 000,00 ₽ Шаг аукциона: 500 000,00 ₽ Период приема заявок: с 01.01.2027 10:00 по 01.02.2027 10:00 Дата и время торгов: 02.02.2027 12:00 Задаток Задаток: 5%'
+ let time=Date.parse('2027-01-10'),get=h=>lots.parse('cdt-123',h,time)
+ assert.equal(get(card).deposit,500000);assert.equal(get(card).addr,'ул. Тестовая, д. 5')
+ for(let h of [card.replace('Квартира','доля квартиры'),card.replace('77:','50:'),card.replace('123 ','124 ')])assert(!get(h))
+ assert(!lots.parse('cdt-123',card,Date.parse('2027-02-02')))
+ assert(!lots.parse('mets-222-2','Купить Kia Spectra. Лот: 222-МЭТС-2 Квартира в Москве 45 кв.м.'))
+})
