@@ -24,6 +24,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.66.0
+      - run: node --test test.cjs
       - name: Fetch and build
         run: |
           cp data.json "$RUNNER_TEMP/before.json"

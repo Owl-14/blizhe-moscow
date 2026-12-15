@@ -5,6 +5,7 @@ function merge(prev,d,now=Date.now(),seed=false){
  let before=new Map(prev.rows.flatMap(x=>[x,...(x.also||[]).map(t=>({...x,...t,also:[]}))]).map(x=>[x.url,x]))
  let removed=new Set(d.removed),oldTime=Date.parse(prev.time),archive={...prev.archive}
  let found=new Map(),houses=new Map(),seenSources=new Set()
+ for(let x of prev.rows)if(!x.unlocated&&!x.n&&x.lat)houses.set(address(x.addr),x)
  for(let x of d.rows){
  if(!x.unlocated&&!x.n&&x.lat)houses.set(address(x.addr),x)
  if(!removed.has(x.url)&&x.price>=4500000&&x.rooms>=1&&x.area>=24)found.set(x.url,x)
@@ -12,6 +13,8 @@ function merge(prev,d,now=Date.now(),seed=false){
  const out=[]
  for(let x of found.values()){
  let y=before.get(x.url)
+ delete x.also
+ if(y?.verified&&!x.verified)x.verified=y.verified
  if(x.unlocated){
  let h=houses.get(address(x.addr))
  if(h&&/\d/.test(x.addr)){x.lat=h.lat;x.lon=h.lon;delete x.unlocated;enrich(x)}
@@ -20,14 +23,14 @@ function merge(prev,d,now=Date.now(),seed=false){
  if(y?.images?.length&&!x.images?.length&&x.area===y.area)x.images=y.images
  if(!x.platforms&&y?.platforms?.length&&x.price===y.price)x.platforms=y.platforms
  x.seen=now;x.first=y?.first||(y?oldTime:now)
- if(seed||y?.initial||archive[x.url])x.initial=true
+ if((seed&&!y)||y?.initial||archive[x.url])x.initial=true
  delete archive[x.url]
  let a=y?.hist||x.hist||(y?[[oldTime,y.price]]:[])
  if(!a.length||a.at(-1)[1]!==x.price)a=[...a,[now,x.price]]
  x.hist=a.slice(-90)
  out.push(x);seenSources.add(x.src)
  }
- for(let y of prev.rows){
+ for(let y of before.values()){
  if(found.has(y.url))continue
  let last=y.seen||oldTime
  if(!removed.has(y.url)&&now-last<3*day){
@@ -41,7 +44,7 @@ function merge(prev,d,now=Date.now(),seed=false){
  let unique=new Map()
  for(let x of out.sort((a,b)=>a.seen===b.seen?Number(!!a.unlocated)-Number(!!b.unlocated):b.seen-a.seen)){
  let k=key(x),y=unique.get(k)
- if(y){if(x.url!==y.url)(y.also??=[]).push({url:x.url,src:x.src});continue}
+ if(y){if(x.url!==y.url)(y.also??=[]).push({url:x.url,src:x.src,first:x.first,seen:x.seen,initial:x.initial,hist:x.hist});continue}
  unique.set(k,x)
  }
  let rows=[...unique.values()]

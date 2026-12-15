@@ -82,7 +82,7 @@ dialog{padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:
 <dialog id="manager"><button style="float:right" onclick="$('manager').close()">Закрыть</button><h2>Мои поиски</h2><p>Фильтры останутся в этом браузере. Для родных можно скопировать ссылку кнопкой «Поделиться».</p><input id="titleQuery" maxlength="60" placeholder="Например, для родителей"><button class="primary" id="saveQuery">Сохранить текущий поиск</button><div id="entries"></div>
 <details><summary>Импорт с Циана, Авито и Яндекса</summary><p>На компьютере откройте выдачу вторички Москвы на <a href="https://www.cian.ru/kupit-kvartiru-vtorichka/" target="_blank">Циане</a>, <a href="https://www.avito.ru/moskva/kvartiry/prodam/vtorichka-ASgBAgICAkSSA8YQ5geMUg" target="_blank">Авито</a> или <a href="https://realty.yandex.ru/moskva/kupit/kvartira/vtorichniy-rynok/" target="_blank">Яндексе</a>. Сохраните страницу через Ctrl+S в формате HTML и выберите файл. Нужна страница с карточками. Данные останутся на устройстве, без точек на карте и общего доступа.</p><input id="loadFile" type="file" accept=".htm,.html" multiple><p id="localInfo"></p><button id="clearLocal">Очистить импорт</button></details>
 <small>«Новые» — замечены впервые за 24 часа. «Снижение» — последняя цена ниже предыдущей. «Горячие» — цена за м² ниже медианы минимум на 10% и до метро не больше 1,2 км по прямой. Сравнение по 5 и более предложениям в радиусе 2 км с тем же типом рынка, метро, числом комнат и площадью в пределах ±20%. Ремонт и условия сделки нужно проверять отдельно.</small></dialog><dialog id="about"><button style="float:right" onclick="this.parentNode.close()">Закрыть</button><h2>Как читать подборку</h2><p id="stats"></p>
-<p>Выборка Москвы от 4,5 млн ₽, от 24 м². У «Мира квартир» смотрим первые страницы города и отдельные станции, у ПИК — первые страницы выбранных ЖК, у А101, ФСК, Гранель и Брусники — выбранные проекты. Объявления агрегатора старше 30 дней при загрузке исключены. Возможны дубли, торги, апартаменты и неточные адреса. Проверяйте статус жилья, наличие и цену у продавца.</p>
+<p>Выборка Москвы от 4,5 млн ₽, от 24 м². У «Мира квартир» смотрим первые страницы города и отдельные станции, у ПИК — первые страницы выбранных ЖК, у А101, ФСК, Гранель, Абсолюта, Донстроя и Брусники — выбранные проекты. Объявления агрегатора старше 30 дней при загрузке исключены. Возможны дубли, торги, апартаменты и неточные адреса. Проверяйте статус жилья, наличие и цену у продавца.</p>
 <p><b>Рейтинг из 100.</b> До 35 баллов за близость к Красной площади, 25 за метро, 20 за низкую цену м² и 20 за низкий платёж. Баллы линейно снижаются до нуля на 15 км, 1,5 км, 800 тыс. ₽/м² и 400 тыс. ₽/мес. соответственно. Без расчёта ипотеки учитываются первые три критерия, их сумма пересчитывается на шкалу от 0 до 100. Максимум по цене метра при 200 тыс. ₽ и ниже. Это сравнительный ориентир, без оценки ремонта и юридических рисков.</p>
 <p>Расстояния по прямой от точки дома или ЖК до центра станции по <a href="https://api.hh.ru/metro/1" target="_blank">справочнику hh.ru</a>, без МЦК и МЦД. Проверьте открытие станции и пеший путь. На карте цена в млн ₽, рядом число вариантов в группе. Приблизьте карту для разделения групп. У групп показан диапазон цен, у выбранной квартиры — её цена.</p>
 <p>Аннуитет, ставка задаётся вручную. Для расчёта укажите взнос, ставку и срок. Лимит платежа необязателен. Страховка, комиссии и возможная наценка за снижение ставки не учтены. Акция ПИК применяется только к отмеченным лотам при взносе от 20,01% и сроке до 15 лет. Если фактическая цена меняется, запросите новый расчёт. <a target="_blank" href="https://frankrg.com/data-hub/category/mortgage/chart/29612">Сравнение банков</a>.</p>
@@ -98,7 +98,7 @@ let loaded=false;tiles.on('tileload',()=>loaded=true);tiles.on('tileerror',()=>{
 let legend=L.control({position:'topleft'});legend.onAdd=()=>{let e=L.DomUtil.create('div','legend');e.innerHTML='<b style="color:#08775e">● Новостройки</b>　● Вторичка<br>Цены в млн ₽ · расстояния по прямой';return e};legend.addTo(map)
 L.circleMarker([55.75393,37.620795],{radius:6,color:'#ba5332',fillOpacity:1}).addTo(map).bindTooltip('Красная площадь')
 $('stamp').textContent='Загрузка '+new Date(data.time).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})+' · выборка'
-$('stats').textContent=[...new Set(data.rows.map(x=>x.src))].map(s=>s+' — '+data.rows.filter(x=>x.src===s).length).join(' · ')+' · Сверены цены в '+data.rows.filter(x=>x.checked).length+' карточках вторички.'
+$('stats').textContent=[...new Set(data.rows.map(x=>x.src))].map(s=>s+' — '+data.rows.filter(x=>x.src===s||x.also?.some(t=>t.src===s)).length).join(' · ')+' · С учётом совпадений. Сверены цены в '+data.rows.filter(x=>x.checked).length+' карточках вторички.'
 $('errors').innerText=data.errors.join('\n')||'Ошибок каталогов не зафиксировано'
 $('sources').onclick=()=>$('about').showModal()
 $('refresh').onclick=async()=>{
@@ -108,7 +108,7 @@ $('refresh').onclick=async()=>{
 }
 if(location.protocol==='file:')$('refresh').textContent='Локальный сервис ↗'
 const publicUrl='https://owl-14.github.io/blizhe-moscow/'
-if(location.protocol==='https:'){$('refresh').hidden=true;$('stamp').textContent=$('stamp').textContent.replace('Загрузка','Снимок на').replace(' · выборка',' · обновляется при публикации')}
+if(location.protocol==='https:'){$('refresh').hidden=true;$('stamp').textContent=$('stamp').textContent.replace('Загрузка','Снимок на').replace(' · выборка',' · поиск каждые 30 мин')}
 /*CARDS*/
 const DAY=86400000
 function readLocal(k){try{return JSON.parse(localStorage.getItem('blizhe.'+k)||'[]')}catch{return []}}
@@ -185,7 +185,7 @@ function sharedURL(){
  if(phone.matches&&mode==='compare'&&list.length>=2){
   u.searchParams.set('compare',pair.map(url=>publicId(list.find(x=>x.url===url))).join(','))
  }
- if(phone.matches&&mode==='map'&&list.length)u.searchParams.set('pin',publicId(list[mapIndex]))
+ if(phone.matches&&mode==='map'&&list.length&&list[mapIndex])u.searchParams.set('pin',publicId(list[mapIndex]))
  return u.href
 }
 for(let id of shareFields)if(params.has(id)){let e=$(id),old=e.value;e.value=params.get(id);if(!e.value||!e.validity.valid)e.value=old}
@@ -415,7 +415,7 @@ function openMap(focus){
 }
 function showMapCard(i,pan=true){
  let x=list[i];if(!x)return;selected=x.url;mapIndex=i
- let position=deck.length?deck.indexOf(i):i
+ let geoList=deck.length?deck:list.map((x,j)=>x.unlocated?-1:j).filter(j=>j>=0);let position=geoList.indexOf(i)
  $('mapcard').innerHTML='<div class="mapline"><b class="grow">'+(position+1)+' из '+(deck.length||list.length)+(deck.length?' в группе':'')+'</b>'+(deck.length?'<button onclick="deck=[];showMapCard(mapIndex)">Все</button>':'')+'<button aria-label="Назад" onclick="stepMap(-1)">←</button><button aria-label="Вперёд" onclick="stepMap(1)">→</button>'+heart(i)+'</div>'+
  '<div class="mapitem" onclick="go(\'feed\','+i+')">'+thumb(x)+'<div><h2>'+fmt(x.price)+' ₽</h2><p>'+features(x)+'</p><b>'+esc(x.addr)+'</b>'+metro(x)+'</div></div><div class="actions"><button onclick="go(\'feed\','+i+')">В ленте</button><button onclick="compareWith('+i+')">Сравнить</button>'+external(x,'Открыть')+'</div>'
  $('mapcard').scrollTop=0
@@ -456,7 +456,7 @@ function showOptions(){
 }
 function moreChoices(){
  $('loadChoice')?.remove()
- $('pickResults').insertAdjacentHTML('beforeend',choices.slice(upto,upto+30).map(i=>{let x=list[i];return '<button class="choice" onclick="replaceSide('+i+')">'+thumb(x)+'<span>'+(fav.has(x.url)?'♥ ':'')+fmt(x.price)+' ₽ · '+x.area+' м²<small>'+esc(x.addr)+'</small><small>'+esc(x.station)+' · '+x.m+' м</small></span></button>'}).join(''))
+ $('pickResults').insertAdjacentHTML('beforeend',choices.slice(upto,upto+30).map(i=>{let x=list[i];return '<button class="choice" onclick="replaceSide('+i+')">'+thumb(x)+'<span>'+(fav.has(x.url)?'♥ ':'')+fmt(x.price)+' ₽ · '+x.area+' м²<small>'+esc(x.addr)+'</small><small>'+esc(x.station)+(x.unlocated?'':' · '+x.m+' м')+'</small></span></button>'}).join(''))
  upto+=30;if(upto<choices.length)$('pickResults').insertAdjacentHTML('beforeend','<button id="loadChoice" onclick="moreChoices()">Ещё варианты</button>')
 }
 function replaceSide(i){pair[chooseSide]=list[i].url;$('picker').close();compare()}

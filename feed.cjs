@@ -13,6 +13,13 @@ for(let t of ['Вторичное+жилье','Новостройки']){
  for(let i=1;i<=(t[0]=="В"?125:5);i++)jobs.push([base+t+'/'+(i===1?'':'?p='+i),t[0]=='Н'])
  for(let s of (t[0]=='В'?'Пролетарская Красносельская Рижская Белорусская Шаболовская Павелецкая Дубровка Автозаводская Сокольники Алексеевская Динамо Тульская Марьина+Роща Краснопресненская Площадь+Ильича Серпуховская Спортивная Фрунзенская Аэропорт Электрозаводская': 'Дубровка Автозаводская Тульская Алексеевская Римская').split(' '))for(let page=1;page<=(t[0]=="В"?(s==="Дубровка"?3:5):1);page++)jobs.push([base+"метро+"+s+"/"+t+"/"+(page>1?"?p="+page:""),t[0]=="Н"])
 }
+const byMetro=[],skips=new Set(require('./metro-skips.json'))
+for(let name of new Set(metro.map(t=>t[0]))){
+ if(skips.has(name))continue
+ const url=base+'метро+'+name.replaceAll(' ','+')+'/Вторичное+жилье/'
+ if(!jobs.some(j=>j[0]===url))byMetro.push([url,false])
+}
+jobs.push(...byMetro)
 for(let id of [161,411,481,477,1165,1421,1874,1124,1688,1129,1131,530,518,1108,1580,118,1200])jobs.push(['https://api.pik.ru/v2/flat?block_id='+id,true,id])
 async function get([url,n,id]){
  let r=await fetch(url,{signal:AbortSignal.timeout(16000)})
@@ -31,18 +38,18 @@ async function get([url,n,id]){
  if(!a.length)throw Error('empty')
  for(let x of a){
  let l=o[x.locationInfo],g=o[l?.coordinate],h=o[x.houseComplexInfo],s=x.parametersShort
- if(!g||l.regionId!=77||x.isArchived||x.isAdMixin||!/^[1-9]\d* комнат/.test(s)||/студи|апартам|доля|доли |торги|аукцион|ренты|комната в /i.test(x.title+' '+x.description))continue
+ if(!g||l.regionId!=77||x.isArchived||x.isAdMixin||!/^[1-9]\d* комнат/.test(s)||/студи|апартам|долю|доля|доли |торги|аукцион|ренты|комната в /i.test(x.title+' '+x.description))continue
  let addr=o[l.addresses].map(k=>o[k]?.name).filter(y=>y&&y!='Москва').join(', ')
  let dc=o[x.listingOfferContact]?.linkAsPhone?.match(/domclick\.ru%2fcard%2fsale__flat__(\d+)/i)?.[1]
  list.push({images:(o[x.photos]||[]).filter(s=>/^https:\/\/media\.mirkvartir\.me\//.test(s)).slice(0,5),dc,n,src:'Мир квартир',url:x.url,lat:g.lat,lon:g.lon,addr:addr||h?.name||x.title,rooms:parseInt(s),area:+(x.price/x.pricePerArea).toFixed(1),price:x.price,floor:s.match(/(\d+\/\d+) этаж/)?.[1]||'',info:[h?.name,h?.deliveryDate,x.developerName].filter(Boolean).join(' · '),date:x.updateTime?.slice(0,10)})
  }}
  return list.filter(x=>x.price>=4500000&&x.area>=24&&x.lat>55.35&&x.lat<56&&x.lon>37&&x.lon<38&&/^https:\/\/www\.(pik|mirkvartir)\.ru\//.test(x.url)&&(!x.date||Date.now()-Date.parse(x.date)<31*86400000)).map(enrich)
 }
-async function refresh(quick=false){
+async function refresh(quick=false,stationsOnly=false){
 const slot=Math.floor(Date.now()/1800000)
-const batch=quick?jobs.filter(([url,n],j)=>!n&&(j<6||j%12===slot%12)):jobs
-let rows=new Map(),i=0,ok=0,errors=[]
-async function worker(){while(i<batch.length){let job=batch[i++];try{let a=await get(job);ok++;for(let x of a)rows.set(x.url,x)}catch(e){errors.push(job[0]+' '+e.message)}await new Promise(r=>setTimeout(r,450))}}
+const batch=stationsOnly?byMetro:quick?jobs.filter(([url,n],j)=>!n&&(j<6||j%12===slot%12)):jobs
+let rows=new Map(),i=0,ok=0,errors=[],failed=0
+async function worker(){while(i<batch.length){let job=batch[i++];try{let a=await get(job);failed=0;ok++;for(let x of a)rows.set(x.url,x)}catch(e){errors.push(job[0]+' '+e.message);if(e.message!=='404'&&++failed>=5){i=batch.length;break}}await new Promise(r=>setTimeout(r,450))}}
 await Promise.all([worker(),worker()])
 let data={rows:[...rows.values()],time:new Date(),ok,total:batch.length,errors}
 console.log(ok,rows.size,errors.length)
