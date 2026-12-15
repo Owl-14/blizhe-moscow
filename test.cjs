@@ -95,3 +95,33 @@ test('links and backup URLs survive deduplication and another scan',()=>{
  assert.equal(r.cian[0].priceSource,'Мир квартир')
  assert.equal(after.rows.length,1)
 })
+
+
+test('board discovery skips delisted links, blocks repeats and stops on rate limit', async()=>{
+ let base={...flat(),src:'Мир квартир',url:'https://www.mirkvartir.ru/123/',refs:['345','456','567']}
+ let data={rows:[],errors:[]},calls=[]
+ let refs=boards.related('sites/cian.svg"><a href="https://www.mirkvartir.ru/456/">Обновлено</a><a href="https://www.mirkvartir.ru/567/">Снято</a></details>')
+ assert.deepEqual(refs,['456'])
+ let {state}=await boards.scan({rows:[base]},data,async id=>{
+  calls.push(id)
+  if(id==='456')throw Object.assign(Error('limited'),{status:429})
+  return 'mirkvartir.ru'
+ })
+ assert.deepEqual(calls,['345','456'])
+ assert.deepEqual(state.queue,['456','567'])
+ assert.equal(data.errors.length,1)
+})
+test('auction coordinates survive rescans via the cadastral number',()=>{
+ let h='ЦДТ Код торгов: 123 Банкротные торги 11 просмотров (+2 сегодня) Квартира 36,9 кв.м., г. Москва, Бескудниковский б-р, д. 16, к. 2, кв. 6, 77:09:0002027:1279 Категория имущества Прием заявок Участники могут Начальная цена 12 792 500,00 ₽ Шаг аукциона: 639 625,00 ₽ Период приема заявок: с 01.01.2027 10:00 по 01.02.2027 10:00 Дата и время торгов: 02.02.2027 12:00 Задаток Задаток: 5%'
+ let x=lots.parse('cdt-123',h,Date.parse('2027-01-08'))
+ assert.equal(x.station,'Селигерская')
+ assert(x.m>600&&x.m<900&&x.km>12&&x.km<14)
+})
+
+
+test('only an unambiguous exact house may fill auction coordinates',()=>{
+ const lot={addr:'улица Тестовая, дом 1'}
+ assert(!lots.locate([{...lot}],[flat(2)])[0].lat)
+ assert(!lots.locate([{...lot}],[flat(1),{...flat(1),lat:55.5}])[0].lat)
+ assert(lots.locate([{...lot}],[flat(1)])[0].station)
+})

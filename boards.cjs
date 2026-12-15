@@ -29,6 +29,8 @@ function parse(h,id,now=Date.now()){
  if(!dt||!Number.isFinite(Date.parse(dt))||now-Date.parse(dt)>31*day||Date.parse(dt)>now+day)return
  const links=[...h.matchAll(/(?:www\.)?mirkvartir\.ru\/Goto\/R\/\?url=([^"\\&\s]+)/gi)].map(m=>target(m[1])).filter(Boolean)
  if(!links.length||links.some(t=>t.url!==links[0].url))return
+ const source=h.match(/чник<!-- -->: <span role="link"[^>]+>(.*?)<\/span>/)?.[1]?.toLowerCase()
+ if(source&&source!==(links[0].src==='Циан'?'cian.ru':'avito.ru'))return
  const props=Object.fromEntries((row.additionalProperty||[]).map(t=>[t.name,t.value]))
  const rooms=Number(props.rooms),area=parseFloat(String(props.area).replace(',','.')),floor=String(props.floor||''),price=Number(o.price)
  const lat=+l.geo?.latitude,lon=+l.geo?.longitude
@@ -54,9 +56,10 @@ async function scan(prev,data,read=download,now=Date.now()){
  async function run(id,parent=false){
  if(!/^\d+$/.test(id)||stop||Date.now()>deadline)return
  let h
- try{h=await read(id);failures=0}
+ try{h=await read(id)}
  catch(e){if(++failures>=3||[429,403].includes(e.status))stop=true;return}
  if(h&&!h.includes('mirkvartir.ru')&&!h.includes('МирКвартир')){if(++failures>=3)stop=true;return}
+ failures=0
  if(parent)parents[id]=now
  else{checked[id]=now;queue.delete(id)}
  for(let k of related(h))if(!checked[k]||now-checked[k]>day)queue.add(k)

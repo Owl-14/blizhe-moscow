@@ -82,5 +82,23 @@ async function download(url){
  if(!r.ok)throw Object.assign(Error('http'),{status:r.status})
  return r.text()
 }
-module.exports={parse,scan}
+// Use a known house only if the street type and number also match and coordinates agree.
+function locate(lots,rows){
+ if(lots.every(x=>x.lat&&x.lon))return lots
+ const canon=s=>s.toLowerCase().replaceAll('ё','е').replace(/[,.\s]+/g,' ').replace(/(^| )(?:дом|д) *(?=\d)/g,' ').replace(/(?:корпус|корп| к)\s*(?=\d)/g,' к').replace(/\s*(к\d+)\s*$/,'$1').replace(/(^| )улица /,' ул ').replace(/(^| )проспект /,' пр-кт ').replace(/(^| )бульвар /,' б-р ').replace(/(^| )шоссе /,' ш ').trim().replace(/^(ул|пр-кт|б-р|ш|проезд|переулок) (.+) (\d\S*)$/,'$2 $1 $3')
+ let houses=new Map()
+ for(let x of rows){
+ if(x.n||!x.lat||!x.lon||!/\d/.test(x.addr))continue
+ let key=canon(x.addr),a=houses.get(key)
+ if(a===null)continue
+ if(a&&Math.hypot((x.lat-a.lat)*111,(x.lon-a.lon)*62)>.12)houses.set(key,null)
+ else houses.set(key,x)
+ }
+ for(let x of lots)if(!x.lat){
+ let y=houses.get(canon(x.addr))
+ if(y){x.lat=y.lat;x.lon=y.lon;x.byAddress=true;require('./feed.cjs').enrich(x)}
+ }
+ return lots
+}
+module.exports={parse,scan,locate}
 

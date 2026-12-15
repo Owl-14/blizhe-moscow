@@ -35,6 +35,7 @@ async function update(full=false){
  let next=merge(prev,d)
  next.boardIndex=boards.state
  next.lots=(auctions?.lots||prev.lots||[]).filter(t=>t.ends>Date.now()&&Date.now()-t.checked<86400000)
+ require('./auctions.cjs').locate(next.lots,next.rows)
  next.auctionTime=auctions?next.time:prev.auctionTime
  if(auctions?.errors?.length)next.errors.push(...auctions.errors)
  console.log('Lots:',next.lots.length,'Public links:',boards.source.length)
