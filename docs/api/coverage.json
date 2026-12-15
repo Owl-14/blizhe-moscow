@@ -1,0 +1,68 @@
+{
+  "snapshot": "2026-12-15T23:41:22.970Z",
+  "coverage": "partial",
+  "resale": 7798,
+  "quality": {
+    "observations": 8256,
+    "grouped": 458,
+    "expired": 12,
+    "withdrawn": 0
+  },
+  "queue": 72,
+  "sources": [
+    {
+      "source": "Мир квартир",
+      "homes": 7205,
+      "links": 7254,
+      "mirrored": 0,
+      "observed24h": 7254,
+      "lastSeen": "2026-12-15T23:41:22.970Z",
+      "direct": 7254
+    },
+    {
+      "source": "Авито",
+      "homes": 281,
+      "links": 296,
+      "mirrored": 219,
+      "observed24h": 296,
+      "lastSeen": "2026-12-15T23:41:22.970Z",
+      "direct": 77
+    },
+    {
+      "source": "Яндекс Недвижимость",
+      "homes": 268,
+      "links": 269,
+      "mirrored": 0,
+      "observed24h": 269,
+      "lastSeen": "2026-12-15T23:41:22.970Z",
+      "direct": 269
+    },
+    {
+      "source": "Циан",
+      "homes": 172,
+      "links": 211,
+      "mirrored": 211,
+      "observed24h": 211,
+      "lastSeen": "2026-12-15T23:41:22.970Z",
+      "direct": 0
+    },
+    {
+      "source": "Restate",
+      "homes": 125,
+      "links": 126,
+      "mirrored": 0,
+      "observed24h": 126,
+      "lastSeen": "2026-12-15T16:54:46.629Z",
+      "direct": 126
+    },
+    {
+      "source": "Move.ru",
+      "homes": 100,
+      "links": 100,
+      "mirrored": 0,
+      "observed24h": 100,
+      "lastSeen": "2026-12-15T23:18:58.187Z",
+      "direct": 100
+    }
+  ]
+}

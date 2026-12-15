@@ -51,6 +51,18 @@ const batch=backfill?jobs.slice(125,400):stationsOnly?byMetro:quick?jobs.filter(
 let rows=new Map(),i=0,ok=0,errors=[],failed=0,stopped=false
 async function worker(){while(!stopped&&i<batch.length){let job=batch[i++];try{let a=await get(job);failed=0;ok++;for(let x of a)rows.set(x.url,x)}catch(e){errors.push(job[0]+' '+e.message);if(['429','403'].includes(e.message))stopped=true;if(e.message!=='404'&&++failed>=5){i=batch.length;break}}await new Promise(r=>setTimeout(r,backfill?1050:650))}}
 if(backfill)await worker();else await Promise.all([worker(),worker()])
+if(!stopped){
+ for(const msg of errors.filter(e=>/timeout|fetch failed/i.test(e)).slice(0,4)){
+  const job=batch.find(([url])=>msg.startsWith(url+' '))
+  if(!job)continue
+  await new Promise(r=>setTimeout(r,1200))
+  try{
+   const retry=await get(job)
+   for(const x of retry)rows.set(x.url,x)
+   ok++;errors.splice(errors.indexOf(msg),1)
+  }catch(e){if(['429','403'].includes(e.message))break}
+ }
+}
 let data={rows:[...rows.values()],time:new Date(),ok,total:batch.length,errors}
 console.log(ok,rows.size,errors.length)
 return data
