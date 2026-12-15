@@ -12,7 +12,7 @@ let active=false,last=0
 http.createServer(async(req,res)=>{
 if(req.headers.host!=='127.0.0.1:48229'){res.writeHead(403);return res.end()}
 res.setHeader('Cache-Control','no-store')
-if(req.url==='/'&&req.method==='GET'){res.setHeader('Content-Type','text/html;charset=utf-8');return res.end(fs.readFileSync('Moscow.html'))}
+if(req.url.split('?')[0]==='/'&&req.method==='GET'){res.setHeader('Content-Type','text/html;charset=utf-8');return res.end(fs.readFileSync('Moscow.html'))}
 if(req.url==='/refresh'&&req.method==='POST'&&req.headers.origin==='http://127.0.0.1:48229'&&req.headers['x-local']==='yes'){
 if(active||Date.now()-last<120000){res.writeHead(429);return res.end()}
 active=true
@@ -23,4 +23,5 @@ fs.writeFileSync('data.json',JSON.stringify(d));save();last=Date.now();res.end('
 return}
 res.writeHead(404);res.end()
 }).listen(48229,'127.0.0.1',()=>console.log('http://127.0.0.1:48229'))
+
 

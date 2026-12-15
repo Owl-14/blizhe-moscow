@@ -33,7 +33,8 @@ async function get([url,n,id]){
  let l=o[x.locationInfo],g=o[l?.coordinate],h=o[x.houseComplexInfo],s=x.parametersShort
  if(!g||l.regionId!=77||x.isArchived||x.isAdMixin||!/^[1-9]\d* комнат/.test(s)||/студи|апартам|доля|доли |торги|аукцион|ренты|комната в /i.test(x.title+' '+x.description))continue
  let addr=o[l.addresses].map(k=>o[k]?.name).filter(y=>y&&y!='Москва').join(', ')
- list.push({n,src:'Мир квартир',url:x.url,lat:g.lat,lon:g.lon,addr:addr||h?.name||x.title,rooms:parseInt(s),area:+(x.price/x.pricePerArea).toFixed(1),price:x.price,floor:s.match(/(\d+\/\d+) этаж/)?.[1]||'',info:[h?.name,h?.deliveryDate,x.developerName].filter(Boolean).join(' · '),date:x.updateTime?.slice(0,10)})
+ let dc=o[x.listingOfferContact]?.linkAsPhone?.match(/domclick\.ru%2fcard%2fsale__flat__(\d+)/i)?.[1]
+ list.push({dc,n,src:'Мир квартир',url:x.url,lat:g.lat,lon:g.lon,addr:addr||h?.name||x.title,rooms:parseInt(s),area:+(x.price/x.pricePerArea).toFixed(1),price:x.price,floor:s.match(/(\d+\/\d+) этаж/)?.[1]||'',info:[h?.name,h?.deliveryDate,x.developerName].filter(Boolean).join(' · '),date:x.updateTime?.slice(0,10)})
  }}
  return list.filter(x=>x.price>=4500000&&x.area>=24&&x.lat>55.35&&x.lat<56&&x.lon>37&&x.lon<38&&/^https:\/\/www\.(pik|mirkvartir)\.ru\//.test(x.url)&&(!x.date||Date.now()-Date.parse(x.date)<31*86400000)).map(enrich)
 }
@@ -87,5 +88,6 @@ async function more(data){
 module.exports.more=more
 
 module.exports.enrich=enrich
+
 
 
