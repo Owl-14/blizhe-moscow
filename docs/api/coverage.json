@@ -1,44 +1,44 @@
 {
-  "snapshot": "2026-12-16T00:40:40.333Z",
+  "snapshot": "2026-12-16T01:19:23.067Z",
   "coverage": "partial",
-  "resale": 8439,
-  "domclickHomes": 6993,
+  "resale": 8459,
+  "domclickHomes": 6999,
   "quality": {
-    "observations": 9188,
-    "grouped": 749,
-    "expired": 35,
-    "withdrawn": 1
+    "observations": 9264,
+    "grouped": 805,
+    "expired": 3,
+    "withdrawn": 0
   },
-  "queue": 29,
+  "queue": 12,
   "sources": [
     {
       "source": "Мир квартир",
-      "homes": 7184,
-      "located": 7184,
-      "links": 7234,
+      "homes": 7190,
+      "located": 7190,
+      "links": 7242,
       "mirrored": 0,
-      "observed24h": 7234,
-      "lastSeen": "2026-12-16T00:40:40.333Z",
-      "direct": 7234
+      "observed24h": 7242,
+      "lastSeen": "2026-12-16T01:19:23.067Z",
+      "direct": 7242
     },
     {
       "source": "ИНКОМ",
       "homes": 803,
-      "located": 560,
+      "located": 595,
       "links": 803,
       "mirrored": 0,
       "observed24h": 803,
-      "lastSeen": "2026-12-16T00:40:40.333Z",
+      "lastSeen": "2026-12-16T01:19:23.067Z",
       "direct": 803
     },
     {
       "source": "Авито",
-      "homes": 351,
-      "located": 289,
-      "links": 370,
-      "mirrored": 293,
-      "observed24h": 370,
-      "lastSeen": "2026-12-16T00:40:40.333Z",
+      "homes": 386,
+      "located": 324,
+      "links": 408,
+      "mirrored": 331,
+      "observed24h": 408,
+      "lastSeen": "2026-12-16T01:19:23.067Z",
       "direct": 77
     },
     {
@@ -53,12 +53,12 @@
     },
     {
       "source": "Циан",
-      "homes": 235,
-      "located": 235,
-      "links": 283,
-      "mirrored": 283,
-      "observed24h": 283,
-      "lastSeen": "2026-12-16T00:40:40.333Z",
+      "homes": 261,
+      "located": 261,
+      "links": 316,
+      "mirrored": 316,
+      "observed24h": 316,
+      "lastSeen": "2026-12-16T01:19:23.067Z",
       "direct": 0
     },
     {
@@ -73,13 +73,13 @@
     },
     {
       "source": "Move.ru",
-      "homes": 103,
-      "located": 103,
-      "links": 103,
+      "homes": 100,
+      "located": 100,
+      "links": 100,
       "mirrored": 0,
-      "observed24h": 103,
-      "lastSeen": "2026-12-16T00:40:40.333Z",
-      "direct": 103
+      "observed24h": 100,
+      "lastSeen": "2026-12-16T01:19:23.067Z",
+      "direct": 100
     }
   ]
 }
