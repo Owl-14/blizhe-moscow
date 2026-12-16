@@ -36,7 +36,7 @@ function coverage(data){
    if(ad.seen&&(!r.lastSeen||ad.seen>Date.parse(r.lastSeen)))r.lastSeen=new Date(ad.seen).toISOString()
   }
  }
- return {snapshot:data.time,coverage:'partial',resale,domclickHomes,quality:data.quality,queue:data.boardIndex?.queue?.length,
+ return {snapshot:data.time,coverage:'partial',resale,domclickHomes,quality:data.quality,directPoll:data.directPoll,queue:data.boardIndex?.queue?.length,
  sources:[...sources.values()].map(s=>({...s,direct:s.links-s.mirrored})).sort((a,b)=>b.homes-a.homes)}
 }
 function save(data){

@@ -284,3 +284,24 @@ test('group search uses a price from that group and never counts a house twice',
  assert(!offerFor({...home,n:true},'agencies',now))
  assert.equal(notify({rows:[]},d,'https://example.org/?src=boards&limit=17'),'')
 })
+test('polling honours site cooldown across runs, resets after recovery and respects Retry-After',async()=>{
+ const poll=require('./poll.cjs'),d={rows:[],errors:[]}
+ const t=poll.record(d,'avito','429',2,'12000',now)
+ assert.equal(t.nextAt,now+12000000)
+ assert.equal(poll.due(d,'avito',t.nextAt-1),false)
+ assert(poll.due(d,'cian',now))
+ let requests=0
+ await sales.scan(JSON.parse(JSON.stringify(d)),async()=>{requests++;return ''})
+ assert.equal(requests,0)
+ assert.equal(poll.record(d,'avito','429',0,null,t.nextAt).nextAt,t.nextAt+14400000)
+ assert.equal(poll.record(d,'avito','ok',3,null,now).failures,0)
+ assert.equal(poll.record(d,'cian','verification',0,null,now).nextAt,now+day)
+})
+test('MCP exposes the filtered price without local file or network actions',()=>{
+ const m=require('./mcp.cjs'),d=scan({rows:[]},[parentOffer(),boardOffer()])
+ assert.equal(m.query(d,{maxPriceRub:17000000},now).total,0)
+ assert.equal(m.query(d,{maxPriceRub:18000000},now).items[0].source,'Циан')
+ assert.equal(m.query(d,{},now+day*2).total,0)
+ assert.equal(m.answer({jsonrpc:'2.0',id:1,method:'tools/list'}).result.tools.length,2)
+ assert.equal(m.answer({jsonrpc:'2.0',id:2,method:'tools/call',params:{name:'search_flats',arguments:{url:'file:///tmp/other'}}}).error.code,-32602)
+})

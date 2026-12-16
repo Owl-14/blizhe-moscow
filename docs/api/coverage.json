@@ -9,6 +9,22 @@
     "expired": 0,
     "withdrawn": 1
   },
+  "directPoll": {
+    "avito": {
+      "status": "403",
+      "failures": 1,
+      "count": 0,
+      "checkedAt": 1797390069259,
+      "nextAt": 1797476469259
+    },
+    "cian": {
+      "status": "verification",
+      "failures": 1,
+      "count": 0,
+      "checkedAt": 1797390069338,
+      "nextAt": 1797476469338
+    }
+  },
   "queue": 2,
   "sources": [
     {

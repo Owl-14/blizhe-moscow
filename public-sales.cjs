@@ -27,21 +27,31 @@ function next(h,n){
 }
 async function scan(d,read=async url=>{
  const r=await fetch(url,{signal:AbortSignal.timeout(20000),redirect:'manual'})
- if(!r.ok)throw Error('HTTP '+r.status)
+ if(!r.ok)throw Object.assign(Error('HTTP '+r.status),{retryAfter:r.headers.get('retry-after')})
  return r.text()
-},pause=4000){
- let url=root,seen=new Set(),deadline=Date.now()+240000
- for(let page=1;url&&Date.now()<deadline;page++){
+},pause=90000){
+ const poll=require('./poll.cjs')
+ if(!poll.due(d,'avito'))return 0
+ let status='ok',retryAfter
+ const resume=d.directPoll?.avito?.page
+ let page=Number.isSafeInteger(resume)&&resume>1?resume:1
+ let url=page===1?root:root+'?p='+page,seen=new Set(),deadline=Date.now()+240000
+ for(;url&&Date.now()<deadline;page++){
   try{
-   if(page>1)await new Promise(r=>setTimeout(r,pause))
+   if(seen.size){
+    if(Date.now()+pause>=deadline)break
+    await new Promise(r=>setTimeout(r,pause))
+   }
    const html=await read(url),items=parse(html)
-   if(!items.length){d.errors.push('Авито: нет доступных карточек на странице '+page);break}
+   if(!items.length){status=/captcha|доступ ограничен|вы не робот/i.test(html.slice(0,3200))?'verification':'empty';d.errors.push('Авито: нет доступных карточек на странице '+page);break}
    const added=items.filter(x=>!seen.has(x.url))
-   if(!added.length)break
+   if(!added.length){url=null;break}
    for(const t of added){seen.add(t.url);d.rows.push(t)}
    url=next(html,page+1)
-  }catch(e){d.errors.push('Авито '+(/^HTTP \d+$/.test(e.message)?e.message:'недоступно')+' · стр. '+page);break}
+  }catch(e){status=e.message.match(/^HTTP (\d+)$/)?.[1]||'network';retryAfter=e.retryAfter;d.errors.push('Авито '+(/^HTTP \d+$/.test(e.message)?e.message:'недоступно')+' · стр. '+page);break}
  }
+ const entry=poll.record(d,'avito',status,seen.size,retryAfter)
+ if(status==='ok'&&url&&page>1)entry.page=page
  return seen.size
 }
 module.exports={root,parse,next,scan}

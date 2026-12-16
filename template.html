@@ -82,6 +82,20 @@ dialog{padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:
 #sourceReport .reportHead b{font-size:23px;color:#08776c}
 #sourceReport small{display:block;color:#52686a;font-size:12px;margin:10px 0;line-height:1.45}
 #sourceReport .fromMirror{color:#137468}
+
+#map{position:relative;min-width:0}
+.pay{flex-wrap:wrap}.pay .houseMap{padding:5px 9px;color:#076959;background:#eff8f5;border:0;font-size:13px}
+#mapTabs{display:flex;align-items:center;gap:4px;padding:5px 8px;height:44px;background:white;border-bottom:1px solid #dce4e4}
+#mapTabs button,#mapTabs a{font:600 13px/18px "Segoe UI",sans-serif;white-space:nowrap;min-height:32px;height:32px;padding:7px 10px;border:none;border-radius:9px;color:#285355;background:transparent}
+#mapTabs button[aria-pressed=true]{background:#e2f4ee;color:#006f5b}
+#mapTabs a{margin-left:auto;color:#007562;text-decoration:none}
+#mapTabs button:disabled{opacity:.55}
+#mapTabs a[hidden],#yaBox[hidden]{display:none}
+#geoCanvas,#yaBox{position:absolute;inset:44px 0 0}
+#yaBox{z-index:1100;background:#f2f5f4}
+#yaBox iframe{display:block;width:100%;height:100%;border:0}
+#geoCanvas .leaflet-control-attribution{font-size:10px}
+@media(max-width:350px){#mapTabs button,#mapTabs a{padding:7px 5px;font-size:12px}}
 </style>
 <body>
 <header><i>⌂</i><b>Ближе</b> Москва <small id="stamp" class="grow"></small><button id="sources">Источники и расчёт</button><button id="share">Поделиться</button><button id="refresh" class="on">↻ Обновить</button></header>
@@ -94,7 +108,7 @@ dialog{padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:
 <dialog id="viewer"></dialog><dialog id="picker"><div class="filterTop"><h2>Выберите квартиру</h2><button onclick="$('picker').close()">Закрыть</button></div><input id="pickSearch" placeholder="Улица, станция или ЖК" type="search"><div id="pickResults"></div></dialog>
 <footer class="phone tabbar" id="tabs"></footer>
 <div id="note"></div>
-<main><aside><div class="row bar"><b class="grow" id="count"></b><select id="sort"><option value="score">Выгоднее</option><option value="km">Ближе к центру</option><option value="m">Ближе к метро</option><option value="pay">Меньше платёж</option><option value="price">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="ppm">Дешевле за м²</option><option value="area">Больше площадь</option></select></div><div id="events"></div><div id="rangeText"></div><div id="cards"></div><div id="pages"><button id="prev">←</button><span id="pg"></span><button id="next">→</button></div></aside><div id="map"></div><section id="mapcard" class="phone"></section><section id="compare" class="phone"></section></main>
+<main><aside><div class="row bar"><b class="grow" id="count"></b><select id="sort"><option value="score">Выгоднее</option><option value="km">Ближе к центру</option><option value="m">Ближе к метро</option><option value="pay">Меньше платёж</option><option value="price">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="ppm">Дешевле за м²</option><option value="area">Больше площадь</option></select></div><div id="events"></div><div id="rangeText"></div><div id="cards"></div><div id="pages"><button id="prev">←</button><span id="pg"></span><button id="next">→</button></div></aside><div id="map"><div id="mapTabs" role="group" aria-label="Вид карты"><button type="button" id="priceMap" aria-pressed="true">Цены</button><button type="button" id="yaMap" aria-pressed="false">Яндекс Карты</button><a id="openYa" target="_blank" rel="noopener noreferrer">Открыть ↗</a></div><div id="geoCanvas"></div><div id="yaBox" hidden></div></div><section id="mapcard" class="phone"></section><section id="compare" class="phone"></section></main>
 <dialog id="lots"><div class="lotHead"><div class="lotTop"><h2>Торги по банкротству</h2><button onclick="$('lots').close()">Закрыть</button></div><div class="lotTools"><label>До <input type="number" step="any" min="0.1" inputmode="decimal" id="bidBudget"> млн ₽</label><select aria-label="Порядок лотов" id="bidSort"><option value="price">Дешевле</option><option value="m">Ближе к метро</option><option value="km">Ближе к центру</option><option value="ends">Срок заявки</option><option value="ppm">Цена за м²</option></select></div><div class="lotTools distances"><select id="bidMetro" aria-label="Расстояние до метро"><option value="">До метро</option><option value="500">Метро ≤ 500 м</option><option value="800">Метро ≤ 800 м</option><option value="1200">Метро ≤ 1,2 км</option><option value="2000">Метро ≤ 2 км</option></select><select id="bidCenter" aria-label="Расстояние до центра"><option value="">До центра</option><option value="8">Центр ≤ 8 км</option><option value="12">Центр ≤ 12 км</option><option value="15">Центр ≤ 15 км</option><option value="20">Центр ≤ 20 км</option></select></div><div class="lotTop"><label><input id="bidNow" type="checkbox"> Приём открыт</label><small id="bidCount"></small></div></div><p class="lotNote">Верхняя граница относится к стартовой цене. В ходе аукциона цена может вырасти. Проверьте состав лота, обременения, осмотр, задаток и срок оплаты. Возможность ипотеки уточните до заявки. Время указано по Москве.</p><div id="bidList"></div><p class="lotNote">Расстояния по прямой до метро и Красной площади. Координаты МЭТС и <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>. Каталог «ТоргГид», проверка по карточкам МЭТС и ЦДТ. Отобраны аукционы квартир от 24 м² с кадастровым номером Москвы. Явные доли и комнаты исключены. Объявление может измениться после проверки.</p></dialog><dialog id="manager"><button style="float:right" onclick="$('manager').close()">Закрыть</button><h2>Мои поиски</h2><p>Фильтры останутся в этом браузере. Для родных можно скопировать ссылку кнопкой «Поделиться».</p><input id="titleQuery" maxlength="60" placeholder="Например, для родителей"><button class="primary" id="saveQuery">Сохранить текущий поиск</button><div id="entries"></div>
 <details><summary>Импорт с Циана, Авито и Яндекса</summary><p>На компьютере откройте выдачу вторички Москвы на <a href="https://www.cian.ru/kupit-kvartiru-vtorichka/" target="_blank">Циане</a>, <a href="https://www.avito.ru/moskva/kvartiry/prodam/vtorichka-ASgBAgICAkSSA8YQ5geMUg" target="_blank">Авито</a> или <a href="https://realty.yandex.ru/moskva/kupit/kvartira/vtorichniy-rynok/" target="_blank">Яндексе</a>. Сохраните страницу через Ctrl+S в формате HTML и выберите файл. Нужна страница с карточками. Данные останутся на устройстве, без точек на карте и общего доступа.</p><input id="loadFile" type="file" accept=".htm,.html" multiple><p id="localInfo"></p><button id="clearLocal">Очистить импорт</button></details>
 <small>«Новые» — замечены впервые за 24 часа. «Снижение» — последняя цена ниже предыдущей. «Горячие» — цена за м² ниже медианы минимум на 10% и до метро не больше 1,2 км по прямой. Сравнение по 5 и более предложениям в радиусе 2 км с тем же типом рынка, метро, числом комнат и площадью в пределах ±20%. Ремонт и условия сделки нужно проверять отдельно.</small></dialog><dialog id="about"><button style="float:right" onclick="this.parentNode.close()">Закрыть</button><h2>Как читать подборку</h2><section id="sourceReport"></section><p id="stats"></p>
@@ -107,10 +121,55 @@ dialog{padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:
 </script><script>
 const data=/*DATA*/, $=id=>document.getElementById(id), num=id=>+$(id).value,fmt=n=>Math.round(n).toLocaleString('ru-RU'),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),date=s=>new Date(s).toLocaleDateString('ru-RU')
 let fav=new Set((()=>{try{return JSON.parse(localStorage.getItem('blizhe.saved')||localStorage.getItem('saved')||'[]')}catch{return []}})()),only=false,selected='',list=[],markers=[]
-const map=L.map('map',{zoomControl:false}).setView([55.75,37.62],11)
+const map=L.map('geoCanvas',{zoomControl:false}).setView([55.75,37.62],11)
+map.attributionControl.setPrefix(false)
+let mapView=matchMedia('(max-width:850px)').matches||new URLSearchParams(location.search).get('map')==='yandex'?'yandex':'prices',yaPoint=null,yaTimer
+function setMapView(view){
+ mapView=view
+ updateHouse(yaPoint)
+ if(view==='prices')map.invalidateSize({pan:false})
+}
+function updateHouse(x){
+ clearTimeout(yaTimer)
+ yaPoint=x&&!x.unlocated&&Number.isFinite(x.lon)&&Number.isFinite(x.lat)?x:null
+ const box=$('yaBox'),enabled=!!yaPoint
+ if(!enabled)mapView='prices'
+ const useYa=mapView==='yandex'
+ $('priceMap').setAttribute('aria-pressed',String(!useYa))
+ $('yaMap').setAttribute('aria-pressed',String(useYa))
+ $('yaMap').disabled=!enabled
+ $('openYa').hidden=!enabled
+ $('geoCanvas').inert=useYa
+ box.hidden=!useYa
+ if(!enabled){box.replaceChildren();$('openYa').removeAttribute('href');return}
+ const xy=x.lon+','+x.lat
+ const params=new URLSearchParams({ll:xy,pt:xy+',pm2rdm',z:'16',lang:'ru_RU'})
+ $('openYa').href='https://yandex.ru/maps/213/moscow/?'+params
+ $('openYa').title='Яндекс Карты · '+x.addr
+ if(!useYa){box.replaceChildren();return}
+ if(box.firstChild?.dataset.xy===xy)return
+ box.textContent='Загружаем карту · '+x.addr
+ yaTimer=setTimeout(()=>{
+  const frame=document.createElement('iframe')
+  frame.src='https://yandex.ru/map-widget/v1/?'+params
+  frame.dataset.xy=xy
+  frame.title='Яндекс Карты · '+x.addr
+  frame.allowFullscreen=true
+  frame.referrerPolicy='strict-origin-when-cross-origin'
+  box.replaceChildren(frame)
+ },180)
+}
+$('priceMap').onclick=()=>setMapView('prices')
+$('yaMap').onclick=()=>setMapView('yandex')
+function houseMap(i){
+ if(!list[i]||list[i].unlocated)return
+ if(phone.matches)go('map',i)
+ else focusCard(i,true)
+ setMapView('yandex')
+}
 L.control.zoom({position:'topright'}).addTo(map)
 const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> '}).addTo(map)
-let loaded=false;tiles.on('tileload',()=>loaded=true);tiles.on('tileerror',()=>{if(!loaded)$('note').textContent='Карта загружается с ошибками. Проверьте доступ к OpenStreetMap.'})
+let loaded=false;tiles.on('tileload',()=>loaded=true);tiles.on('tileerror',()=>{if(!loaded&&mapView!=='yandex')$('note').textContent='Карта загружается с ошибками. Проверьте доступ к OpenStreetMap.'})
 let legend=L.control({position:'topleft'});legend.onAdd=()=>{let e=L.DomUtil.create('div','legend');e.innerHTML='<b style="color:#08775e">● Новостройки</b>　● Вторичка<br>Цены в млн ₽ · расстояния по прямой';return e};legend.addTo(map)
 L.circleMarker([55.75393,37.620795],{radius:6,color:'#ba5332',fillOpacity:1}).addTo(map).bindTooltip('Красная площадь')
 $('stamp').textContent='Загрузка '+new Date(data.time).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})+' · выборка'
@@ -233,7 +292,7 @@ function drawBids(){
  $('bidCount').textContent='Лотов · '+a.length
  $('bidList').innerHTML=a.map(x=>{
  let warnings=[x.noVisit?'Осмотр недоступен':'',x.registered?'Есть зарегистрированный жилец':'',x.restrictions?'Проверьте снятие обременений':'',x.pledge?'Упоминается залог':'',x.price+x.step>budget?'Первый шаг уже выше бюджета':''].filter(Boolean)
- let pos=x.lat?'<div class="lotGeo"><div><small>Метро · '+esc(x.station)+'</small><b>'+(x.m>=1000?(x.m/1000).toLocaleString('ru-RU',{maximumFractionDigits:1})+' км':fmt(x.m)+' м')+'</b></div><div><small>До центра</small><b>'+x.km.toLocaleString('ru-RU',{maximumFractionDigits:1})+' км</b></div></div><small>По прямой · </small><a target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/213/moscow/?ll='+x.lon+'%2C'+x.lat+'&amp;pt='+x.lon+'%2C'+x.lat+'&amp;z=16">На карте ↗</a>':'<div>Координаты дома уточняются</div>'
+ let pos=x.lat?'<div class="lotGeo"><div><small>Метро · '+esc(x.station)+'</small><b>'+(x.m>=1000?(x.m/1000).toLocaleString('ru-RU',{maximumFractionDigits:1})+' км':fmt(x.m)+' м')+'</b></div><div><small>До центра</small><b>'+x.km.toLocaleString('ru-RU',{maximumFractionDigits:1})+' км</b></div></div><small>По прямой · </small><a target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/213/moscow/?ll='+x.lon+'%2C'+x.lat+'&amp;pt='+x.lon+'%2C'+x.lat+'&amp;z=16">Яндекс Карты ↗</a>':'<div>Координаты дома уточняются</div>'
  return '<section class="lotRow"><div class="lotTop"><small>'+esc(x.src)+' · '+esc(x.key.split('-').slice(1).join('-'))+'</small><small>'+(x.opens>now?'Старт заявок '+bidTime(x.opens):'Приём заявок открыт')+'</small></div><h3>'+esc(x.addr)+'</h3><div>'+(x.rooms?x.rooms+'-комн. · ':'')+x.area.toLocaleString('ru-RU')+' м² · '+fmt(x.price/x.area)+' ₽/м²</div>'+(x.whole?'<small>По данным МЭТС продаётся целиком</small>':'')+pos+'<div class="lotGrid"><div><small>Задаток</small>'+(x.deposit?x.deposit.toLocaleString('ru-RU')+' ₽':'См. извещение')+'</div><div><small>Шаг аукциона</small>'+x.step.toLocaleString('ru-RU')+' ₽</div><div><small>Заявки до</small>'+bidTime(x.ends)+'</div><div><small>Торги</small>'+bidTime(x.auction)+'</div></div>'+(warnings.length?'<div class="lotWarn">'+warnings.join(' · ')+'</div>':'')+'<div class="lotPrice"><div><small>Начальная цена</small><br><b>'+x.price.toLocaleString('ru-RU')+' ₽</b></div><a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">Лот на '+esc(x.src)+' ↗</a></div><small>'+esc(x.cad)+' · Проверено '+bidTime(x.checked)+'</small></section>'
  }).join('')||'<p class="lotNote">Лотов с такими условиями сейчас нет. Проверьте бюджет и срок приёма заявок.</p>'
  $('lots').scrollTop=0
@@ -306,6 +365,7 @@ function draw(){map.closePopup();
   if(mode==='compare')compare()
   return
  }
+ updateHouse(list.find(x=>x.url===selected&&!x.unlocated)||list.find(x=>!x.unlocated))
  map.invalidateSize()
  if(list.some(x=>!x.unlocated))map.fitBounds(L.latLngBounds(list.filter(x=>!x.unlocated).map(x=>[x.lat,x.lon])),{padding:[45,45],maxZoom:14,animate:false})
  paint()
@@ -330,7 +390,7 @@ function renderPage(){
  <h3>${esc(x.addr)}</h3>${x.unlocated?"Без координат":metro(x)+"Центр "+x.km.toFixed(1)+" км"}<div>${changes(x)}</div>
  <p class="muted">${x.n?'Новостройка':'Вторичка'} · ${esc(chosen(x).src)} · ${x.date?'обновлено '+date(x.date):'загрузка '+date(x.seen||data.time)}${x.checked?' · цена при загрузке сверена':''}<br>${esc(x.info)}</p>
  ${(x.platforms||[]).map(p=>'<a class="source" href="'+esc(p.link)+'" rel="noopener" target="_blank">'+'Похожие · '+esc(p.name)+' · '+esc(p.range)+' ↗</a>').join('')}
- <div class="row pay"><strong class="grow">${loanReady?fmt(x.pay)+' ₽/мес.'+(x.special?' ∙ 12,39%':''):''}</strong><a href="${esc(chosen(x).url)}" target="_blank" rel="noopener noreferrer">Объявление ↗</a></div>
+ <div class="row pay">${x.unlocated?'':'<button type="button" class="houseMap" onclick="event.stopPropagation();houseMap('+i+')">Яндекс Карты</button>'}<strong class="grow">${loanReady?fmt(x.pay)+' ₽/мес.'+(x.special?' ∙ 12,39%':''):''}</strong><a href="${esc(chosen(x).url)}" target="_blank" rel="noopener noreferrer">Объявление ↗</a></div>
  ${loanReady?'<small>Взнос '+fmt(x.price*num('down')/100)+' ₽ · кредит '+fmt(x.price*(1-num('down')/100))+' ₽</small>':''}
  ${moreLinks(x,i)}
  ${x.deal?'<details class="promo"><summary>Условия ПИК · уточните цену с акцией</summary>'+esc(x.deal)+'</details>':''}</article>`}).join('')||'<article>Нет совпадений. Попробуйте увеличить радиус или сбросить фильтры.</article>'
@@ -352,7 +412,7 @@ function paint(){if(phone.matches&&mode!=='map')return;
  markers.push(mk)
  }}
 map.on('zoomend',paint)
-function focusCard(i,zoom){let x=list[i];selected=x.url;if(page!==Math.floor(i/size)){page=Math.floor(i/size);renderPage()}document.querySelector('article.active')?.classList.remove('active');$('c'+i).classList.add('active');paint();if(x.unlocated)return;if(zoom){map.closePopup();map.setView([x.lat,x.lon],15)}else $('cards').scrollTop=$('c'+i).offsetTop-$('c'+(page*size)).offsetTop}
+function focusCard(i,zoom){let x=list[i];updateHouse(x);selected=x.url;if(page!==Math.floor(i/size)){page=Math.floor(i/size);renderPage()}document.querySelector('article.active')?.classList.remove('active');$('c'+i).classList.add('active');paint();if(x.unlocated)return;if(zoom){map.closePopup();map.setView([x.lat,x.lon],15)}else $('cards').scrollTop=$('c'+i).offsetTop-$('c'+(page*size)).offsetTop}
 $('cards').onclick=e=>{if(phone.matches)return;let a=e.target.closest('article');if(!a?.id||e.target.closest('a,details,.other'))return;let i=+a.id.slice(1),x=list[i];if(e.target.closest('.fav')){fav.has(x.url)?fav.delete(x.url):fav.add(x.url);try{localStorage.setItem('blizhe.saved',JSON.stringify([...fav]))}catch{};e.target.textContent=fav.has(x.url)?'♥':'♡';if(only)draw()}else focusCard(i,true)}
 $('liked').onclick=()=>{only=!only;$('liked').classList.toggle('on',only);draw()}
 $('reset').onclick=()=>{if(mode==='saved'){mode='feed';document.body.dataset.mode=mode}document.querySelectorAll('#filters input,#filters select,#money input,#sort').forEach(e=>{if(e.tagName==='SELECT')e.selectedIndex=0;else if(e.type==='checkbox')e.checked=false;else e.value=e.defaultValue});only=false;selected='';$('liked').classList.remove('on');draw()}
@@ -372,6 +432,7 @@ function ico(name,filled=false){return '<svg aria-hidden="true" width="21" heigh
 let mode='feed',pair=[],deck=[],mapIndex=0,cardScroll=0,chooseSide=0
 const main=document.querySelector('main'),aside=document.querySelector('aside')
 const incoming=(params.get('compare')||params.get('pin')||'').split(',').slice(0,2).map(key=>data.rows.find(x=>publicId(x)===key)?.url).filter(Boolean)
+if(params.get('map')==='yandex')mode='map'
 if(incoming.length===2){pair=incoming;mode='compare'}
 if(incoming.length===1){selected=incoming[0];mode='map'}
 $('openFilters').innerHTML=ico('filters')+'Фильтры'
@@ -436,7 +497,7 @@ function mobileCard(x,i){
  '<div class="mobBody"><div class="mobPrice"><h2 class="grow">'+fmt(x.price)+' ₽</h2><small>'+fmt(x.ppm)+' ₽/м²</small></div><h3>'+esc(x.addr)+'</h3>'+metro(x)+
  changes(x)+'<div class="muted">'+(x.unlocated?'':'Центр '+x.km.toFixed(1)+' км · ')+esc(chosen(x).src)+' · '+(x.n?'Новостройка':'Вторичка')+'</div>'+
  (loanReady?'<div class="loan">'+fmt(x.pay)+' ₽/мес.'+(x.special?' · 12,39%':'')+'</div>':'')+
- '<div class="actions">'+(x.unlocated?'':'<button onclick="go(\'map\','+i+')">На карте</button>')+'<button onclick="compareWith('+i+')">Сравнить</button>'+external(x,'Открыть')+'</div>'+
+ '<div class="actions">'+(x.unlocated?'':'<button onclick="houseMap('+i+')">Яндекс</button>')+'<button onclick="compareWith('+i+')">Сравнить</button>'+external(x,'Открыть')+'</div>'+
  '<details class="extra"><summary>Подробнее · '+x.score.toFixed(1)+' из 100</summary><p>'+esc(x.info||'')+'</p>'+
  '<small>Расстояния по прямой · '+(x.date?'Обновлено '+date(x.date):'Загрузка '+date(x.seen||data.time))+'</small>'+
  (loanReady?'<p>Взнос '+fmt(x.price*num('down')/100)+' ₽ · кредит '+fmt(x.price*(1-num('down')/100))+' ₽</p>':'')+
@@ -471,6 +532,7 @@ document.addEventListener('click',e=>{
  navPhone()
 })
 function openMap(focus){
+ if(!list.some(x=>!x.unlocated))updateHouse(null)
  deck=[];mapIndex=Math.max(0,list.findIndex(x=>x.url===selected))
  if(!list.length){map.invalidateSize();$('mapcard').innerHTML=empty('С такими фильтрами квартир нет.');paint();return}
  if(list[mapIndex].unlocated){mapIndex=Math.max(0,list.findIndex(x=>!x.unlocated))}
@@ -485,7 +547,7 @@ function openMap(focus){
  paint()
 }
 function showMapCard(i,pan=true){
- let x=list[i];if(!x)return;selected=x.url;mapIndex=i
+ let x=list[i];if(!x)return;selected=x.url;mapIndex=i;updateHouse(x)
  let geoList=deck.length?deck:list.map((x,j)=>x.unlocated?-1:j).filter(j=>j>=0);let position=geoList.indexOf(i)
  $('mapcard').innerHTML='<div class="mapline"><b class="grow">'+(position+1)+' из '+(deck.length||list.length)+(deck.length?' в группе':'')+'</b>'+(deck.length?'<button onclick="deck=[];showMapCard(mapIndex)">Все</button>':'')+'<button aria-label="Назад" onclick="stepMap(-1)">←</button><button aria-label="Вперёд" onclick="stepMap(1)">→</button>'+heart(i)+'</div>'+
  '<div class="mapitem" onclick="go(\'feed\','+i+')">'+thumb(x)+'<div><h2>'+fmt(x.price)+' ₽</h2><p>'+features(x)+'</p><b>'+esc(x.addr)+'</b>'+metro(x)+'</div></div><div class="actions"><button onclick="go(\'feed\','+i+')">В ленте</button><button onclick="compareWith('+i+')">Сравнить</button>'+external(x,'Открыть')+'</div>'

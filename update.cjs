@@ -1,6 +1,7 @@
 const fs=require('fs'),feed=require('./feed.cjs'),merge=require('./history.cjs')
 async function update(full=false){
  let prev=JSON.parse(fs.readFileSync(__dirname+'/data.json','utf8')),extra={rows:[],errors:[]}
+ extra.directPoll={...prev.directPoll}
  full=full||Date.now()-Date.parse(prev.lastFull||prev.time)>6*3600000
 
  const checkLots=full||!prev.auctionTime||Date.now()-Date.parse(prev.auctionTime)>3*3600000
@@ -37,6 +38,7 @@ async function update(full=false){
  if(d.rows.length<8)throw Error('Insufficient data, keeping previous snapshot')
  let next=merge(prev,d)
  next.boardIndex=boards.state
+ next.directPoll=extra.directPoll
  next.incom=incom
  next.agencies=agencies
  next.lots=(auctions?.lots||prev.lots||[]).filter(t=>t.ends>Date.now()&&Date.now()-t.checked<86400000)
