@@ -1,26 +1,26 @@
 {
  "version": 1,
- "snapshot": "2026-12-16T08:09:50.076Z",
+ "snapshot": "2026-12-16T08:49:00.276Z",
  "coverage": "partial",
  "count": 803,
  "items": [
   {
-   "url": "https://www.incom.ru/kupit-kvartiru/4690442/",
+   "url": "https://www.incom.ru/kupit-kvartiru/4689377/",
    "source": "ИНКОМ",
    "priceSource": "ИНКОМ",
    "mirror": null,
-   "observed": "2026-12-16T04:45:46.042Z",
+   "observed": "2026-12-16T04:05:46.584Z",
    "updated": null,
-   "price": 25000000,
-   "address": "Южнопортовая ул., 12",
-   "area": 70.5,
+   "price": 22300000,
+   "address": "ул. Академика Ильюшина, 1к1",
+   "area": 53.8,
    "rooms": 3,
-   "floor": "5/6",
-   "lat": 55.708673,
-   "lon": 37.682628,
-   "metro": "Кожуховская",
-   "metroMeters": 331,
-   "centerKm": 6.35
+   "floor": "1/9",
+   "lat": 55.803651,
+   "lon": 37.538395,
+   "metro": "Аэропорт",
+   "metroMeters": 611,
+   "centerKm": 7.56
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4692130/",
@@ -39,24 +39,6 @@
    "metro": "Серпуховская",
    "metroMeters": 680,
    "centerKm": 3.68
-  },
-  {
-   "url": "https://www.incom.ru/kupit-kvartiru/4692564/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-16T04:45:46.042Z",
-   "updated": null,
-   "price": 26000000,
-   "address": "Ленинградский пр-кт, 33к5",
-   "area": 52.6,
-   "rooms": 2,
-   "floor": "4/7",
-   "lat": 55.78767,
-   "lon": 37.559299,
-   "metro": "Динамо",
-   "metroMeters": 236,
-   "centerKm": 5.38
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4673623/",
@@ -129,24 +111,6 @@
    "metro": "Братиславская",
    "metroMeters": 446,
    "centerKm": 12.86
-  },
-  {
-   "url": "https://www.incom.ru/kupit-kvartiru/4685618/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-16T08:09:50.076Z",
-   "updated": null,
-   "price": 165000000,
-   "address": "Киевская улица, 16",
-   "area": 375.5,
-   "rooms": 14,
-   "floor": "5/5",
-   "lat": 55.740112,
-   "lon": 37.550935,
-   "metro": "Студенческая",
-   "metroMeters": 218,
-   "centerKm": 4.64
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4685885/",
@@ -633,24 +597,6 @@
    "metro": "Выхино",
    "metroMeters": 577,
    "centerKm": 12.72
-  },
-  {
-   "url": "https://www.incom.ru/kupit-kvartiru/4687962/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-16T08:09:50.076Z",
-   "updated": null,
-   "price": 55000000,
-   "address": "улица Маршала Захарова, 20",
-   "area": 128,
-   "rooms": 4,
-   "floor": "14/24",
-   "lat": 55.619269,
-   "lon": 37.695923,
-   "metro": "Орехово",
-   "metroMeters": 733,
-   "centerKm": 15.7
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4688046/",
@@ -1965,24 +1911,6 @@
    "metro": "Верхние Лихоборы",
    "metroMeters": 336,
    "centerKm": 11.95
-  },
-  {
-   "url": "https://www.incom.ru/kupit-kvartiru/4690810/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-16T06:50:05.922Z",
-   "updated": null,
-   "price": 42500000,
-   "address": "Комсомольский проспект, 41",
-   "area": 53.5,
-   "rooms": 2,
-   "floor": "2/11",
-   "lat": 55.720869,
-   "lon": 37.574687,
-   "metro": "Спортивная",
-   "metroMeters": 809,
-   "centerKm": 4.67
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4690815/",
@@ -11777,6 +11705,24 @@
    "centerKm": 3.84
   },
   {
+   "url": "https://www.incom.ru/kupit-kvartiru/4685618/",
+   "source": "ИНКОМ",
+   "priceSource": "ИНКОМ",
+   "mirror": null,
+   "observed": "2026-12-16T08:09:50.076Z",
+   "updated": null,
+   "price": 165000000,
+   "address": "Киевская ул., 16",
+   "area": 375.5,
+   "rooms": 14,
+   "floor": "5/5",
+   "lat": 55.7402,
+   "lon": 37.55097,
+   "metro": "Студенческая",
+   "metroMeters": 226,
+   "centerKm": 4.63
+  },
+  {
    "url": "https://www.incom.ru/kupit-kvartiru/4689016/",
    "source": "ИНКОМ",
    "priceSource": "ИНКОМ",
@@ -11919,6 +11865,24 @@
    "metro": "Серпуховская",
    "metroMeters": 673,
    "centerKm": 3.67
+  },
+  {
+   "url": "https://www.incom.ru/kupit-kvartiru/4687962/",
+   "source": "ИНКОМ",
+   "priceSource": "ИНКОМ",
+   "mirror": null,
+   "observed": "2026-12-16T08:09:50.076Z",
+   "updated": null,
+   "price": 55000000,
+   "address": "ул. Маршала Захарова, 20",
+   "area": 128,
+   "rooms": 4,
+   "floor": "14/24",
+   "lat": 55.61953,
+   "lon": 37.696226,
+   "metro": "Орехово",
+   "metroMeters": 763,
+   "centerKm": 15.67
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4691953/",
@@ -12101,24 +12065,6 @@
    "centerKm": 15.59
   },
   {
-   "url": "https://www.incom.ru/kupit-kvartiru/4689377/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-16T04:05:46.584Z",
-   "updated": null,
-   "price": 22300000,
-   "address": "ул. Академика Ильюшина, 1к1",
-   "area": 53.8,
-   "rooms": 3,
-   "floor": "1/9",
-   "lat": 55.80377,
-   "lon": 37.538132,
-   "metro": "Аэропорт",
-   "metroMeters": 606,
-   "centerKm": 7.58
-  },
-  {
    "url": "https://www.incom.ru/kupit-kvartiru/4689136/",
    "source": "ИНКОМ",
    "priceSource": "ИНКОМ",
@@ -12207,6 +12153,24 @@
    "metro": "Алтуфьево",
    "metroMeters": 399,
    "centerKm": 16.6
+  },
+  {
+   "url": "https://www.incom.ru/kupit-kvartiru/4690442/",
+   "source": "ИНКОМ",
+   "priceSource": "ИНКОМ",
+   "mirror": null,
+   "observed": "2026-12-16T04:45:46.042Z",
+   "updated": null,
+   "price": 25000000,
+   "address": "Южнопортовая ул., 12",
+   "area": 70.5,
+   "rooms": 3,
+   "floor": "5/6",
+   "lat": 55.708723,
+   "lon": 37.682701,
+   "metro": "Кожуховская",
+   "metroMeters": 333,
+   "centerKm": 6.35
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4690539/",
@@ -12747,6 +12711,24 @@
    "metro": "Строгино",
    "metroMeters": 1053,
    "centerKm": 15.11
+  },
+  {
+   "url": "https://www.incom.ru/kupit-kvartiru/4690810/",
+   "source": "ИНКОМ",
+   "priceSource": "ИНКОМ",
+   "mirror": null,
+   "observed": "2026-12-16T06:50:05.922Z",
+   "updated": null,
+   "price": 42500000,
+   "address": "Комсомольский пр-кт, 41",
+   "area": 53.5,
+   "rooms": 2,
+   "floor": "2/11",
+   "lat": 55.721438,
+   "lon": 37.575459,
+   "metro": "Фрунзенская",
+   "metroMeters": 733,
+   "centerKm": 4.59
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4691576/",
@@ -13629,6 +13611,24 @@
    "metro": "Южная",
    "metroMeters": 360,
    "centerKm": 14.98
+  },
+  {
+   "url": "https://www.incom.ru/kupit-kvartiru/4692564/",
+   "source": "ИНКОМ",
+   "priceSource": "ИНКОМ",
+   "mirror": null,
+   "observed": "2026-12-16T04:45:46.042Z",
+   "updated": null,
+   "price": 26000000,
+   "address": "Ленинградский пр-кт, 33к5",
+   "area": 52.6,
+   "rooms": 2,
+   "floor": "4/7",
+   "lat": 55.787697,
+   "lon": 37.559317,
+   "metro": "Динамо",
+   "metroMeters": 234,
+   "centerKm": 5.38
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4692600/",
