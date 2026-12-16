@@ -1,16 +1,18 @@
 const fs=require('node:fs')
 function project(data){
- const boards={avito:new Map(),cian:new Map(),domclick:new Map(),incom:new Map()}
+ const boards={avito:new Map(),cian:new Map(),domclick:new Map(),incom:new Map(),agencies:new Map()}
+ const agencies=new Set(['ИНКОМ','Владис','Самолёт Плюс','НДВ','CENTURY 21'])
  const offerFor=require('./offers.cjs'),time=Date.parse(data.time)
  for(const home of data.rows){
  const dc=home.n?null:offerFor(home,'Домклик',time)
  for(const ad of [home,...(home.also||[]),...(dc?[dc]:[])]){
- const out=ad.src==='Авито'?boards.avito:ad.src==='Циан'?boards.cian:ad.src==='Домклик'?boards.domclick:ad.src==='ИНКОМ'?boards.incom:null
+ const out=ad.src==='Авито'?boards.avito:ad.src==='Циан'?boards.cian:ad.src==='Домклик'?boards.domclick:agencies.has(ad.src)?boards.agencies:null
  if(!out)continue
  let x={url:ad.url,source:ad.src,priceSource:ad.via?'Мир квартир':ad.src,mirror:ad.via||null,observed:new Date(ad.seen||data.time).toISOString(),updated:ad.date||null,price:ad.price??home.price,address:home.addr,area:home.area,rooms:home.rooms,floor:home.floor}
  if(!home.unlocated)Object.assign(x,{lat:home.lat,lon:home.lon,metro:home.station,metroMeters:home.m,centerKm:home.km})
  if(home.byAddress)x.coordinatesByAddress=true
  out.set(x.url,x)
+ if(ad.src==='ИНКОМ')boards.incom.set(x.url,x)
  }}
  return {...Object.fromEntries(Object.entries(boards).map(([k,v])=>[k,[...v.values()]])),auctions:data.lots||[]}
 }

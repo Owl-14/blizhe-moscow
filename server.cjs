@@ -14,7 +14,7 @@ http.createServer(async(req,res)=>{
 if(req.headers.host!=='127.0.0.1:48229'){res.writeHead(403);return res.end()}
 res.setHeader('Cache-Control','no-store')
 let path=req.url.split('?')[0]
-if(req.method==='GET'&&/^\/api\/(avito|cian|auctions|coverage|domclick|incom)\.json$/.test(path)){res.setHeader('Content-Type','application/json; charset=utf-8');return res.end(fs.readFileSync('docs'+path))}
+if(req.method==='GET'&&/^\/api\/(avito|cian|auctions|coverage|domclick|incom|agencies)\.json$/.test(path)){res.setHeader('Content-Type','application/json; charset=utf-8');return res.end(fs.readFileSync('docs'+path))}
 if(req.url.split('?')[0]==='/'&&req.method==='GET'){res.setHeader('Content-Type','text/html;charset=utf-8');return res.end(fs.readFileSync('Moscow.html'))}
 if(req.url==='/refresh'&&req.method==='POST'&&req.headers.origin==='http://127.0.0.1:48229'&&req.headers['x-local']==='yes'){
 if(active||Date.now()-last<120000){res.writeHead(429);return res.end()}

@@ -1,13 +1,20 @@
 const {enrich}=require('./feed.cjs'),day=86400000
-const address=require('./auctions.cjs').canon
+const canon=require('./auctions.cjs').canon
+function address(s){
+ return canon(s.replace(/^Москва,\s*/i,'').replace(/^[^,]+ район,\s*/i,'').replace(/(\d[а-яА-Я]?),\s*к\.?\s*(\d+)/g,'$1к$2').replace(/пр-т(?=[,.\s])/gi,'пр-кт'))
+}
 function identity(u){
  const m=u.match(/^https:\/\/(?:www\.)?avito\.ru\/moskva\/kvartiry\/[\w.-]+_(\d+)\/?(?:\?.*)?$/)
  if(m)return 'avito:'+m[1]
  const c=u.match(/^https:\/\/(?:www\.)?cian\.ru\/sale\/flat\/(\d+)\/?(?:\?.*)?$/)
  return c?'cian:'+c[1]:u
 }
-function key(x){return !x.n&&/\d/.test(x.addr)&&/^\d+\/\d+$/.test(x.floor)?[address(x.addr),x.rooms,x.area,x.floor].join('|'):x.url}
+function key(x){return !x.n&&/\d/.test(x.addr)&&/^\d+(\/\d+)?$/.test(x.floor)?[address(x.addr),x.rooms,x.area,String(x.floor).split('/')[0]].join('|'):x.url}
 function sameFlat(a,b){
+ if(a.floor!==b.floor){
+  if([a,b].every(x=>String(x.floor).includes('/'))||a.unlocated||b.unlocated||a.price!==b.price)return false
+  if(!(Math.hypot((a.lat-b.lat)*111,(a.lon-b.lon)*62)<.07))return false
+ }
  if(!a.unlocated&&!b.unlocated&&Math.hypot((a.lat-b.lat)*111,(a.lon-b.lon)*62)>.15)return false
  if(a.price===b.price)return true
  if(Math.max(a.price,b.price)>1.15*Math.min(a.price,b.price))return false
@@ -21,7 +28,7 @@ function separate(x){
 }
 function alternative(x){
  const {url,src,price,first,seen,initial,hist,via,info,date,refs,same,platforms,dc,verified,checked,images}=x
- return {url,src,price,first,seen,initial,hist,via,info,date,refs,same,platforms,dc,verified,checked,images}
+ return {url,src,price,first,seen,initial,hist,via,info,date,refs,same,platforms,dc,verified,checked,images,floor:x.floor}
 }
 function merge(prev,d,now=Date.now(),seed=false){
  let before=new Map()

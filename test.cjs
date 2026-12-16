@@ -236,3 +236,51 @@ test('street type and ambiguous map points prevent accidental matches',()=>{
  const conflict=scan(initial,[{...pending},{...flat(2),addr:flat().addr,lat:55.5}])
  assert(!conflict.rows.some(x=>x.byAddress))
 })
+const sales=require('./public-sales.cjs'),agencies=require('./agencies.cjs')
+test('Avito public HTML requires a visible, matching Moscow ad, and stops at 429',async()=>{
+ const item={id:123,type:'item',title:'2-к. квартира, 52,4 м², 4/7 эт.',coords:{lat:55.74,lng:37.62,address_user:'Москва, ул. Тестовая, 1'},priceDetailed:{value:18000000},urlPath:'/moskva/kvartiry/2-k._kvartira_123?context=hidden'}
+ const path=new URL(sales.root).pathname
+ const h='<div data-item-id="123"></div><script data-mfe-state="true">'+JSON.stringify({loaderData:{data:{url:path,catalog:{items:[item]}}}})+'</script><a data-marker="pagination-button/nextPage" href="'+path+'?p=2">'
+ const x=sales.parse(h)[0]
+ assert.equal(x.area,52.4)
+ assert.equal(x.url,'https://www.avito.ru/moskva/kvartiry/2-k._kvartira_123')
+ for(const bad of [h.replace('data-item-id','hidden'),h.replace('Москва,','Балашиха,'),h.replace('_123?','_234?'),h.replace('квартира','апартаменты')])assert.equal(sales.parse(bad).length,0)
+ assert(!sales.next(h.replace('href="/','href="https://elsewhere.ru/'),2))
+ let d={rows:[],errors:[]},calls=[]
+ await sales.scan(d,async u=>{calls.push(u);if(calls.length===1)return h;throw Error('HTTP 429')},0)
+ assert.deepEqual(calls,[sales.root,sales.root+'?p=2'])
+ assert.deepEqual(d.rows,[x])
+ assert.match(d.errors[0],/429/)
+})
+test('agency rotation resumes, observes rate limits and uses the advertised Vladis tags',async()=>{
+ let d={rows:[],errors:[]},calls=[]
+ const state=await agencies.scan({agencies:{sam:14}},d,async u=>{
+  calls.push(u)
+  if(u.includes('century21'))throw Object.assign(Error('limited'),{status:429})
+  if(u.includes('vladis'))return '<a href="https://vladis.ru/kupit-kvartiru-vtorichnoe-metro-park"></a>'
+  return ''
+ })
+ assert.equal(calls.filter(u=>u.includes('century21')).length,1)
+ assert(calls.some(u=>u.endsWith('vtorichnoe-metro-park')))
+ assert(calls.includes('https://samoletplus.ru/msk/flats/?page=14&property_subtype=resale'))
+ assert.equal(state.sam,26)
+})
+test('same floor without floor count merges only with close coordinates and equal price',()=>{
+ const b={...flat(),src:'Самолёт Плюс',url:'https://samoletplus.ru/flats-id/123/',addr:'Первый район, Тестовая ул., д.1',floor:'4'}
+ const d=scan(initial,[b])
+ assert.equal(d.rows.length,1)
+ assert.equal(require('./public-api.cjs').project(d).agencies.length,1)
+ assert.equal(scan(initial,[{...b,price:16000000}]).rows.length,2)
+ assert.equal(scan(initial,[{...b,lat:55.741}]).rows.length,2)
+})
+test('group search uses a price from that group and never counts a house twice',()=>{
+ const y={...parentOffer(),src:'ИНКОМ',url:'https://www.incom.ru/kupit-kvartiru/444/'}
+ const d=scan({rows:[]},[parentOffer(),boardOffer(),y])
+ assert.equal(d.rows.length,1)
+ const home=d.rows[0]
+ assert.equal(offerFor(home,'agencies',now).url,y.url)
+ assert.equal(offerFor(home,'boards',now).price,18000000)
+ assert(!offerFor(home,'boards',now+2*day))
+ assert(!offerFor({...home,n:true},'agencies',now))
+ assert.equal(notify({rows:[]},d,'https://example.org/?src=boards&limit=17'),'')
+})

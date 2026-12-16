@@ -70,9 +70,9 @@ async function scan(prev,data,read=download,now=Date.now()){
  for(let k of Object.keys(checked))if(now-checked[k]>7*day)delete checked[k]
  for(let k of Object.keys(parents))if(now-parents[k]>7*day)delete parents[k]
  const visited=new Set()
- let failures=0,stop=false,source=[],removed=[],deadline=Date.now()+420000
+ let failures=0,stop=false,source=[],removed=[],deadline=Date.now()+720000
  async function run(id,parent=false){
- if(!/^\d+$/.test(id)||visited.has(id)||stop||Date.now()>deadline)return
+ if(!/^\d+$/.test(id)||visited.has(id)||stop||Date.now()>deadline||visited.size>=320)return
  visited.add(id)
  let h
  try{h=await read(id)}
@@ -94,10 +94,14 @@ async function scan(prev,data,read=download,now=Date.now()){
  let base=prev.rows.flatMap(x=>[x,...(x.also||[])]).filter(x=>!x.n&&idOf(x.url)&&x.src==='Мир квартир').sort((a,b)=>(parents[idOf(a.url)]||0)-(parents[idOf(b.url)]||0)||+!!b.initial-+!!a.initial||(a.km??100)-(b.km??100))
  let fresh=[...queue].filter(k=>!checked[k]||now-checked[k]>day)
  let stale=[...known.keys()].filter(k=>!checked[k]||now-checked[k]>day).sort((a,b)=>(checked[a]||0)-(checked[b]||0))
- for(let k of stale.slice(0,72))await run(k)
- for(let k of fresh.slice(0,62))if(!checked[k]||now-checked[k]>day)await run(k)
- for(let x of base.slice(0,55))await run(idOf(x.url),true)
- for(let k of [...queue].filter(k=>!visited.has(k)&&(!checked[k]||now-checked[k]>day)).slice(0,48))if(!checked[k]||now-checked[k]>day)await run(k)
+ // Reserve room for discovery even when the daily recheck queue fills up.
+ for(let k of stale.slice(0,110))await run(k)
+ for(let k of fresh.filter(k=>!known.has(k)).slice(0,50))await run(k)
+ for(let i=0;i<base.length&&i<175&&!stop&&visited.size<320&&Date.now()<deadline;i+=12){
+  for(let x of base.slice(i,Math.min(i+12,175)))await run(idOf(x.url),true)
+  for(let k of [...queue].filter(k=>!visited.has(k)&&!known.has(k)&&(!checked[k]||now-checked[k]>day)).slice(0,18))await run(k)
+ }
+ for(let k of [...queue].filter(k=>!visited.has(k)&&(!checked[k]||now-checked[k]>day)))await run(k)
  if(stop)data.errors.push('Поиск ссылок через «Мир квартир» приостановлен площадкой')
  console.log('Board links',source.length)
  return {source,removed,state:{queue:[...queue].filter(k=>!checked[k]||now-checked[k]>day),checked,parents}}

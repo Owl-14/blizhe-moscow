@@ -1,6 +1,5 @@
 const parse=require('./cards.js')
 const sites={
- avito:'https://www.avito.ru/moskva/kvartiry/prodam/vtorichka-ASgBAgICAkSSA8YQ5geMUg',
  cian:'https://www.cian.ru/kupit-kvartiru-vtorichka/',
  ya:'https://realty.yandex.ru/moskva/kupit/kvartira/vtorichniy-rynok/'
 }

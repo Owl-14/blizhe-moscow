@@ -4,11 +4,13 @@ async function update(full=false){
  full=full||Date.now()-Date.parse(prev.lastFull||prev.time)>6*3600000
 
  const checkLots=full||!prev.auctionTime||Date.now()-Date.parse(prev.auctionTime)>3*3600000
- let [d,auctions,boards,incom]=await Promise.all([
+ let [d,auctions,boards,incom,agencies]=await Promise.all([
  feed(!full),
  checkLots?require('./auctions.cjs').scan(prev.lots):null,
  require('./boards.cjs').scan(prev,extra),
  require('./incom.cjs').scan(prev,extra).catch(()=>{extra.errors.push('ИНКОМ недоступен');return prev.incom}),
+ require('./agencies.cjs').scan(prev,extra),
+ require('./public-sales.cjs').scan(extra),
  require('./resale.cjs')(extra,feed.enrich,prev.rows,full?55:16),
  require('./browser.cjs')(extra).catch(()=>extra.errors.push('browser unavailable')),
  full?require('./extra.cjs')(extra,feed.enrich):null])
@@ -36,6 +38,7 @@ async function update(full=false){
  let next=merge(prev,d)
  next.boardIndex=boards.state
  next.incom=incom
+ next.agencies=agencies
  next.lots=(auctions?.lots||prev.lots||[]).filter(t=>t.ends>Date.now()&&Date.now()-t.checked<86400000)
  require('./auctions.cjs').locate(next.lots,next.rows)
  next.auctionTime=auctions?next.time:prev.auctionTime
