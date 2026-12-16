@@ -1,6 +1,6 @@
 {
  "version": 1,
- "snapshot": "2026-12-16T08:49:00.276Z",
+ "snapshot": "2026-12-16T09:30:41.116Z",
  "coverage": "partial",
  "count": 803,
  "items": [
@@ -39,6 +39,24 @@
    "metro": "Серпуховская",
    "metroMeters": 680,
    "centerKm": 3.68
+  },
+  {
+   "url": "https://www.incom.ru/kupit-kvartiru/4692662/",
+   "source": "ИНКОМ",
+   "priceSource": "ИНКОМ",
+   "mirror": null,
+   "observed": "2026-12-16T04:45:46.042Z",
+   "updated": null,
+   "price": 24500000,
+   "address": "ул. Зорге, 18к1",
+   "area": 58.1,
+   "rooms": 2,
+   "floor": "1/8",
+   "lat": 55.786106,
+   "lon": 37.510376,
+   "metro": "Полежаевская",
+   "metroMeters": 1096,
+   "centerKm": 7.78
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4673623/",
@@ -777,24 +795,6 @@
    "metro": "Дубровка",
    "metroMeters": 984,
    "centerKm": 4.52
-  },
-  {
-   "url": "https://www.incom.ru/kupit-kvartiru/4688499/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-16T08:09:50.076Z",
-   "updated": null,
-   "price": 49900000,
-   "address": "улица Гримау, 11к2",
-   "area": 99.6,
-   "rooms": 4,
-   "floor": "2/18",
-   "lat": 55.687619,
-   "lon": 37.579439,
-   "metro": "Академическая",
-   "metroMeters": 282,
-   "centerKm": 7.82
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4688564/",
@@ -5297,24 +5297,6 @@
    "centerKm": 18.85
   },
   {
-   "url": "https://www.incom.ru/kupit-kvartiru/4692048/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-16T06:50:05.922Z",
-   "updated": null,
-   "price": 42300000,
-   "address": "Новочерёмушкинская улица, 8",
-   "area": 78.7,
-   "rooms": 3,
-   "floor": "14/14",
-   "lat": 55.687898,
-   "lon": 37.584047,
-   "metro": "Академическая",
-   "metroMeters": 566,
-   "centerKm": 7.69
-  },
-  {
    "url": "https://www.incom.ru/kupit-kvartiru/4692057/",
    "source": "ИНКОМ",
    "priceSource": "ИНКОМ",
@@ -7905,24 +7887,6 @@
    "metro": "Автозаводская",
    "metroMeters": 826,
    "centerKm": 5.27
-  },
-  {
-   "url": "https://www.incom.ru/kupit-kvartiru/4692494/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-16T07:30:25.870Z",
-   "updated": null,
-   "price": 72500000,
-   "address": "улица Удальцова, 19к1",
-   "area": 128,
-   "rooms": 5,
-   "floor": "23/25",
-   "lat": 55.673357,
-   "lon": 37.510691,
-   "metro": "Проспект Вернадского",
-   "metroMeters": 522,
-   "centerKm": 11.3
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4692497/",
@@ -11831,6 +11795,24 @@
    "centerKm": 13.49
   },
   {
+   "url": "https://www.incom.ru/kupit-kvartiru/4688499/",
+   "source": "ИНКОМ",
+   "priceSource": "ИНКОМ",
+   "mirror": null,
+   "observed": "2026-12-16T08:09:50.076Z",
+   "updated": null,
+   "price": 49900000,
+   "address": "ул. Гримау, 11к2",
+   "area": 99.6,
+   "rooms": 4,
+   "floor": "2/18",
+   "lat": 55.687647,
+   "lon": 37.579313,
+   "metro": "Академическая",
+   "metroMeters": 274,
+   "centerKm": 7.81
+  },
+  {
    "url": "https://www.incom.ru/kupit-kvartiru/4687291/",
    "source": "ИНКОМ",
    "priceSource": "ИНКОМ",
@@ -11955,6 +11937,24 @@
    "metro": "ВДНХ",
    "metroMeters": 1897,
    "centerKm": 9.06
+  },
+  {
+   "url": "https://www.incom.ru/kupit-kvartiru/4692494/",
+   "source": "ИНКОМ",
+   "priceSource": "ИНКОМ",
+   "mirror": null,
+   "observed": "2026-12-16T07:30:25.870Z",
+   "updated": null,
+   "price": 72500000,
+   "address": "ул. Удальцова, 19к1",
+   "area": 128,
+   "rooms": 5,
+   "floor": "23/25",
+   "lat": 55.673418,
+   "lon": 37.510765,
+   "metro": "Проспект Вернадского",
+   "metroMeters": 521,
+   "centerKm": 11.3
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4689090/",
@@ -13181,6 +13181,24 @@
    "centerKm": 14.69
   },
   {
+   "url": "https://www.incom.ru/kupit-kvartiru/4692048/",
+   "source": "ИНКОМ",
+   "priceSource": "ИНКОМ",
+   "mirror": null,
+   "observed": "2026-12-16T06:50:05.922Z",
+   "updated": null,
+   "price": 42300000,
+   "address": "Новочеремушкинская ул., 8",
+   "area": 78.7,
+   "rooms": 3,
+   "floor": "14/14",
+   "lat": 55.6878,
+   "lon": 37.584419,
+   "metro": "Академическая",
+   "metroMeters": 590,
+   "centerKm": 7.7
+  },
+  {
    "url": "https://www.incom.ru/kupit-kvartiru/4692111/",
    "source": "ИНКОМ",
    "priceSource": "ИНКОМ",
@@ -13737,24 +13755,6 @@
    "metro": "Говорово",
    "metroMeters": 867,
    "centerKm": 17.42
-  },
-  {
-   "url": "https://www.incom.ru/kupit-kvartiru/4692662/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-16T04:45:46.042Z",
-   "updated": null,
-   "price": 24500000,
-   "address": "ул. Зорге, 18к1",
-   "area": 58.1,
-   "rooms": 2,
-   "floor": "1/8",
-   "lat": 55.786098,
-   "lon": 37.510362,
-   "metro": "Полежаевская",
-   "metroMeters": 1096,
-   "centerKm": 7.78
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4692667/",
