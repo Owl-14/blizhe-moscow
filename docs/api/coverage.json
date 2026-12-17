@@ -1,70 +1,70 @@
 {
-  "snapshot": "2026-12-17T01:07:05.345Z",
+  "snapshot": "2026-12-17T07:29:02.583Z",
   "coverage": "partial",
-  "resale": 12124,
-  "domclickHomes": 7307,
+  "resale": 13821,
+  "domclickHomes": 9150,
   "quality": {
-    "observations": 15614,
-    "grouped": 3490,
-    "expired": 109,
+    "observations": 17510,
+    "grouped": 3689,
+    "expired": 3,
     "withdrawn": 1
   },
   "directPoll": {
     "avito": {
       "status": "403",
-      "failures": 1,
+      "failures": 2,
       "count": 0,
-      "checkedAt": 1797390069259,
-      "nextAt": 1797476469259
+      "checkedAt": 1797491447023,
+      "nextAt": 1797577847023
     },
     "cian": {
-      "status": "verification",
-      "failures": 1,
+      "status": "network",
+      "failures": 2,
       "count": 0,
-      "checkedAt": 1797390069338,
-      "nextAt": 1797476469338
+      "checkedAt": 1797491467816,
+      "nextAt": 1797505867816
     }
   },
-  "queue": 391,
+  "queue": 606,
   "sources": [
     {
       "source": "Мир квартир",
-      "homes": 7509,
-      "located": 7509,
-      "links": 7591,
+      "homes": 9364,
+      "located": 9364,
+      "links": 9480,
       "mirrored": 0,
-      "observed24h": 7506,
-      "lastSeen": "2026-12-17T01:07:05.345Z",
-      "direct": 7591
+      "observed24h": 9410,
+      "lastSeen": "2026-12-17T07:29:02.583Z",
+      "direct": 9480
     },
     {
       "source": "Авито",
-      "homes": 1739,
-      "located": 1695,
-      "links": 1931,
-      "mirrored": 1841,
-      "observed24h": 1649,
-      "lastSeen": "2026-12-17T01:07:05.345Z",
+      "homes": 1735,
+      "located": 1692,
+      "links": 1932,
+      "mirrored": 1842,
+      "observed24h": 1127,
+      "lastSeen": "2026-12-17T07:29:02.583Z",
       "direct": 90
     },
     {
       "source": "Владис",
-      "homes": 1297,
-      "located": 1297,
-      "links": 1297,
+      "homes": 1300,
+      "located": 1300,
+      "links": 1300,
       "mirrored": 0,
-      "observed24h": 1297,
-      "lastSeen": "2026-12-17T01:07:05.345Z",
-      "direct": 1297
+      "observed24h": 1268,
+      "lastSeen": "2026-12-17T07:29:02.583Z",
+      "direct": 1300
     },
     {
       "source": "Циан",
-      "homes": 1293,
-      "located": 1293,
-      "links": 1589,
-      "mirrored": 1589,
-      "observed24h": 1357,
-      "lastSeen": "2026-12-17T01:07:05.345Z",
+      "homes": 1288,
+      "located": 1288,
+      "links": 1592,
+      "mirrored": 1592,
+      "observed24h": 959,
+      "lastSeen": "2026-12-17T07:29:02.583Z",
       "direct": 0
     },
     {
@@ -73,19 +73,19 @@
       "located": 781,
       "links": 992,
       "mirrored": 0,
-      "observed24h": 992,
-      "lastSeen": "2026-12-17T01:07:05.345Z",
+      "observed24h": 973,
+      "lastSeen": "2026-12-17T07:29:02.583Z",
       "direct": 992
     },
     {
       "source": "ИНКОМ",
-      "homes": 811,
-      "located": 811,
-      "links": 811,
+      "homes": 814,
+      "located": 814,
+      "links": 814,
       "mirrored": 0,
-      "observed24h": 811,
-      "lastSeen": "2026-12-17T01:07:05.345Z",
-      "direct": 811
+      "observed24h": 801,
+      "lastSeen": "2026-12-17T07:29:02.583Z",
+      "direct": 814
     },
     {
       "source": "Самолёт Плюс",
@@ -93,14 +93,14 @@
       "located": 805,
       "links": 828,
       "mirrored": 0,
-      "observed24h": 828,
-      "lastSeen": "2026-12-17T01:07:05.345Z",
+      "observed24h": 801,
+      "lastSeen": "2026-12-17T07:29:02.583Z",
       "direct": 828
     },
     {
       "source": "Яндекс Недвижимость",
       "homes": 268,
-      "located": 102,
+      "located": 106,
       "links": 269,
       "mirrored": 0,
       "observed24h": 0,
@@ -109,13 +109,13 @@
     },
     {
       "source": "Move.ru",
-      "homes": 154,
-      "located": 154,
-      "links": 154,
+      "homes": 151,
+      "located": 151,
+      "links": 151,
       "mirrored": 0,
-      "observed24h": 77,
-      "lastSeen": "2026-12-17T01:07:05.345Z",
-      "direct": 154
+      "observed24h": 47,
+      "lastSeen": "2026-12-16T18:58:06.786Z",
+      "direct": 151
     },
     {
       "source": "Restate",
