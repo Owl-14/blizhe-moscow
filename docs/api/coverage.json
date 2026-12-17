@@ -1,13 +1,13 @@
 {
-  "snapshot": "2026-12-16T18:58:06.786Z",
+  "snapshot": "2026-12-17T01:07:05.345Z",
   "coverage": "partial",
-  "resale": 12004,
-  "domclickHomes": 7162,
+  "resale": 12124,
+  "domclickHomes": 7307,
   "quality": {
-    "observations": 15476,
-    "grouped": 3472,
-    "expired": 3,
-    "withdrawn": 0
+    "observations": 15614,
+    "grouped": 3490,
+    "expired": 109,
+    "withdrawn": 1
   },
   "directPoll": {
     "avito": {
@@ -25,77 +25,77 @@
       "nextAt": 1797476469338
     }
   },
-  "queue": 28,
+  "queue": 391,
   "sources": [
     {
       "source": "Мир квартир",
-      "homes": 7367,
-      "located": 7367,
-      "links": 7437,
+      "homes": 7509,
+      "located": 7509,
+      "links": 7591,
       "mirrored": 0,
-      "observed24h": 7384,
-      "lastSeen": "2026-12-16T17:55:25.659Z",
-      "direct": 7437
+      "observed24h": 7506,
+      "lastSeen": "2026-12-17T01:07:05.345Z",
+      "direct": 7591
     },
     {
       "source": "Авито",
-      "homes": 1737,
-      "located": 1693,
-      "links": 1926,
-      "mirrored": 1836,
-      "observed24h": 1895,
-      "lastSeen": "2026-12-16T17:55:25.659Z",
+      "homes": 1739,
+      "located": 1695,
+      "links": 1931,
+      "mirrored": 1841,
+      "observed24h": 1649,
+      "lastSeen": "2026-12-17T01:07:05.345Z",
       "direct": 90
     },
     {
+      "source": "Владис",
+      "homes": 1297,
+      "located": 1297,
+      "links": 1297,
+      "mirrored": 0,
+      "observed24h": 1297,
+      "lastSeen": "2026-12-17T01:07:05.345Z",
+      "direct": 1297
+    },
+    {
       "source": "Циан",
-      "homes": 1317,
-      "located": 1317,
-      "links": 1612,
-      "mirrored": 1612,
-      "observed24h": 1612,
-      "lastSeen": "2026-12-16T17:55:25.659Z",
+      "homes": 1293,
+      "located": 1293,
+      "links": 1589,
+      "mirrored": 1589,
+      "observed24h": 1357,
+      "lastSeen": "2026-12-17T01:07:05.345Z",
       "direct": 0
     },
     {
-      "source": "Владис",
-      "homes": 1295,
-      "located": 1295,
-      "links": 1295,
-      "mirrored": 0,
-      "observed24h": 1295,
-      "lastSeen": "2026-12-16T18:58:06.786Z",
-      "direct": 1295
-    },
-    {
       "source": "CENTURY 21",
-      "homes": 964,
-      "located": 780,
-      "links": 990,
+      "homes": 966,
+      "located": 781,
+      "links": 992,
       "mirrored": 0,
-      "observed24h": 990,
-      "lastSeen": "2026-12-16T18:58:06.786Z",
-      "direct": 990
+      "observed24h": 992,
+      "lastSeen": "2026-12-17T01:07:05.345Z",
+      "direct": 992
     },
     {
       "source": "ИНКОМ",
-      "homes": 808,
-      "located": 808,
-      "links": 808,
+      "homes": 811,
+      "located": 811,
+      "links": 811,
       "mirrored": 0,
-      "observed24h": 808,
-      "lastSeen": "2026-12-16T18:58:06.786Z",
-      "direct": 808
+      "observed24h": 811,
+      "lastSeen": "2026-12-17T01:07:05.345Z",
+      "direct": 811
     },
     {
       "source": "Самолёт Плюс",
-      "homes": 805,
-      "located": 804,
-      "links": 827,
+      "homes": 806,
+      "located": 805,
+      "links": 828,
       "mirrored": 0,
-      "observed24h": 827,
-      "lastSeen": "2026-12-16T18:58:06.786Z",
-      "direct": 827
+      "observed24h": 828,
+      "lastSeen": "2026-12-17T01:07:05.345Z",
+      "direct": 828
     },
     {
       "source": "Яндекс Недвижимость",
@@ -103,19 +103,19 @@
       "located": 102,
       "links": 269,
       "mirrored": 0,
-      "observed24h": 268,
+      "observed24h": 0,
       "lastSeen": "2026-12-15T23:41:22.970Z",
       "direct": 269
     },
     {
       "source": "Move.ru",
-      "homes": 160,
-      "located": 160,
-      "links": 160,
+      "homes": 154,
+      "located": 154,
+      "links": 154,
       "mirrored": 0,
-      "observed24h": 117,
-      "lastSeen": "2026-12-16T18:58:06.786Z",
-      "direct": 160
+      "observed24h": 77,
+      "lastSeen": "2026-12-17T01:07:05.345Z",
+      "direct": 154
     },
     {
       "source": "Restate",
@@ -134,7 +134,7 @@
       "links": 26,
       "mirrored": 0,
       "observed24h": 26,
-      "lastSeen": "2026-12-16T18:58:06.786Z",
+      "lastSeen": "2026-12-17T01:07:05.345Z",
       "direct": 26
     }
   ]
