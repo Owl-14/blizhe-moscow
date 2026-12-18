@@ -1,12 +1,12 @@
 {
-  "snapshot": "2026-12-18T19:55:12.712Z",
+  "snapshot": "2026-12-18T23:50:57.034Z",
   "coverage": "partial",
-  "resale": 14924,
-  "domclickHomes": 10677,
+  "resale": 14848,
+  "domclickHomes": 10759,
   "quality": {
-    "observations": 17156,
-    "grouped": 2232,
-    "expired": 583,
+    "observations": 17101,
+    "grouped": 2253,
+    "expired": 298,
     "withdrawn": 0
   },
   "directPoll": {
@@ -25,17 +25,17 @@
       "nextAt": 1797709354023
     }
   },
-  "queue": 1228,
+  "queue": 1266,
   "sources": [
     {
       "source": "Мир квартир",
-      "homes": 10892,
-      "located": 10892,
-      "links": 11079,
+      "homes": 10977,
+      "located": 10977,
+      "links": 11172,
       "mirrored": 0,
-      "observed24h": 9569,
-      "lastSeen": "2026-12-18T19:55:12.712Z",
-      "direct": 11079
+      "observed24h": 7557,
+      "lastSeen": "2026-12-18T23:50:57.034Z",
+      "direct": 11172
     },
     {
       "source": "Владис",
@@ -43,79 +43,79 @@
       "located": 1353,
       "links": 1356,
       "mirrored": 0,
-      "observed24h": 612,
-      "lastSeen": "2026-12-18T19:55:12.712Z",
+      "observed24h": 729,
+      "lastSeen": "2026-12-18T23:50:57.034Z",
       "direct": 1356
     },
     {
       "source": "CENTURY 21",
-      "homes": 983,
-      "located": 797,
-      "links": 1008,
+      "homes": 984,
+      "located": 799,
+      "links": 1009,
       "mirrored": 0,
-      "observed24h": 270,
-      "lastSeen": "2026-12-18T19:55:12.712Z",
-      "direct": 1008
+      "observed24h": 258,
+      "lastSeen": "2026-12-18T23:50:57.034Z",
+      "direct": 1009
     },
     {
       "source": "Самолёт Плюс",
-      "homes": 863,
-      "located": 862,
-      "links": 890,
+      "homes": 866,
+      "located": 865,
+      "links": 893,
       "mirrored": 0,
-      "observed24h": 241,
-      "lastSeen": "2026-12-18T19:55:12.712Z",
-      "direct": 890
+      "observed24h": 245,
+      "lastSeen": "2026-12-18T23:50:57.034Z",
+      "direct": 893
     },
     {
       "source": "ИНКОМ",
-      "homes": 822,
-      "located": 822,
-      "links": 823,
+      "homes": 823,
+      "located": 823,
+      "links": 824,
       "mirrored": 0,
-      "observed24h": 377,
-      "lastSeen": "2026-12-18T19:55:12.712Z",
-      "direct": 823
+      "observed24h": 374,
+      "lastSeen": "2026-12-18T23:50:57.034Z",
+      "direct": 824
     },
     {
       "source": "Авито",
-      "homes": 774,
-      "located": 758,
-      "links": 848,
-      "mirrored": 789,
-      "observed24h": 532,
-      "lastSeen": "2026-12-18T19:55:12.712Z",
-      "direct": 59
+      "homes": 783,
+      "located": 783,
+      "links": 864,
+      "mirrored": 829,
+      "observed24h": 557,
+      "lastSeen": "2026-12-18T23:50:57.034Z",
+      "direct": 35
     },
     {
       "source": "Циан",
-      "homes": 519,
-      "located": 519,
-      "links": 624,
-      "mirrored": 624,
-      "observed24h": 384,
-      "lastSeen": "2026-12-18T19:55:12.712Z",
+      "homes": 549,
+      "located": 549,
+      "links": 670,
+      "mirrored": 670,
+      "observed24h": 392,
+      "lastSeen": "2026-12-18T23:50:57.034Z",
       "direct": 0
     },
     {
+      "source": "Move.ru",
+      "homes": 169,
+      "located": 169,
+      "links": 171,
+      "mirrored": 0,
+      "observed24h": 101,
+      "lastSeen": "2026-12-18T23:50:57.034Z",
+      "direct": 171
+    },
+    {
       "source": "Яндекс Недвижимость",
-      "homes": 337,
-      "located": 143,
-      "links": 338,
+      "homes": 114,
+      "located": 52,
+      "links": 114,
       "mirrored": 0,
       "observed24h": 114,
       "lastSeen": "2026-12-18T15:10:00.705Z",
-      "direct": 338
-    },
-    {
-      "source": "Move.ru",
-      "homes": 160,
-      "located": 160,
-      "links": 162,
-      "mirrored": 0,
-      "observed24h": 71,
-      "lastSeen": "2026-12-18T19:55:12.712Z",
-      "direct": 162
+      "direct": 114
     },
     {
       "source": "НДВ",
@@ -124,7 +124,7 @@
       "links": 28,
       "mirrored": 0,
       "observed24h": 24,
-      "lastSeen": "2026-12-18T19:55:12.712Z",
+      "lastSeen": "2026-12-18T23:50:57.034Z",
       "direct": 28
     }
   ]
