@@ -1,8 +1,8 @@
 {
  "version": 1,
- "snapshot": "2026-12-19T18:50:57.981Z",
+ "snapshot": "2026-12-19T22:15:11.666Z",
  "coverage": "partial",
- "count": 798,
+ "count": 795,
  "items": [
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4692624/",
@@ -77,6 +77,24 @@
    "centerKm": 13.37
   },
   {
+   "url": "https://www.incom.ru/kupit-kvartiru/4691986/",
+   "source": "ИНКОМ",
+   "priceSource": "ИНКОМ",
+   "mirror": null,
+   "observed": "2026-12-17T19:29:30.215Z",
+   "updated": null,
+   "price": 19800000,
+   "address": "Братиславская ул., 12",
+   "area": 58.6,
+   "rooms": 2,
+   "floor": "10/17",
+   "lat": 55.65981,
+   "lon": 37.753029,
+   "metro": "Братиславская",
+   "metroMeters": 309,
+   "centerKm": 13.34
+  },
+  {
    "url": "https://www.incom.ru/kupit-kvartiru/4692405/",
    "source": "ИНКОМ",
    "priceSource": "ИНКОМ",
@@ -129,24 +147,6 @@
    "metro": "Чертановская",
    "metroMeters": 441,
    "centerKm": 13.08
-  },
-  {
-   "url": "https://www.incom.ru/kupit-kvartiru/4693027/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-17T23:15:50.144Z",
-   "updated": null,
-   "price": 21500000,
-   "address": "ул. Черняховского, 9к2",
-   "area": 37.5,
-   "rooms": 2,
-   "floor": "1/14",
-   "lat": 55.805169,
-   "lon": 37.534325,
-   "metro": "Аэропорт",
-   "metroMeters": 578,
-   "centerKm": 7.86
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4673623/",
@@ -1101,24 +1101,6 @@
    "metro": "Кунцевская",
    "metroMeters": 1020,
    "centerKm": 10.73
-  },
-  {
-   "url": "https://www.incom.ru/kupit-kvartiru/4689598/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-16T18:58:06.786Z",
-   "updated": null,
-   "price": 8500000,
-   "address": "Троицкий административный округ, район Бекасово, Десятинная улица, 5",
-   "area": 51.2,
-   "rooms": 2,
-   "floor": "3/3",
-   "lat": 55.495455,
-   "lon": 36.917497,
-   "metro": "Аэропорт Внуково",
-   "metroMeters": 26303,
-   "centerKm": 52.58
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4689629/",
@@ -3405,24 +3387,6 @@
    "metro": "Митино",
    "metroMeters": 1061,
    "centerKm": 19.01
-  },
-  {
-   "url": "https://www.incom.ru/kupit-kvartiru/4691700/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-16T18:58:06.786Z",
-   "updated": null,
-   "price": 7300000,
-   "address": "Троицкий административный округ, Краснопахорский район, посёлок Спортбазы, 10",
-   "area": 45,
-   "rooms": 2,
-   "floor": "5/5",
-   "lat": 55.360085,
-   "lon": 37.404663,
-   "metro": "Бунинская аллея",
-   "metroMeters": 20971,
-   "centerKm": 45.84
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4691702/",
@@ -7455,24 +7419,6 @@
    "metro": "Багратионовская",
    "metroMeters": 417,
    "centerKm": 8.16
-  },
-  {
-   "url": "https://www.incom.ru/kupit-kvartiru/4692617/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-16T18:58:06.786Z",
-   "updated": null,
-   "price": 9470000,
-   "address": "Троицк, Центральная улица, 14",
-   "area": 33.3,
-   "rooms": 1,
-   "floor": "9/9",
-   "lat": 55.471439,
-   "lon": 37.301635,
-   "metro": "Новомосковская (Коммунарка)",
-   "metroMeters": 14348,
-   "centerKm": 37.23
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4692623/",
@@ -12047,24 +11993,6 @@
    "centerKm": 25.54
   },
   {
-   "url": "https://www.incom.ru/kupit-kvartiru/4691986/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-17T19:29:30.215Z",
-   "updated": null,
-   "price": 19800000,
-   "address": "Братиславская ул., 12",
-   "area": 58.6,
-   "rooms": 2,
-   "floor": "10/17",
-   "lat": 55.659594,
-   "lon": 37.752551,
-   "metro": "Братиславская",
-   "metroMeters": 273,
-   "centerKm": 13.34
-  },
-  {
    "url": "https://www.incom.ru/kupit-kvartiru/4691989/",
    "source": "ИНКОМ",
    "priceSource": "ИНКОМ",
@@ -12531,6 +12459,24 @@
    "metro": "Славянский бульвар",
    "metroMeters": 197,
    "centerKm": 9.67
+  },
+  {
+   "url": "https://www.incom.ru/kupit-kvartiru/4692290/",
+   "source": "ИНКОМ",
+   "priceSource": "ИНКОМ",
+   "mirror": null,
+   "observed": "2026-12-17T07:29:02.583Z",
+   "updated": null,
+   "price": 15000000,
+   "address": "Старобитцевская ул., 15к3",
+   "area": 38.7,
+   "rooms": 1,
+   "floor": "2/14",
+   "lat": 55.575304,
+   "lon": 37.583232,
+   "metro": "Лесопарковая",
+   "metroMeters": 783,
+   "centerKm": 20
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4692130/",
@@ -13343,24 +13289,6 @@
    "centerKm": 20.79
   },
   {
-   "url": "https://www.incom.ru/kupit-kvartiru/4692290/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-17T07:29:02.583Z",
-   "updated": null,
-   "price": 15000000,
-   "address": "Старобитцевская ул., 15к3",
-   "area": 38.7,
-   "rooms": 1,
-   "floor": "2/14",
-   "lat": 55.575304,
-   "lon": 37.583232,
-   "metro": "Лесопарковая",
-   "metroMeters": 783,
-   "centerKm": 20
-  },
-  {
    "url": "https://www.incom.ru/kupit-kvartiru/4692317/",
    "source": "ИНКОМ",
    "priceSource": "ИНКОМ",
@@ -13935,6 +13863,24 @@
    "metro": "Планерная",
    "metroMeters": 910,
    "centerKm": 16.95
+  },
+  {
+   "url": "https://www.incom.ru/kupit-kvartiru/4693027/",
+   "source": "ИНКОМ",
+   "priceSource": "ИНКОМ",
+   "mirror": null,
+   "observed": "2026-12-17T23:15:50.144Z",
+   "updated": null,
+   "price": 21500000,
+   "address": "ул. Черняховского, 9к2",
+   "area": 37.5,
+   "rooms": 2,
+   "floor": "1/14",
+   "lat": 55.805216,
+   "lon": 37.534361,
+   "metro": "Аэропорт",
+   "metroMeters": 584,
+   "centerKm": 7.86
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4693026/",
