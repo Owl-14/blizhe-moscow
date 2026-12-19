@@ -1,12 +1,12 @@
 {
-  "snapshot": "2026-12-19T08:50:13.835Z",
+  "snapshot": "2026-12-19T14:49:06.057Z",
   "coverage": "partial",
-  "resale": 15638,
-  "domclickHomes": 11788,
+  "resale": 15041,
+  "domclickHomes": 11269,
   "quality": {
-    "observations": 18075,
-    "grouped": 2437,
-    "expired": 206,
+    "observations": 17361,
+    "grouped": 2320,
+    "expired": 822,
     "withdrawn": 0
   },
   "directPoll": {
@@ -25,87 +25,87 @@
       "nextAt": 1797709354023
     }
   },
-  "queue": 1380,
+  "queue": 1316,
   "sources": [
     {
       "source": "Мир квартир",
-      "homes": 12000,
-      "located": 12000,
-      "links": 12253,
+      "homes": 11461,
+      "located": 11461,
+      "links": 11677,
       "mirrored": 0,
-      "observed24h": 9525,
-      "lastSeen": "2026-12-19T08:50:13.835Z",
-      "direct": 12253
+      "observed24h": 9534,
+      "lastSeen": "2026-12-19T14:49:06.057Z",
+      "direct": 11677
     },
     {
       "source": "Владис",
-      "homes": 1339,
-      "located": 1339,
-      "links": 1342,
+      "homes": 1308,
+      "located": 1308,
+      "links": 1312,
       "mirrored": 0,
-      "observed24h": 837,
-      "lastSeen": "2026-12-19T08:50:13.835Z",
-      "direct": 1342
-    },
-    {
-      "source": "CENTURY 21",
-      "homes": 863,
-      "located": 702,
-      "links": 888,
-      "mirrored": 0,
-      "observed24h": 257,
-      "lastSeen": "2026-12-19T08:50:13.835Z",
-      "direct": 888
-    },
-    {
-      "source": "Самолёт Плюс",
-      "homes": 834,
-      "located": 833,
-      "links": 859,
-      "mirrored": 0,
-      "observed24h": 258,
-      "lastSeen": "2026-12-19T08:50:13.835Z",
-      "direct": 859
+      "observed24h": 879,
+      "lastSeen": "2026-12-19T14:49:06.057Z",
+      "direct": 1312
     },
     {
       "source": "Авито",
-      "homes": 825,
-      "located": 825,
-      "links": 909,
-      "mirrored": 869,
-      "observed24h": 592,
-      "lastSeen": "2026-12-19T08:50:13.835Z",
+      "homes": 832,
+      "located": 832,
+      "links": 922,
+      "mirrored": 882,
+      "observed24h": 650,
+      "lastSeen": "2026-12-19T14:49:06.057Z",
       "direct": 40
     },
     {
+      "source": "CENTURY 21",
+      "homes": 808,
+      "located": 656,
+      "links": 832,
+      "mirrored": 0,
+      "observed24h": 312,
+      "lastSeen": "2026-12-19T14:49:06.057Z",
+      "direct": 832
+    },
+    {
       "source": "ИНКОМ",
-      "homes": 818,
-      "located": 818,
-      "links": 818,
+      "homes": 803,
+      "located": 803,
+      "links": 803,
       "mirrored": 0,
       "observed24h": 280,
       "lastSeen": "2026-12-19T02:50:41.710Z",
-      "direct": 818
+      "direct": 803
+    },
+    {
+      "source": "Самолёт Плюс",
+      "homes": 787,
+      "located": 786,
+      "links": 811,
+      "mirrored": 0,
+      "observed24h": 310,
+      "lastSeen": "2026-12-19T14:49:06.057Z",
+      "direct": 811
     },
     {
       "source": "Циан",
-      "homes": 561,
-      "located": 561,
-      "links": 692,
-      "mirrored": 692,
-      "observed24h": 387,
-      "lastSeen": "2026-12-19T08:50:13.835Z",
+      "homes": 570,
+      "located": 570,
+      "links": 704,
+      "mirrored": 704,
+      "observed24h": 464,
+      "lastSeen": "2026-12-19T14:49:06.057Z",
       "direct": 0
     },
     {
       "source": "Move.ru",
-      "homes": 171,
-      "located": 171,
-      "links": 173,
+      "homes": 158,
+      "located": 158,
+      "links": 160,
       "mirrored": 0,
-      "observed24h": 109,
-      "lastSeen": "2026-12-19T08:50:13.835Z",
-      "direct": 173
+      "observed24h": 98,
+      "lastSeen": "2026-12-19T14:49:06.057Z",
+      "direct": 160
     },
     {
       "source": "Яндекс Недвижимость",
@@ -119,13 +119,13 @@
     },
     {
       "source": "НДВ",
-      "homes": 27,
-      "located": 27,
-      "links": 27,
+      "homes": 26,
+      "located": 26,
+      "links": 26,
       "mirrored": 0,
       "observed24h": 24,
-      "lastSeen": "2026-12-19T02:50:41.710Z",
-      "direct": 27
+      "lastSeen": "2026-12-19T14:49:06.057Z",
+      "direct": 26
     }
   ]
 }
