@@ -1,8 +1,8 @@
 {
  "version": 1,
- "snapshot": "2026-12-19T14:49:06.057Z",
+ "snapshot": "2026-12-19T18:50:57.981Z",
  "coverage": "partial",
- "count": 803,
+ "count": 798,
  "items": [
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4692624/",
@@ -21,6 +21,24 @@
    "metro": "Севастопольская",
    "metroMeters": 486,
    "centerKm": 11.75
+  },
+  {
+   "url": "https://www.incom.ru/kupit-kvartiru/4687291/",
+   "source": "ИНКОМ",
+   "priceSource": "ИНКОМ",
+   "mirror": null,
+   "observed": "2026-12-18T15:10:00.705Z",
+   "updated": null,
+   "price": 29350000,
+   "address": "Алтуфьевское шоссе, 96",
+   "area": 97.4,
+   "rooms": 4,
+   "floor": "4/22",
+   "lat": 55.902727,
+   "lon": 37.589123,
+   "metro": "Алтуфьево",
+   "metroMeters": 443,
+   "centerKm": 16.66
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4690682/",
@@ -1373,24 +1391,6 @@
    "centerKm": 22.1
   },
   {
-   "url": "https://www.incom.ru/kupit-kvartiru/4690616/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-16T16:00:25.139Z",
-   "updated": null,
-   "price": 32000000,
-   "address": "улица Генерала Белова, 28к2",
-   "area": 73.2,
-   "rooms": 3,
-   "floor": "5/25",
-   "lat": 55.604046,
-   "lon": 37.724131,
-   "metro": "Домодедовская",
-   "metroMeters": 807,
-   "centerKm": 17.88
-  },
-  {
    "url": "https://www.incom.ru/kupit-kvartiru/4690619/",
    "source": "ИНКОМ",
    "priceSource": "ИНКОМ",
@@ -1785,24 +1785,6 @@
    "metro": "Потапово",
    "metroMeters": 1169,
    "centerKm": 23.65
-  },
-  {
-   "url": "https://www.incom.ru/kupit-kvartiru/4690830/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-16T16:00:25.139Z",
-   "updated": null,
-   "price": 34900000,
-   "address": "Литовский бульвар, 13/12",
-   "area": 92.9,
-   "rooms": 3,
-   "floor": "2/22",
-   "lat": 55.610906,
-   "lon": 37.545105,
-   "metro": "Ясенево",
-   "metroMeters": 902,
-   "centerKm": 16.6
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4690856/",
@@ -5493,24 +5475,6 @@
    "metro": "Окская",
    "metroMeters": 601,
    "centerKm": 10.15
-  },
-  {
-   "url": "https://www.incom.ru/kupit-kvartiru/4692198/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-16T17:03:45.459Z",
-   "updated": null,
-   "price": 115000000,
-   "address": "набережная Марка Шагала, 1к2",
-   "area": 132.4,
-   "rooms": 3,
-   "floor": "9/14",
-   "lat": 55.699558,
-   "lon": 37.63111,
-   "metro": "ЗИЛ",
-   "metroMeters": 1046,
-   "centerKm": 6.08
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4692199/",
@@ -10499,24 +10463,6 @@
    "centerKm": 20.64
   },
   {
-   "url": "https://www.incom.ru/kupit-kvartiru/4687291/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-18T15:10:00.705Z",
-   "updated": null,
-   "price": 29350000,
-   "address": "Алтуфьевское ш., 96",
-   "area": 97.4,
-   "rooms": 4,
-   "floor": "4/22",
-   "lat": 55.902147,
-   "lon": 37.589643,
-   "metro": "Алтуфьево",
-   "metroMeters": 399,
-   "centerKm": 16.6
-  },
-  {
    "url": "https://www.incom.ru/kupit-kvartiru/4691202/",
    "source": "ИНКОМ",
    "priceSource": "ИНКОМ",
@@ -10695,24 +10641,6 @@
    "metro": "Проспект Вернадского",
    "metroMeters": 521,
    "centerKm": 11.3
-  },
-  {
-   "url": "https://www.incom.ru/kupit-kvartiru/4688683/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-16T17:03:45.459Z",
-   "updated": null,
-   "price": 70000000,
-   "address": "Большая Академическая ул., 63",
-   "area": 140,
-   "rooms": 4,
-   "floor": "2/18",
-   "lat": 55.839932,
-   "lon": 37.54632,
-   "metro": "Окружная",
-   "metroMeters": 1844,
-   "centerKm": 10.64
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4691923/",
@@ -12711,24 +12639,6 @@
    "metro": "Преображенская площадь",
    "metroMeters": 635,
    "centerKm": 8.1
-  },
-  {
-   "url": "https://www.incom.ru/kupit-kvartiru/4692328/",
-   "source": "ИНКОМ",
-   "priceSource": "ИНКОМ",
-   "mirror": null,
-   "observed": "2026-12-16T17:03:45.459Z",
-   "updated": null,
-   "price": 98000000,
-   "address": "Винницкая ул., 8к3",
-   "area": 86.3,
-   "rooms": 2,
-   "floor": "9/11",
-   "lat": 55.701485,
-   "lon": 37.49308,
-   "metro": "Раменки",
-   "metroMeters": 957,
-   "centerKm": 9.9
   },
   {
    "url": "https://www.incom.ru/kupit-kvartiru/4692316/",
