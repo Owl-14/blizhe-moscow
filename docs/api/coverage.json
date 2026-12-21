@@ -1,21 +1,21 @@
 {
-  "snapshot": "2026-12-21T00:35:03.535Z",
+  "snapshot": "2026-12-21T06:28:13.139Z",
   "coverage": "partial",
-  "resale": 14079,
-  "domclickHomes": 10550,
+  "resale": 14042,
+  "domclickHomes": 10529,
   "quality": {
-    "observations": 16083,
-    "grouped": 2004,
-    "expired": 1513,
-    "withdrawn": 2
+    "observations": 16012,
+    "grouped": 1970,
+    "expired": 288,
+    "withdrawn": 1
   },
   "directPoll": {
     "avito": {
       "status": "429",
-      "failures": 5,
+      "failures": 6,
       "count": 0,
-      "checkedAt": 1797727877575,
-      "nextAt": 1797814277575
+      "checkedAt": 1797833678545,
+      "nextAt": 1797920078545
     },
     "cian": {
       "status": "empty",
@@ -25,87 +25,87 @@
       "nextAt": 1797898936633
     }
   },
-  "queue": 1747,
+  "queue": 1841,
   "sources": [
     {
       "source": "Мир квартир",
-      "homes": 10745,
-      "located": 10745,
-      "links": 10936,
+      "homes": 10725,
+      "located": 10725,
+      "links": 10913,
       "mirrored": 0,
-      "observed24h": 9353,
-      "lastSeen": "2026-12-21T00:35:03.535Z",
-      "direct": 10936
+      "observed24h": 7192,
+      "lastSeen": "2026-12-21T06:28:13.139Z",
+      "direct": 10913
     },
     {
       "source": "Владис",
-      "homes": 1239,
-      "located": 1239,
-      "links": 1240,
+      "homes": 1248,
+      "located": 1248,
+      "links": 1249,
       "mirrored": 0,
-      "observed24h": 900,
-      "lastSeen": "2026-12-21T00:35:03.535Z",
-      "direct": 1240
+      "observed24h": 837,
+      "lastSeen": "2026-12-21T06:28:13.139Z",
+      "direct": 1249
     },
     {
       "source": "Авито",
-      "homes": 825,
-      "located": 825,
-      "links": 915,
-      "mirrored": 875,
-      "observed24h": 563,
-      "lastSeen": "2026-12-21T00:35:03.535Z",
+      "homes": 827,
+      "located": 827,
+      "links": 923,
+      "mirrored": 883,
+      "observed24h": 473,
+      "lastSeen": "2026-12-21T06:28:13.139Z",
       "direct": 40
     },
     {
       "source": "Самолёт Плюс",
-      "homes": 755,
-      "located": 755,
-      "links": 776,
+      "homes": 749,
+      "located": 749,
+      "links": 772,
       "mirrored": 0,
-      "observed24h": 308,
-      "lastSeen": "2026-12-21T00:35:03.535Z",
-      "direct": 776
+      "observed24h": 264,
+      "lastSeen": "2026-12-21T06:28:13.139Z",
+      "direct": 772
     },
     {
       "source": "CENTURY 21",
-      "homes": 695,
-      "located": 549,
-      "links": 711,
+      "homes": 694,
+      "located": 542,
+      "links": 709,
       "mirrored": 0,
       "observed24h": 206,
-      "lastSeen": "2026-12-20T20:56:21.881Z",
-      "direct": 711
+      "lastSeen": "2026-12-21T06:28:13.139Z",
+      "direct": 709
     },
     {
       "source": "Циан",
-      "homes": 561,
-      "located": 561,
-      "links": 732,
-      "mirrored": 732,
-      "observed24h": 429,
-      "lastSeen": "2026-12-21T00:35:03.535Z",
+      "homes": 557,
+      "located": 557,
+      "links": 724,
+      "mirrored": 724,
+      "observed24h": 316,
+      "lastSeen": "2026-12-21T06:28:13.139Z",
       "direct": 0
     },
     {
       "source": "ИНКОМ",
-      "homes": 426,
-      "located": 426,
-      "links": 426,
+      "homes": 349,
+      "located": 349,
+      "links": 349,
       "mirrored": 0,
       "observed24h": 0,
       "lastSeen": "2026-12-19T02:50:41.710Z",
-      "direct": 426
+      "direct": 349
     },
     {
       "source": "Move.ru",
-      "homes": 205,
-      "located": 205,
-      "links": 208,
+      "homes": 231,
+      "located": 231,
+      "links": 234,
       "mirrored": 0,
       "observed24h": 87,
-      "lastSeen": "2026-12-21T00:35:03.535Z",
-      "direct": 208
+      "lastSeen": "2026-12-21T06:28:13.139Z",
+      "direct": 234
     },
     {
       "source": "Яндекс Недвижимость",
@@ -124,7 +124,7 @@
       "links": 25,
       "mirrored": 0,
       "observed24h": 25,
-      "lastSeen": "2026-12-20T20:56:21.881Z",
+      "lastSeen": "2026-12-21T06:28:13.139Z",
       "direct": 25
     }
   ]
