@@ -1,12 +1,12 @@
 {
-  "snapshot": "2026-12-21T06:28:13.139Z",
+  "snapshot": "2026-12-21T16:26:21.978Z",
   "coverage": "partial",
-  "resale": 14042,
-  "domclickHomes": 10529,
+  "resale": 14344,
+  "domclickHomes": 11190,
   "quality": {
-    "observations": 16012,
-    "grouped": 1970,
-    "expired": 288,
+    "observations": 16185,
+    "grouped": 1841,
+    "expired": 841,
     "withdrawn": 1
   },
   "directPoll": {
@@ -25,97 +25,87 @@
       "nextAt": 1797898936633
     }
   },
-  "queue": 1841,
+  "queue": 1845,
   "sources": [
     {
       "source": "Мир квартир",
-      "homes": 10725,
-      "located": 10725,
-      "links": 10913,
+      "homes": 11388,
+      "located": 11388,
+      "links": 11594,
       "mirrored": 0,
-      "observed24h": 7192,
-      "lastSeen": "2026-12-21T06:28:13.139Z",
-      "direct": 10913
+      "observed24h": 9274,
+      "lastSeen": "2026-12-21T16:26:21.978Z",
+      "direct": 11594
     },
     {
       "source": "Владис",
-      "homes": 1248,
-      "located": 1248,
-      "links": 1249,
+      "homes": 1227,
+      "located": 1227,
+      "links": 1228,
       "mirrored": 0,
-      "observed24h": 837,
-      "lastSeen": "2026-12-21T06:28:13.139Z",
-      "direct": 1249
+      "observed24h": 868,
+      "lastSeen": "2026-12-21T16:26:21.978Z",
+      "direct": 1228
     },
     {
       "source": "Авито",
-      "homes": 827,
-      "located": 827,
-      "links": 923,
-      "mirrored": 883,
-      "observed24h": 473,
-      "lastSeen": "2026-12-21T06:28:13.139Z",
+      "homes": 799,
+      "located": 799,
+      "links": 886,
+      "mirrored": 846,
+      "observed24h": 502,
+      "lastSeen": "2026-12-21T16:26:21.978Z",
       "direct": 40
     },
     {
       "source": "Самолёт Плюс",
-      "homes": 749,
-      "located": 749,
-      "links": 772,
+      "homes": 715,
+      "located": 715,
+      "links": 733,
       "mirrored": 0,
-      "observed24h": 264,
-      "lastSeen": "2026-12-21T06:28:13.139Z",
-      "direct": 772
+      "observed24h": 245,
+      "lastSeen": "2026-12-21T16:26:21.978Z",
+      "direct": 733
     },
     {
       "source": "CENTURY 21",
-      "homes": 694,
-      "located": 542,
-      "links": 709,
+      "homes": 629,
+      "located": 499,
+      "links": 644,
       "mirrored": 0,
-      "observed24h": 206,
-      "lastSeen": "2026-12-21T06:28:13.139Z",
-      "direct": 709
+      "observed24h": 182,
+      "lastSeen": "2026-12-21T16:26:21.978Z",
+      "direct": 644
     },
     {
       "source": "Циан",
-      "homes": 557,
-      "located": 557,
-      "links": 724,
-      "mirrored": 724,
-      "observed24h": 316,
-      "lastSeen": "2026-12-21T06:28:13.139Z",
+      "homes": 513,
+      "located": 513,
+      "links": 661,
+      "mirrored": 661,
+      "observed24h": 326,
+      "lastSeen": "2026-12-21T16:26:21.978Z",
       "direct": 0
     },
     {
+      "source": "Move.ru",
+      "homes": 208,
+      "located": 208,
+      "links": 211,
+      "mirrored": 0,
+      "observed24h": 84,
+      "lastSeen": "2026-12-21T16:26:21.978Z",
+      "direct": 211
+    },
+    {
       "source": "ИНКОМ",
-      "homes": 349,
-      "located": 349,
-      "links": 349,
+      "homes": 203,
+      "located": 203,
+      "links": 203,
       "mirrored": 0,
       "observed24h": 0,
       "lastSeen": "2026-12-19T02:50:41.710Z",
-      "direct": 349
-    },
-    {
-      "source": "Move.ru",
-      "homes": 231,
-      "located": 231,
-      "links": 234,
-      "mirrored": 0,
-      "observed24h": 87,
-      "lastSeen": "2026-12-21T06:28:13.139Z",
-      "direct": 234
-    },
-    {
-      "source": "Яндекс Недвижимость",
-      "homes": 114,
-      "located": 52,
-      "links": 114,
-      "mirrored": 0,
-      "observed24h": 0,
-      "lastSeen": "2026-12-18T15:10:00.705Z",
-      "direct": 114
+      "direct": 203
     },
     {
       "source": "НДВ",
@@ -124,7 +114,7 @@
       "links": 25,
       "mirrored": 0,
       "observed24h": 25,
-      "lastSeen": "2026-12-21T06:28:13.139Z",
+      "lastSeen": "2026-12-21T16:26:21.978Z",
       "direct": 25
     }
   ]
