@@ -1,12 +1,12 @@
 {
-  "snapshot": "2026-12-30T04:01:05.657Z",
+  "snapshot": "2026-12-30T12:00:00.620Z",
   "coverage": "partial",
-  "resale": 12590,
-  "domclickHomes": 10040,
+  "resale": 11966,
+  "domclickHomes": 9403,
   "quality": {
-    "observations": 13624,
-    "grouped": 1034,
-    "expired": 267,
+    "observations": 12872,
+    "grouped": 906,
+    "expired": 928,
     "withdrawn": 0
   },
   "directPoll": {
@@ -14,8 +14,8 @@
       "status": "429",
       "failures": 6,
       "count": 0,
-      "checkedAt": 1798538298397,
-      "nextAt": 1798624698397
+      "checkedAt": 1798631179348,
+      "nextAt": 1798717579348
     },
     "cian": {
       "status": "empty",
@@ -25,77 +25,77 @@
       "nextAt": 1798688571974
     }
   },
-  "queue": 1936,
+  "queue": 2004,
   "sources": [
     {
       "source": "Мир квартир",
-      "homes": 10169,
-      "located": 10169,
-      "links": 10315,
+      "homes": 9532,
+      "located": 9532,
+      "links": 9644,
       "mirrored": 0,
-      "observed24h": 8508,
-      "lastSeen": "2026-12-30T04:01:05.657Z",
-      "direct": 10315
+      "observed24h": 8498,
+      "lastSeen": "2026-12-30T12:00:00.620Z",
+      "direct": 9644
     },
     {
       "source": "Владис",
-      "homes": 1066,
-      "located": 1066,
-      "links": 1067,
+      "homes": 1047,
+      "located": 1047,
+      "links": 1048,
       "mirrored": 0,
-      "observed24h": 726,
-      "lastSeen": "2026-12-30T04:01:05.657Z",
-      "direct": 1067
+      "observed24h": 710,
+      "lastSeen": "2026-12-30T12:00:00.620Z",
+      "direct": 1048
     },
     {
       "source": "Авито",
-      "homes": 590,
-      "located": 590,
-      "links": 665,
-      "mirrored": 665,
-      "observed24h": 337,
-      "lastSeen": "2026-12-30T04:01:05.657Z",
+      "homes": 557,
+      "located": 557,
+      "links": 631,
+      "mirrored": 631,
+      "observed24h": 309,
+      "lastSeen": "2026-12-30T12:00:00.620Z",
       "direct": 0
     },
     {
       "source": "Самолёт Плюс",
       "homes": 526,
       "located": 526,
-      "links": 547,
+      "links": 545,
       "mirrored": 0,
-      "observed24h": 213,
-      "lastSeen": "2026-12-30T04:01:05.657Z",
-      "direct": 547
+      "observed24h": 208,
+      "lastSeen": "2026-12-30T12:00:00.620Z",
+      "direct": 545
     },
     {
       "source": "CENTURY 21",
-      "homes": 503,
-      "located": 400,
-      "links": 513,
+      "homes": 497,
+      "located": 394,
+      "links": 507,
       "mirrored": 0,
       "observed24h": 213,
-      "lastSeen": "2026-12-30T04:01:05.657Z",
-      "direct": 513
+      "lastSeen": "2026-12-30T12:00:00.620Z",
+      "direct": 507
     },
     {
       "source": "Циан",
-      "homes": 308,
-      "located": 308,
-      "links": 346,
-      "mirrored": 346,
-      "observed24h": 142,
-      "lastSeen": "2026-12-30T04:01:05.657Z",
+      "homes": 289,
+      "located": 289,
+      "links": 324,
+      "mirrored": 324,
+      "observed24h": 135,
+      "lastSeen": "2026-12-30T12:00:00.620Z",
       "direct": 0
     },
     {
       "source": "Move.ru",
-      "homes": 145,
-      "located": 145,
-      "links": 147,
+      "homes": 148,
+      "located": 148,
+      "links": 149,
       "mirrored": 0,
-      "observed24h": 76,
-      "lastSeen": "2026-12-30T04:01:05.657Z",
-      "direct": 147
+      "observed24h": 51,
+      "lastSeen": "2026-12-30T12:00:00.620Z",
+      "direct": 149
     },
     {
       "source": "НДВ",
@@ -104,7 +104,7 @@
       "links": 24,
       "mirrored": 0,
       "observed24h": 24,
-      "lastSeen": "2026-12-30T04:01:05.657Z",
+      "lastSeen": "2026-12-30T12:00:00.620Z",
       "direct": 24
     }
   ]
